@@ -367,8 +367,10 @@ internal fun LibraryScreen(
     }
     // Índice real do item de plataformas na LazyColumn; seções remotas opcionais vêm antes dele.
     val platformsIndex = 1 +
+        (if (normalizedSearch.isEmpty()) 1 else 0) +
         (if (hero != null) 1 else 0) +
         (if (normalizedSearch.isEmpty() && recent.isNotEmpty()) 1 else 0) +
+        (if (normalizedSearch.isEmpty() && discover.isNotEmpty()) 1 else 0) +
         (if (remoteCollections.isNotEmpty()) 1 else 0) +
         (if (RomMSettings.isConnected(context)) 1 else 0)
     BoxWithConstraints(
