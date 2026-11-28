@@ -403,3 +403,11 @@ ATUALIZAÇÃO DE CI — 2026-11-28 (QUATRO EXECUÇÕES CONCLUÍDAS)
 - Em todas as quatro execuções, etapas de publicação/notificação foram ignoradas conforme esperado; não houve falha de estilo, testes ou build.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
 - Próximas pendências: continuar revisão funcional/visual da Biblioteca e navegação; validar em aparelho o breakpoint de 520 dp, gamepad/foco direcional, TalkBack, escala de fonte, detalhes em quatro abas e notificações RA. CI automatizada não substitui esses testes físicos.
+
+
+REVISÃO DE FOCO INICIAL DOS MENUS — 2026-11-28
+- Inspeção de GameModeActivity.kt, SettingsScreen em GameScreens.kt e GameUi.kt identificou que os cabeçalhos padronizados exibiam o botão Voltar, mas não solicitavam foco inicial explicitamente ao entrar numa tela interna. Isso poderia deixar o ponto inicial da navegação por gamepad imprevisível em algumas transições.
+- Corrigido no commit 3ea128e601886fcbf47dfebfa916a3b955136a41: GameScreenHeader agora cria FocusRequester, solicita foco ao ser composto e associa o foco ao botão Voltar. A mudança aplica-se aos cabeçalhos padronizados de BIOS, Núcleos, Emuladores, Pastas, Scraper e RomM.
+- A correção depende de CI e teste físico com controle; não declarar navegação direcional validada apenas pela alteração estática.
+- A revisão das categorias de Configurações não identificou, nesta etapa, uma ação funcional claramente duplicada que pudesse ser removida sem risco. Os acessos de pastas/importação, BIOS/núcleos/emuladores, servidor/dispositivos/Rich Presence, scraper/soundbites, controles/interface e logs/saída estão distribuídos nas categorias correspondentes.
+- PR #65 continua aberta em Draft, sem merge.
