@@ -250,3 +250,13 @@ ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD e8e7b225b58eb9e4fc0a9ab45c5ad7885df12df
 - Jobs de publicação/notificação foram ignorados por não se tratar de uma execução de release.
 - Esta CI valida o commit que atualizou este registro de auditoria após a CI documental anterior.
 - A PR #65 permanece aberta em Draft, sem merge. Pendências funcionais continuam conforme a seção de critérios de conclusão.
+
+
+REVISÃO ESTÁTICA ADICIONAL — 2026-11-28 (HEAD fd97bf6975aa86fa9b7962f1a4aff58077bc6b51)
+- CI #46104762212 no commit e8e7b225b58eb9e4fc0a9ab45c5ad7885df12dff: sucesso em check-style, testes unitários, build do APK e final-status.
+- Spotless gerou o commit automático fd97bf6975aa86fa9b7962f1a4aff58077bc6b51. A execução #46146833330, correspondente exatamente a esse HEAD, terminou com conclusão action_required antes de criar jobs; não é falha de compilação e não há logs de job para depurar. É necessária aprovação/liberação da execução pelo GitHub para que os checks rodem.
+- Revisão estática de GameModeRoot: navegação interna preserva telas BIOS, emuladores, pastas, núcleos, scraper e servidor; a troca de aba limpa os estados de sub-tela. O BackHandler e os cabeçalhos internos fornecem caminhos de retorno.
+- Revisão estática de CoreOptionsPanel: categorias vazias são omitidas, opções são agrupadas sem descarte, foco inicial é solicitado ao abrir categorias e a confirmação de reset deixa explícito que afeta apenas o núcleo atual.
+- Revisão estática de FocusSurface/GameIconButton: controles usam clickable, estado de foco visual e contentDescription nos botões de ícone. Isso não comprova, por inspeção de código, a ordem real de foco, o comportamento com todos os gamepads ou a experiência com TalkBack.
+- Pendências que permanecem: revisar possíveis redundâncias funcionais entre abas/categorias e submenus; validar navegação direcional real e retorno em aparelho; confirmar visualmente abas e densidade da biblioteca em diferentes jogos/tamanhos; validar acessibilidade com leitor de tela e escala de fonte.
+- Não foi feita alteração funcional nesta revisão. PR #65 segue aberta em Draft e sem merge.
