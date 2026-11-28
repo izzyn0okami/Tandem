@@ -272,3 +272,14 @@ ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD 54738b50b35578e95e54acadfdd8d1dccfe81b7
 - HEAD validado: 54738b50b35578e95e54acadfdd8d1dccfe81b73.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
 - Pendências funcionais/visuais: revisar redundâncias entre navegação principal, submenus e categorias; concluir revisão visual da biblioteca em telas menores; testar navegação direcional/gamepad, retorno, TalkBack, escala de fonte e as quatro abas dos detalhes no aparelho. A CI valida compilação, testes automatizados e estilo, mas não substitui esses testes físicos.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD 727165ffca72199ed688c8817f5b54fffb0b461a)
+- CI #46173199175 concluída com sucesso no HEAD exato 727165ffca72199ed688c8817f5b54fffb0b461a.
+- check-style / Spotless: sucesso, incluindo aplicação automática e verificação final da formatação.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato assembleLawnWithQuickstepGithubDebug, ID 15274254524, tamanho 46.716.607 bytes; SHA-256 74112ef3523f0ac2d85f3effb9824185b645d822f9cd3c3f4123242f9305a1d1; expira em 2027-02-26.
+- Alteração validada: entrada e controle do Scraper movidos para Mídia e metadados; Rich Presence permanece em RomM e serviços online.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: revisão de redundâncias da navegação; auditoria visual completa da Biblioteca e telas auxiliares; validação de foco direcional/gamepad, TalkBack, escala de fonte e layout no Motorola Edge 30 Fusion. A CI não substitui esses testes físicos.
