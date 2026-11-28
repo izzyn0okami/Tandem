@@ -260,3 +260,15 @@ REVISÃO ESTÁTICA ADICIONAL — 2026-11-28 (HEAD fd97bf6975aa86fa9b7962f1a4aff5
 - Revisão estática de FocusSurface/GameIconButton: controles usam clickable, estado de foco visual e contentDescription nos botões de ícone. Isso não comprova, por inspeção de código, a ordem real de foco, o comportamento com todos os gamepads ou a experiência com TalkBack.
 - Pendências que permanecem: revisar possíveis redundâncias funcionais entre abas/categorias e submenus; validar navegação direcional real e retorno em aparelho; confirmar visualmente abas e densidade da biblioteca em diferentes jogos/tamanhos; validar acessibilidade com leitor de tela e escala de fonte.
 - Não foi feita alteração funcional nesta revisão. PR #65 segue aberta em Draft e sem merge.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD 54738b50b35578e95e54acadfdd8d1dccfe81b73)
+- A execução #46164026430 foi reexecutada e concluída com sucesso no HEAD exato da PR #65 (tentativa 2).
+- check-style / Spotless: sucesso.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato assembleLawnWithQuickstepGithubDebug, ID 15274560186, tamanho 46.716.495 bytes; SHA-256 d25c9c084c4db968b019d8b641d500eb9ea794e15f4515137842bd52176f7079; expira em 2027-02-26.
+- A execução não está mais bloqueada por action_required; os jobs de validação foram executados e passaram.
+- HEAD validado: 54738b50b35578e95e54acadfdd8d1dccfe81b73.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências funcionais/visuais: revisar redundâncias entre navegação principal, submenus e categorias; concluir revisão visual da biblioteca em telas menores; testar navegação direcional/gamepad, retorno, TalkBack, escala de fonte e as quatro abas dos detalhes no aparelho. A CI valida compilação, testes automatizados e estilo, mas não substitui esses testes físicos.
