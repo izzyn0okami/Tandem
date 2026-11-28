@@ -58,34 +58,11 @@ internal fun CoreOptionsPanel(
             modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                GameIconButton(
-                    label = if (selectedCategory == null) "Fechar opções do núcleo" else "Voltar às categorias",
-                    symbol = "←",
-                    onClick = onBack,
-                )
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = selectedCategory?.label ?: "Opções do núcleo",
-                        color = GameColors.text,
-                        fontSize = 19.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = coreLabel,
-                        color = GameColors.textDim,
-                        fontSize = 11.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
+            GameScreenHeader(
+                title = selectedCategory?.label ?: "Opções do núcleo",
+                subtitle = coreLabel,
+                onBack = onBack,
+            )
 
             Text(
                 text = stringResource(R.string.game_core_options_note),
