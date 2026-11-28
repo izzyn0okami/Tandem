@@ -501,28 +501,30 @@ internal fun LibraryScreen(
                     }
                 }
             }
-            if (remoteCollections.isNotEmpty()) {
+            if (remoteCollections.isNotEmpty() || remoteCollectionError.isNotEmpty()) {
                 item(key = "romm-collections") {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SectionTitle("Coleções do RomM")
                         if (remoteCollectionError.isNotEmpty()) {
                             Text("Coleções do RomM indisponíveis: $remoteCollectionError", color = GameColors.danger, fontSize = 12.sp)
                         }
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            item(key = "romm-collection-all") {
-                                PlatformChip(
-                                    "Todas",
-                                    collectionFilter == null,
-                                    chipModifier(collectionFilter == null, chipFocus),
-                                ) { collectionFilter = null }
-                            }
-                            items(remoteCollections, key = { "${it.kind}:${it.id}" }) { collection ->
-                                val selected = collectionFilter?.let { it.kind == collection.kind && it.id == collection.id } == true
-                                PlatformChip(
-                                    collection.name,
-                                    selected,
-                                    chipModifier(selected, chipFocus),
-                                ) { collectionFilter = if (selected) null else collection }
+                        if (remoteCollections.isNotEmpty()) {
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                item(key = "romm-collection-all") {
+                                    PlatformChip(
+                                        "Todas",
+                                        collectionFilter == null,
+                                        chipModifier(collectionFilter == null, chipFocus),
+                                    ) { collectionFilter = null }
+                                }
+                                items(remoteCollections, key = { "${it.kind}:${it.id}" }) { collection ->
+                                    val selected = collectionFilter?.let { it.kind == collection.kind && it.id == collection.id } == true
+                                    PlatformChip(
+                                        collection.name,
+                                        selected,
+                                        chipModifier(selected, chipFocus),
+                                    ) { collectionFilter = if (selected) null else collection }
+                                }
                             }
                         }
                     }
