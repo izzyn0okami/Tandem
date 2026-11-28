@@ -371,7 +371,7 @@ internal fun LibraryScreen(
         (if (hero != null) 1 else 0) +
         (if (normalizedSearch.isEmpty() && recent.isNotEmpty()) 1 else 0) +
         (if (normalizedSearch.isEmpty() && discover.isNotEmpty()) 1 else 0) +
-        (if (remoteCollections.isNotEmpty()) 1 else 0) +
+        (if (remoteCollections.isNotEmpty() || remoteCollectionError.isNotEmpty()) 1 else 0) +
         (if (RomMSettings.isConnected(context)) 1 else 0)
     BoxWithConstraints(
         modifier = Modifier
