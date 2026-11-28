@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -26,6 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -106,12 +109,14 @@ fun GameScreenHeader(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
 ) {
+    val backFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { backFocus.requestFocus() } }
     Row(
         modifier = modifier.fillMaxWidth().padding(bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        GameIconButton(label = "Voltar", symbol = "←", onClick = onBack)
+        GameIconButton(label = "Voltar", symbol = "←", onClick = onBack, modifier = Modifier.focusRequester(backFocus))
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, color = GameColors.text, fontSize = 19.sp, fontWeight = FontWeight.Bold)
             if (!subtitle.isNullOrBlank()) {
