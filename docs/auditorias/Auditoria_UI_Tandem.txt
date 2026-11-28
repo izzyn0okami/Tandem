@@ -369,3 +369,11 @@ REVISÃO ESTÁTICA DA BIBLIOTECA — 2026-11-28
 - Validação CI do commit 4b138f18a561628fefcd5830b1a360698c6178ae ainda não foi localizada no momento deste registro; não declarar a correção validada até a execução concluir.
 - Pontos examinados sem alteração: pesquisa remota é atrasada em 350 ms e usa chave de consulta para descartar páginas antigas; paginação usa offset retornado pelo servidor e evita duplicatas; filtros/ordenação remotos preservam a ordem dos IDs retornados; o estado vazio não é mostrado durante carregamento nem junto de erro remoto.
 - A revisão ainda não comprova visualmente a experiência em telas estreitas nem o foco real de gamepad. Também permanece necessária inspeção dos estados de carregamento, falha e lista vazia no aparelho.
+
+ATUALIZAÇÃO DE CI — 2026-11-28
+- Commit documental 3291ab86e5c22171ba8f648c8c00f2d069da683a: CI #46192876790 concluída com sucesso. check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status aprovados; etapas de release/notificação ignoradas conforme esperado. Artefato 15282028597, 46.732.022 bytes, SHA-256 08dbe2e5dde0e64eb324d59f4928585e305c9687ca12c2e0581fe1fa8ff0edb8.
+- Correção de exibição do erro de coleções RomM, commit 4b138f18a561628fefcd5830b1a360698c6178ae: CI #46192915384 concluída com sucesso. Testes unitários, build Debug APK, estilo/Spotless, upload e final-status aprovados. Artefato 15282666414, 46.732.540 bytes, SHA-256 a9a18b442dbbb287739b4a4b419c9f62256fbc5590700ae76480a5dc5dfb8091.
+- Atualização do log e revisão estática da Biblioteca, commit 8ef19008f7da49b426c5c1d797a1f30465df8dff: CI #46192936936 concluída com sucesso. Testes unitários, build Debug APK, estilo/Spotless, upload e final-status aprovados. Artefato 15281718989, 46.732.219 bytes, SHA-256 0d377f78ebccf902178880f894e6fddf024e2c2bf2c67260a71d0d515f272293.
+- Os três artefatos expiram em 2027-02-26.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências físicas/visuais continuam: validar capas e placeholders, feedback de carregamento/falha/vazio, gamepad/foco direcional, TalkBack, fonte ampliada e telas estreitas.
