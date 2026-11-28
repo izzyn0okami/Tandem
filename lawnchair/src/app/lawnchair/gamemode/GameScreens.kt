@@ -1928,8 +1928,6 @@ internal fun SettingsScreen(
                     } else {
                         Text("Conecte-se ao RomM para consultar os dispositivos registrados.", color = GameColors.textDim, fontSize = 12.sp)
                     }
-                    GameButton(stringResource(R.string.game_sgdb_open), onOpenScraper)
-                    SettingsSwitchRow(label = stringResource(R.string.game_mode_scraper), checked = scraper, onToggle = toggleScraper)
                     SettingsSwitchRow(label = "Exibir Rich Presence durante o jogo", checked = raRichPresenceVisible, onToggle = toggleRaRichPresence)
                     Text(
                         text = "Quando desativado, somente a sobreposição visual é ocultada. O RetroAchievements continua atualizando o estado da partida em segundo plano.",
@@ -1939,6 +1937,10 @@ internal fun SettingsScreen(
                 }
 
                 SettingsCategory.MEDIA -> {
+                    SettingsSection("Capas e metadados")
+                    GameButton(stringResource(R.string.game_sgdb_open), onOpenScraper)
+                    SettingsSwitchRow(label = stringResource(R.string.game_mode_scraper), checked = scraper, onToggle = toggleScraper)
+
                     SettingsSection("iiDB — soundbites")
                     Text(
                         text = if (apiKeyConfigured) "Chave da iiDB configurada e protegida pelo Android Keystore." else "Informe sua chave pessoal da iiDB. Ela não será incluída no APK nem enviada aos servidores de assets.",
