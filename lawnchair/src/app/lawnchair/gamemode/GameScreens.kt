@@ -554,7 +554,7 @@ internal fun LibraryScreen(
                         row.forEach { entry -> EntryCard(entry, progress, syncVersion, onClick = { onOpen(entry) }) }
                     }
                 }
-            } else if ((normalizedSearch.isNotEmpty() || hasRemoteFilters) && !remoteSearching && visible.isEmpty() && androidSorted.isEmpty()) {
+            } else if ((normalizedSearch.isNotEmpty() || hasRemoteFilters) && !remoteSearching && remoteSearchError.isEmpty() && visible.isEmpty() && androidSorted.isEmpty()) {
                 item(key = "search-empty") {
                     Text("Nenhum jogo encontrado nesta página.", color = GameColors.textDim, fontSize = 14.sp)
                 }
