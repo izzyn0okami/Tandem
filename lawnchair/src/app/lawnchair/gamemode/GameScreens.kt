@@ -1085,9 +1085,9 @@ internal fun GameDetailScreen(
         }.trim()
     }
     val noteGames = remember(entry.key) { group?.versions?.filter { it.hasNotes }.orEmpty() }
-    val rommNotes by produceState<List<Pair<String, RemoteGameNote>>?>(null, entry.key, RomMSettings.url(context), RomMSettings.token(context)) {
+    val rommNotes by produceState<Result<List<Pair<String, RemoteGameNote>>>?>(null, entry.key, RomMSettings.url(context), RomMSettings.token(context)) {
         value = if (noteGames.isEmpty() || !RomMSettings.isConnected(context)) {
-            emptyList()
+            Result.success(emptyList())
         } else {
             runCatching {
                 withContext(Dispatchers.IO) {
@@ -1095,7 +1095,6 @@ internal fun GameDetailScreen(
                     noteGames.flatMap { game -> client.listNotes(game.id).map { game.fileName to it } }
                 }
             }.onFailure { GameLog.error("romm", "falha ao carregar notas de ${entry.title}", it) }
-                .getOrNull()
         }
     }
     var remoteSaveVersions by remember(entry.key) { mutableStateOf<List<RemoteFile>?>(null) }
@@ -1659,9 +1658,15 @@ internal fun GameDetailScreen(
                             when {
                                 rommNotes == null -> Text("Carregando notas…", color = GameColors.textDim, fontSize = 12.sp)
 
-                                rommNotes!!.isEmpty() -> Text("Não foi possível carregar as notas ou não há notas visíveis.", color = GameColors.textDim, fontSize = 12.sp)
+                                rommNotes!!.isFailure -> Text(
+                                    "Falha ao carregar as notas: ${rommNotes!!.exceptionOrNull()?.message ?: "erro desconhecido"}",
+                                    color = GameColors.danger,
+                                    fontSize = 12.sp,
+                                )
 
-                                else -> rommNotes!!.forEach { (versionName, note) ->
+                                rommNotes!!.getOrNull().orEmpty().isEmpty() -> Text("Nenhuma nota disponível para este jogo.", color = GameColors.textDim, fontSize = 12.sp)
+
+                                else -> rommNotes!!.getOrNull().orEmpty().forEach { (versionName, note) ->
                                     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                         Text(note.title, color = GameColors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                                         if (note.content.isNotBlank()) Text(note.content, color = GameColors.textDim, fontSize = 12.sp)
