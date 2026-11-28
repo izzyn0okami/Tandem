@@ -295,3 +295,19 @@ ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD c910eb8ead447761278a42ff313168a2eca0057
 - A atualização documental anterior, commit ae673437037280637423c1dd0901fcb64e1609ed, também teve CI #46174588099 concluída com sucesso (estilo, testes unitários, build e final-status).
 - PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
 - Pendências: validar foco direcional real e comportamento do atalho Y com gamepad no aparelho; revisar redundâncias de navegação; concluir auditoria visual e funcional da Biblioteca; testar TalkBack, escala de fonte e detalhes em telas pequenas.
+
+
+
+ATUALIZAÇÃO DE CI E DIRETRIZ VISUAL — 2026-11-28 (HEAD 5dbd128c0bbbd382d3c8f360c22fb0855d54cc65)
+- CI #46187679537 concluída com sucesso no HEAD 5dbd128c0bbbd382d3c8f360c22fb0855d54cc65.
+- check-style / Spotless: sucesso, incluindo aplicação automática e verificação final.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato ID 15281025607, nome assembleLawnWithQuickstepGithubDebug, tamanho 46.716.610 bytes; expira em 2027-02-26. SHA-256 não foi disponibilizado pela consulta do artefato.
+- Correção validada: quando a pesquisa remota RomM falha, a Biblioteca não apresenta simultaneamente a mensagem de erro e o estado vazio “nenhum jogo encontrado”. O estado vazio só aparece quando não há erro remoto.
+- A atualização documental anterior, commit 23f1836640fa167d944f5afde085621cc6d2d170, teve CI #46187628876 concluída com sucesso: check-style / Spotless, testes unitários, build Debug APK e upload.
+- Artefato da CI documental: ID 15281070504, nome assembleLawnWithQuickstepGithubDebug, tamanho 46.716.826 bytes; expira em 2027-02-26. SHA-256 não foi disponibilizado pela consulta do artefato.
+- Nova diretriz visual aprovada pelo usuário em 2026-11-28: usar as duas capturas do RomM fornecidas na conversa como referência visual oficial para a página inicial e a Biblioteca. Referências: composição com estatísticas/seleção aleatória, continuar jogando e recomendações; seções horizontais para adicionados recentemente, plataformas e coleções; cartões de plataforma com ícone, nome e quantidade de jogos; capas em destaque e cabeçalho simples. Adaptar ao Android, toque, gamepad e telas menores, sem copiar literalmente a interface web e sem remover recursos próprios do Tandem/Libretro/RetroAchievements.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências mantidas: auditoria da composição da página inicial e Biblioteca segundo a referência aprovada; revisar filtros/ordenação/estados vazios/carregamento/erro e telas pequenas; eliminar redundâncias sem remover funções; validar gamepad, atalho Y, TalkBack, escala de fonte, quatro abas dos detalhes e notificações RA em aparelho.
+- A CI automatizada não substitui validação visual/funcional no Motorola Edge 30 Fusion.
