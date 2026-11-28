@@ -522,6 +522,7 @@ internal fun LibraryScreen(
                         item(key = "platform-all") {
                             PlatformTile(
                                 label = stringResource(R.string.game_all),
+                                mark = "ALL",
                                 count = entries.size + androidGames.size,
                                 selected = platformFilter == null,
                                 modifier = chipModifier(platformFilter == null, chipFocus),
@@ -532,6 +533,7 @@ internal fun LibraryScreen(
                             val count = entries.count { it.platform.slug == platform.slug }
                             PlatformTile(
                                 label = platform.name,
+                                mark = platformMark(platform.slug),
                                 count = count,
                                 selected = selected,
                                 modifier = chipModifier(selected, chipFocus),
@@ -542,6 +544,7 @@ internal fun LibraryScreen(
                                 val selected = platformFilter == ANDROID_FILTER
                                 PlatformTile(
                                     label = stringResource(R.string.game_android),
+                                    mark = "APK",
                                     count = androidGames.size,
                                     selected = selected,
                                     modifier = chipModifier(selected, chipFocus),
@@ -706,9 +709,39 @@ private fun GameCard(game: LocalGame, onClick: () -> Unit) {
     }
 }
 
+private fun platformMark(slug: String): String = when (slug.lowercase()) {
+    "nes", "famicom" -> "NES"
+    "snes", "super-famicom" -> "SNES"
+    "gb" -> "GB"
+    "gbc" -> "GBC"
+    "gba" -> "GBA"
+    "n64" -> "N64"
+    "gamecube", "gc" -> "GC"
+    "wii" -> "Wii"
+    "nds", "ds" -> "DS"
+    "3ds" -> "3DS"
+    "genesis", "megadrive" -> "MD"
+    "sms", "mastersystem" -> "SMS"
+    "gg", "gamegear" -> "GG"
+    "saturn" -> "SAT"
+    "dreamcast" -> "DC"
+    "psx", "ps1" -> "PS1"
+    "ps2" -> "PS2"
+    "psp" -> "PSP"
+    "ps3" -> "PS3"
+    "psvita", "vita" -> "VITA"
+    "atari2600" -> "2600"
+    "atari5200" -> "5200"
+    "atari7800" -> "7800"
+    "neogeo", "neogeo-cd", "ngp", "ngpc" -> "NEO"
+    "arcade", "mame" -> "ARCADE"
+    else -> slug.uppercase().take(4)
+}
+
 @Composable
 private fun PlatformTile(
     label: String,
+    mark: String,
     count: Int,
     selected: Boolean,
     modifier: Modifier = Modifier,
@@ -729,7 +762,7 @@ private fun PlatformTile(
                 modifier = Modifier.size(62.dp).clip(RoundedCornerShape(12.dp)).background(GameColors.panel),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("🎮", fontSize = 30.sp)
+                Text(mark, color = GameColors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             }
             Text(
                 text = label,
