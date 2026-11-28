@@ -1397,13 +1397,6 @@ internal fun GameDetailScreen(
                                 )
                             }
                         }
-                        detailGames.firstOrNull()?.let { remoteGame ->
-                            RomMGameDataPanel(
-                                game = remoteGame,
-                                localPlaytimeMs = history.playtimeMs,
-                                localLastPlayedMs = history.lastPlayedMs,
-                            )
-                        }
                         if (isEasyRpgGame) {
                             Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(top = 8.dp)) {
                                 Text(
@@ -1421,18 +1414,15 @@ internal fun GameDetailScreen(
                     }
                     if (selectedDetailTab == "romm") {
                         detailGames.firstOrNull()?.let { remoteGame ->
+                            RomMGameDataPanel(game = remoteGame)
+                        }
+                        detailGames.firstOrNull()?.let { remoteGame ->
                             RomMMediaPanel(games = detailGames)
                         }
                         if (metadataText.isNotBlank()) {
                             Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(top = 8.dp).fillMaxWidth().widthIn(max = 520.dp)) {
                                 Text("Metadados do RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                 Text(metadataText, color = GameColors.textDim, fontSize = 12.sp)
-                            }
-                        }
-                        if (personalDataText.isNotBlank()) {
-                            Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(top = 8.dp).fillMaxWidth().widthIn(max = 520.dp)) {
-                                Text("Dados pessoais no RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                                Text(personalDataText, color = GameColors.textDim, fontSize = 12.sp)
                             }
                         }
                     }
