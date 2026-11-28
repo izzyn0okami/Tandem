@@ -92,6 +92,7 @@ internal fun LibraryScreen(
     val listState = rememberLazyListState()
     val chipFocus = remember { FocusRequester() }
     var searchText by remember { mutableStateOf("") }
+    var randomPickSeed by remember { mutableIntStateOf(0) }
     val normalizedSearch = searchText.trim()
     var platformFilter by remember { mutableStateOf<String?>(null) }
     var remotePlatforms by remember { mutableStateOf<List<RemotePlatform>>(emptyList()) }
@@ -310,6 +311,7 @@ internal fun LibraryScreen(
     }
     val showAndroid = !hasRemoteFilters && (platformFilter == null || platformFilter == ANDROID_FILTER)
     val hero = if (normalizedSearch.isEmpty()) recent.firstOrNull() ?: games.firstOrNull() else null
+    val randomPick = remember(entries, randomPickSeed) { entries.randomOrNull() }
     val heroFocus = remember { FocusRequester() }
     LaunchedEffect(hero?.path) {
         if (hero != null) runCatching { heroFocus.requestFocus() }
@@ -410,6 +412,48 @@ internal fun LibraryScreen(
                     }
                     if (remoteSearching) Text("Pesquisando no RomM…", color = GameColors.textDim, fontSize = 12.sp)
                     if (remoteSearchError.isNotEmpty()) Text("Pesquisa no RomM indisponível: $remoteSearchError", color = GameColors.danger, fontSize = 12.sp)
+                }
+            }
+            if (normalizedSearch.isEmpty()) {
+                item(key = "library-overview") {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                        FocusSurface(
+                            onClick = { randomPick?.let(onOpen) },
+                            enabled = randomPick != null,
+                            modifier = Modifier.weight(1f).height(112.dp),
+                            shape = RoundedCornerShape(14.dp),
+                        ) {
+                            Column(
+                                modifier = Modifier.fillMaxSize().padding(12.dp),
+                                verticalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Text("ESCOLHA ALEATÓRIA", color = GameColors.textDim, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    Text(
+                                        randomPick?.title ?: "Nenhum jogo disponível",
+                                        color = GameColors.text,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        maxLines = 2,
+                                    )
+                                    Text("Abrir jogo escolhido", color = GameColors.textDim, fontSize = 11.sp)
+                                }
+                            }
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f).height(112.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(GameColors.surface)
+                                .padding(12.dp),
+                            verticalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text("BIBLIOTECA", color = GameColors.textDim, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text((entries.size + androidGames.size).toString() + " jogos", color = GameColors.text, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                                Text(platforms.size.toString() + " plataformas", color = GameColors.textDim, fontSize = 11.sp)
+                            }
+                        }
+                    }
                 }
             }
             if (hero != null) {
