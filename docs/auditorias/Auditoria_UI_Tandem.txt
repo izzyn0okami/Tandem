@@ -411,3 +411,12 @@ REVISÃO DE FOCO INICIAL DOS MENUS — 2026-11-28
 - A correção depende de CI e teste físico com controle; não declarar navegação direcional validada apenas pela alteração estática.
 - A revisão das categorias de Configurações não identificou, nesta etapa, uma ação funcional claramente duplicada que pudesse ser removida sem risco. Os acessos de pastas/importação, BIOS/núcleos/emuladores, servidor/dispositivos/Rich Presence, scraper/soundbites, controles/interface e logs/saída estão distribuídos nas categorias correspondentes.
 - PR #65 continua aberta em Draft, sem merge.
+
+
+PADRONIZAÇÃO DOS CABEÇALHOS INTERNOS — 2026-11-28
+- A revisão mostrou que as subcategorias de Configurações e as opções de núcleo ainda tinham cabeçalhos próprios, diferentes do componente comum usado nas demais telas.
+- Atualizada a subcategoria de Configurações no commit 461203fcda7e417fb38f0bd60589f043204f6f5d para usar GameScreenHeader.
+- Atualizada a tela de opções de núcleo no commit 84713e9c2983b34cf02f7c1b33e5fb56d421a808 para usar o mesmo GameScreenHeader, mantendo o nome do núcleo como subtítulo e o retorno categoria > opções.
+- Com isso, o foco inicial solicitado no GameScreenHeader também cobre subcategorias de Configurações e opções de núcleo. As alterações dependem de CI e teste real de navegação por controle.
+- CIs dos commits documentais 5c5d20daa14293b7455203f985c5843adb7b9b70 e 59445ab759c0434d980ad4c7b3ebd8d1c288a359 ainda serão verificadas; a primeira estava em execução na última consulta e a segunda ainda não tinha run localizado.
+- PR #65 continua aberta em Draft, sem merge.
