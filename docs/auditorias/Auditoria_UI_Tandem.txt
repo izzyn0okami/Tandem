@@ -283,3 +283,15 @@ ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD 727165ffca72199ed688c8817f5b54fffb0b461
 - Alteração validada: entrada e controle do Scraper movidos para Mídia e metadados; Rich Presence permanece em RomM e serviços online.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
 - Pendências: revisão de redundâncias da navegação; auditoria visual completa da Biblioteca e telas auxiliares; validação de foco direcional/gamepad, TalkBack, escala de fonte e layout no Motorola Edge 30 Fusion. A CI não substitui esses testes físicos.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD c910eb8ead447761278a42ff313168a2eca00579)
+- CI da PR #65 #46174673970 concluída com sucesso no HEAD exato c910eb8ead447761278a42ff313168a2eca00579.
+- check-style / Spotless: sucesso.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato ID 15275546591, tamanho 46.716.884 bytes; SHA-256 328255f85f230acdc9516b4c3906b2efd18d7018b16aadfd34b54a325a4e8e97; expira em 2027-02-26.
+- Correção validada: o atalho de gamepad Y agora calcula o índice da seção de plataformas considerando cabeçalho de pesquisa, destaque, recentes, coleções do RomM e filtros remotos opcionais. Isso evita rolagem/foco em seção incorreta quando a Biblioteca apresenta diferentes combinações dessas áreas.
+- A atualização documental anterior, commit ae673437037280637423c1dd0901fcb64e1609ed, também teve CI #46174588099 concluída com sucesso (estilo, testes unitários, build e final-status).
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: validar foco direcional real e comportamento do atalho Y com gamepad no aparelho; revisar redundâncias de navegação; concluir auditoria visual e funcional da Biblioteca; testar TalkBack, escala de fonte e detalhes em telas pequenas.
