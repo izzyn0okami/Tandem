@@ -92,7 +92,6 @@ internal fun LibraryScreen(
     val listState = rememberLazyListState()
     val chipFocus = remember { FocusRequester() }
     var searchText by remember { mutableStateOf("") }
-    var randomPickSeed by remember { mutableIntStateOf(0) }
     val normalizedSearch = searchText.trim()
     var platformFilter by remember { mutableStateOf<String?>(null) }
     var remotePlatforms by remember { mutableStateOf<List<RemotePlatform>>(emptyList()) }
@@ -311,7 +310,7 @@ internal fun LibraryScreen(
     }
     val showAndroid = !hasRemoteFilters && (platformFilter == null || platformFilter == ANDROID_FILTER)
     val hero = if (normalizedSearch.isEmpty()) recent.firstOrNull() ?: games.firstOrNull() else null
-    val randomPick = remember(entries, randomPickSeed) { entries.randomOrNull() }
+    val randomPick = remember(entries) { entries.randomOrNull() }
     val heroFocus = remember { FocusRequester() }
     LaunchedEffect(hero?.path) {
         if (hero != null) runCatching { heroFocus.requestFocus() }
