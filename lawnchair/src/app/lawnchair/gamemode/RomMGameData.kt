@@ -30,8 +30,6 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun RomMGameDataPanel(
     game: RemoteGame,
-    localPlaytimeMs: Long,
-    localLastPlayedMs: Long,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -184,8 +182,6 @@ internal fun RomMGameDataPanel(
             Text("Versão principal: ${if (it.isMainSibling) "Sim" else "Não"}", color = GameColors.textDim, fontSize = 11.sp)
             if (it.pinnedMedia.isNotEmpty()) Text("Mídias fixadas: ${it.pinnedMedia.joinToString(" · ")}", color = GameColors.textDim, fontSize = 11.sp)
         }
-        Text("Histórico local do Tandem", color = GameColors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-        Text("Tempo jogado: ${formatLocalPlaytime(localPlaytimeMs)} · Última sessão: ${formatRomMDate(localLastPlayedMs)}", color = GameColors.textDim, fontSize = 11.sp)
         Text("Atividade atual no RomM", color = GameColors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
         when {
             activity == null -> Text("Consultando sessões ativas…", color = GameColors.textDim, fontSize = 11.sp)
@@ -203,13 +199,6 @@ internal fun RomMGameDataPanel(
             }
         }
     }
-}
-
-private fun formatLocalPlaytime(ms: Long): String {
-    val totalMinutes = ms.coerceAtLeast(0L) / 60_000L
-    val hours = totalMinutes / 60L
-    val minutes = totalMinutes % 60L
-    return if (hours > 0L) "${hours}h ${minutes}min" else "${minutes}min"
 }
 
 private fun formatRomMDate(timestampMs: Long): String = if (timestampMs <= 0L) "Não informado" else DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(timestampMs))
