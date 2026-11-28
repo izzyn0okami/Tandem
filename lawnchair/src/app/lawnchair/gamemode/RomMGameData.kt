@@ -3,7 +3,8 @@ package app.lawnchair.gamemode
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
@@ -111,7 +112,7 @@ internal fun RomMGameDataPanel(
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(7.dp), modifier = Modifier.width(520.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(7.dp), modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp)) {
         Text("RomM · dados pessoais", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         if (user == null) {
             Text("Ainda não há registro pessoal para este jogo. Salvar criará as propriedades da sua conta no RomM.", color = GameColors.textDim, fontSize = 12.sp)
