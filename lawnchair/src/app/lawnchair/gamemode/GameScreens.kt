@@ -359,7 +359,12 @@ internal fun LibraryScreen(
     val filterOrder = remember(platforms, androidGames) {
         listOf<String?>(null) + platforms.map { it.slug } + listOfNotNull(ANDROID_FILTER.takeIf { androidGames.isNotEmpty() })
     }
-    val chipsIndex = (if (hero != null) 1 else 0) + (if (recent.isNotEmpty()) 1 else 0)
+    // Índice real do item de plataformas na LazyColumn; seções remotas opcionais vêm antes dele.
+    val platformsIndex = 1 +
+        (if (hero != null) 1 else 0) +
+        (if (normalizedSearch.isEmpty() && recent.isNotEmpty()) 1 else 0) +
+        (if (remoteCollections.isNotEmpty()) 1 else 0) +
+        (if (RomMSettings.isConnected(context)) 1 else 0)
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
@@ -367,7 +372,7 @@ internal fun LibraryScreen(
             .onShortcutKey(Key.ButtonX, onRefresh)
             .onShortcutKey(Key.ButtonY) {
                 scope.launch {
-                    listState.animateScrollToItem(chipsIndex)
+                    listState.animateScrollToItem(platformsIndex)
                     runCatching { chipFocus.requestFocus() }
                 }
             },
