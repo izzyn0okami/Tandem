@@ -420,3 +420,16 @@ PADRONIZAÇÃO DOS CABEÇALHOS INTERNOS — 2026-11-28
 - Com isso, o foco inicial solicitado no GameScreenHeader também cobre subcategorias de Configurações e opções de núcleo. As alterações dependem de CI e teste real de navegação por controle.
 - CIs dos commits documentais 5c5d20daa14293b7455203f985c5843adb7b9b70 e 59445ab759c0434d980ad4c7b3ebd8d1c288a359 ainda serão verificadas; a primeira estava em execução na última consulta e a segunda ainda não tinha run localizado.
 - PR #65 continua aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO DE VALIDAÇÃO — 2026-11-28 (CIs #2252–#2256)
+- Commit documental 5c5d20daa14293b7455203f985c5843adb7b9b70: CI #46201410127 (run 2252) aprovada. check-style, build-debug-apk (assembleLawnWithQuickstepGithubDebug) e final-status passaram. Artefato 15286555162, 46.732.826 bytes, SHA-256 36afb69a2d1eef5dd3ab857c21f42bdae3dbff6e1f14d195d4651a2d56e120a0.
+- Commit 3ea128e601886fcbf47dfebfa916a3b955136a41: CI #46201459277 (run 2253) aprovada. check-style, build-debug-apk e final-status passaram. Artefato 15286545177, 46.733.824 bytes, SHA-256 00caabebeaaed776830d83dac716b783c134174365a038e200cf609653dba01f.
+- Commit 59445ab759c0434d980ad4c7b3ebd8d1c288a359: CI #46201466681 (run 2254) aprovada. check-style, build-debug-apk e final-status passaram. Artefato 15286101548, 46.733.349 bytes, SHA-256 4f6987e81a682442784b770e6465bffc88c86d32c1055b5b790b808bd5e0d665.
+- Commit 84713e9c2983b34cf02f7c1b33e5fb56d421a808: CI #46201487512 (run 2255) aprovada. check-style, build-debug-apk e final-status passaram. Artefato 15286051961, 46.733.035 bytes, SHA-256 a1e8e3c6d209eed91aedcd9c00ae9423be875aa27534e55f3e7f8ff378c48cdf.
+- HEAD 3598c47ff38686f06d61535012901dae6c8e2bd3: CI #46201497550 (run 2256) aprovada. check-style, build-debug-apk e final-status passaram. Artefato 15286271203, 46.733.084 bytes, SHA-256 2b8f653369c42f8105246a5f4099e00b679de0835165a8bb5386f53117b11e5f.
+- Os cinco artefatos estão disponíveis e expiram em 2027-02-26. Etapas de publicação e notificações foram ignoradas conforme esperado.
+- As alterações de GameScreenHeader, foco inicial, subcategorias de Configurações e cabeçalho de opções dos núcleos estão cobertas pelo build aprovado no HEAD 3598c47.
+- O commit 461203fcda7e417fb38f0bd60589f043204f6f5d não teve run individual detectado; sua alteração foi incluída no histórico da branch e o HEAD subsequente 3598c47 foi validado pela CI #46201497550.
+- Pendência: a solicitação de foco no cabeçalho ainda precisa de teste com controle físico; a aprovação da CI confirma compilação e estilo, não comportamento real de foco.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
