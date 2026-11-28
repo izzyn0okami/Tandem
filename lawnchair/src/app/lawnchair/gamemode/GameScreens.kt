@@ -1983,18 +1983,10 @@ internal fun SettingsScreen(
                 }
             }
         } else {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                GameIconButton(
-                    label = "Voltar às configurações",
-                    symbol = "←",
-                    onClick = { selectedCategory = null },
-                )
-                Text(selectedCategory?.title.orEmpty(), color = GameColors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            }
+            GameScreenHeader(
+                title = selectedCategory?.title.orEmpty(),
+                onBack = { selectedCategory = null },
+            )
             when (selectedCategory) {
                 SettingsCategory.LIBRARY -> {
                     SettingsSection(stringResource(R.string.game_mode_section_library))
