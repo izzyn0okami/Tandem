@@ -393,3 +393,13 @@ REVISÃO RESPONSIVA DA BIBLIOTECA — 2026-11-28
 - Também corrigido o cálculo do índice do atalho Y no commit 0271a3535073c4b0b99c7881056c295ff4eaa9c4, contabilizando a seção de coleções quando há erro mesmo sem itens.
 - CI #46199908860 do commit documental 03948bc35da46c34dc3e2cc92abcae489ecf5198 foi consultada e estava em execução; CI #46199925070 da correção do atalho Y estava na fila. Consultar novamente antes de declarar conclusão.
 - PR #65 continua aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (QUATRO EXECUÇÕES CONCLUÍDAS)
+- Commit 03948bc35da46c34dc3e2cc92abcae489ecf5198: CI #46199908860 concluída com sucesso. check-style/Spotless (incluindo aplicação e verificação final), testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status aprovados. Artefato ID 15284783413, tamanho 46.732.248 bytes, SHA-256 fa8fcc0a0ee1ebd37be1b33ad2941c58e780b3d287c25194619609a9a71d1565, expira em 2027-02-26.
+- Commit 0271a3535073c4b0b99c7881056c295ff4eaa9c4: CI #46199925070 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15284989766, tamanho 46.731.955 bytes, SHA-256 32fbde328bfe568c2a16d77f029eb63bac79695a4b539b4e0631f3e2dad21dd8, expira em 2027-02-26.
+- Commit a1a46ca927a63842183b8246354dd49914ac0963: CI #46199959609 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15285517848, tamanho 46.732.792 bytes, SHA-256 d1d58547acaa41960b2eb581392f5768a6ca54a3bd24bf47bf5a50858a127bee, expira em 2027-02-26.
+- Commit documental a86caebd087b42afc3daf41b5e48ce338c851040: CI #46199967150 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15285148983, tamanho 46.732.732 bytes, SHA-256 6b0b9f692c3c5f653fbfb4eaf245ebc17d029a33b42b51156d72f8fd3010c922, expira em 2027-02-26.
+- Em todas as quatro execuções, etapas de publicação/notificação foram ignoradas conforme esperado; não houve falha de estilo, testes ou build.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Próximas pendências: continuar revisão funcional/visual da Biblioteca e navegação; validar em aparelho o breakpoint de 520 dp, gamepad/foco direcional, TalkBack, escala de fonte, detalhes em quatro abas e notificações RA. CI automatizada não substitui esses testes físicos.
