@@ -351,3 +351,14 @@ ATUALIZAÇÃO DE CI — 2026-11-28 (CORREÇÃO DE NAVEGAÇÃO E LOG)
 - Revisão estática da seção Para descobrir: ordena pelo último horário de partida, priorizando registros sem histórico/sem jogo local. Não representa recomendação externa.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
 - Pendências: inspeção visual real de capas (recortes, miniaturas ausentes e carregamento), teste de gamepad/foco direcional no aparelho; revisar TalkBack, fonte ampliada e telas estreitas. A CI automatizada não substitui esses testes físicos.
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD a3262b25e2a608898c1f9a2c6f1496afe4f894fb)
+- CI da PR #65 #46192019993 concluída com sucesso no HEAD exato a3262b25e2a608898c1f9a2c6f1496afe4f894fb.
+- check-style / Spotless: sucesso, incluindo aplicação automática e verificação final.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato ID 15282407310, nome assembleLawnWithQuickstepGithubDebug, tamanho 46.731.856 bytes; SHA-256 f66cba57ee3f46e72e0d651b366991da80958942bffe86c6c8f5dd3590d05eab; expira em 2027-02-26.
+- final-status: sucesso. Jobs de release/notificação foram ignorados conforme esperado para esta execução.
+- Esta execução valida a atualização documental que registrou a correção do atalho Y e a revisão estática das capas.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: revisão visual real das capas e estados de carregamento; auditoria de pesquisa, filtros, ordenação, densidade e estados vazios/erro da Biblioteca; revisar redundâncias de navegação; validar gamepad/foco direcional, TalkBack, escala de fonte e telas estreitas no aparelho. A CI automatizada não substitui esses testes físicos.
