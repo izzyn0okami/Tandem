@@ -433,3 +433,15 @@ ATUALIZAÇÃO DE VALIDAÇÃO — 2026-11-28 (CIs #2252–#2256)
 - O commit 461203fcda7e417fb38f0bd60589f043204f6f5d não teve run individual detectado; sua alteração foi incluída no histórico da branch e o HEAD subsequente 3598c47 foi validado pela CI #46201497550.
 - Pendência: a solicitação de foco no cabeçalho ainda precisa de teste com controle físico; a aprovação da CI confirma compilação e estilo, não comportamento real de foco.
 - PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
+
+
+REVISÃO DOS ESTADOS DE NOTAS ROMM — 2026-11-28
+- Na aba RomM dos detalhes, a consulta de notas usava getOrNull() e convertia falha de rede/API em null. A interface apresentava a mesma mensagem para erro de carregamento e ausência de notas, dificultando distinguir indisponibilidade do servidor de uma lista legitimamente vazia.
+- Corrigido no commit 82a2880bd9afa2571e6d418acbfe8896b34e96b9: o resultado da consulta agora preserva sucesso/falha; a tela diferencia carregamento, erro com mensagem técnica e lista vazia (“Nenhuma nota disponível para este jogo”). A falha continua registrada no GameLog.
+- Revisão estática das quatro abas dos detalhes: Visão geral concentra resumo, histórico local e RA; RomM concentra dados pessoais, mídia, metadados e notas; Arquivos e versões concentra IDs, nomes, arquivos associados e checksums; Saves e sincronização concentra estado e operações de save. Não foi identificada duplicação funcional clara que justifique remover conteúdo nesta etapa.
+- Observação: a aba RomM ainda combina vários blocos extensos numa coluna única; para jogos com muitos metadados, mídia e notas, a densidade vertical pode ser elevada. Próxima revisão deve avaliar subdivisões internas/recolhíveis sem fragmentar a navegação em mais abas.
+- A revisão da Biblioteca confirmou que pesquisa remota tem estado de carregamento e erro separado, e que a mensagem de “nenhum jogo encontrado” é suprimida enquanto pesquisa carrega ou quando há erro. O erro de coleções RomM é exibido mesmo com lista vazia.
+- CIs #46201410127, #46201459277, #46201466681, #46201487512 e #46201497550 foram verificadas em jobs e artefatos e passaram integralmente em estilo, build Debug APK e final-status; detalhes registrados acima.
+- Commit documental 5d00958309794a7a7b37d577eca6aac5d3330da2 não teve execução de PR CI retornada pela consulta de workflows; a próxima CI de código/HEAD poderá validar o conteúdo acumulado. Não marcar como CI aprovada.
+- Commit 82a2880bd9afa2571e6d418acbfe8896b34e96b9 depende de CI.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
