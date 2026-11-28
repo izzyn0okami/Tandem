@@ -340,3 +340,14 @@ ATUALIZAÇÃO DE CI — 2026-11-28 (ETAPAS DA NOVA COMPOSIÇÃO DA BIBLIOTECA)
 - A correção do atalho Y para contabilizar o resumo e a seção “Para descobrir” foi feita separadamente no commit 6fcddd8760c77baca97bee2a319e72191b35332d; CI ainda em execução no momento deste registro.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
 - Pendências: aguardar CI da correção do atalho Y; testar visualmente os novos cartões/seções e o gamepad em aparelho; revisar ícones/identidade visual real de plataformas, escala de fonte, TalkBack e telas estreitas.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (CORREÇÃO DE NAVEGAÇÃO E LOG)
+- Commit 6fcddd8760c77baca97bee2a319e72191b35332d: CI #46191092147 concluída com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefato ID 15282535245, nome assembleLawnWithQuickstepGithubDebug, tamanho 46.732.056 bytes, expira em 2027-02-26.
+- Correção validada: o índice de destino do atalho Y agora inclui a seção Resumo da biblioteca e a seção Para descobrir, além das seções condicionais já contabilizadas. Isso corrige o cálculo estático da posição do bloco de plataformas na LazyColumn.
+- Commit 4ff7a48737be941611c382ee64e4be7222f34b7b (atualização documental): CIs #46191182234, #46191223346 e #46191295577 concluídas com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefatos IDs 15282515628 (46.731.822 bytes), 15282151987 (46.731.809 bytes) e 15281832484 (46.731.877 bytes), expiram em 2027-02-26.
+- Revisão estática das capas: EntryCard mantém proporção retrato 96x128 dp e usa CoverTile; CoverTile carrega arte rápida local e substitui pela capa RomM quando disponível, usando ContentScale.Crop. Não foi identificada necessidade segura de alterar o comportamento de recorte sem inspeção visual em aparelho.
+- Revisão estática da seção Para descobrir: ordena pelo último horário de partida, priorizando registros sem histórico/sem jogo local. Não representa recomendação externa.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: inspeção visual real de capas (recortes, miniaturas ausentes e carregamento), teste de gamepad/foco direcional no aparelho; revisar TalkBack, fonte ampliada e telas estreitas. A CI automatizada não substitui esses testes físicos.
