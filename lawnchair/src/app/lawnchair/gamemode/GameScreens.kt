@@ -519,17 +519,33 @@ internal fun LibraryScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SectionTitle(stringResource(R.string.game_by_platform))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        item {
-                            PlatformChip(stringResource(R.string.game_all), platformFilter == null, chipModifier(platformFilter == null, chipFocus)) { platformFilter = null }
+                        item(key = "platform-all") {
+                            PlatformTile(
+                                label = stringResource(R.string.game_all),
+                                count = entries.size + androidGames.size,
+                                selected = platformFilter == null,
+                                modifier = chipModifier(platformFilter == null, chipFocus),
+                            ) { platformFilter = null }
                         }
                         items(platforms, key = { it.slug }) { platform ->
                             val selected = platformFilter == platform.slug
-                            PlatformChip(platform.name, selected, chipModifier(selected, chipFocus)) { platformFilter = platform.slug }
+                            val count = entries.count { it.platform.slug == platform.slug }
+                            PlatformTile(
+                                label = platform.name,
+                                count = count,
+                                selected = selected,
+                                modifier = chipModifier(selected, chipFocus),
+                            ) { platformFilter = platform.slug }
                         }
                         if (androidGames.isNotEmpty()) {
                             item(key = ANDROID_FILTER) {
                                 val selected = platformFilter == ANDROID_FILTER
-                                PlatformChip(stringResource(R.string.game_android), selected, chipModifier(selected, chipFocus)) { platformFilter = ANDROID_FILTER }
+                                PlatformTile(
+                                    label = stringResource(R.string.game_android),
+                                    count = androidGames.size,
+                                    selected = selected,
+                                    modifier = chipModifier(selected, chipFocus),
+                                ) { platformFilter = ANDROID_FILTER }
                             }
                         }
                     }
@@ -687,6 +703,49 @@ private fun SectionTitle(text: String) {
 private fun GameCard(game: LocalGame, onClick: () -> Unit) {
     FocusSurface(onClick = onClick, modifier = Modifier.size(width = CARD_WIDTH, height = CARD_HEIGHT)) {
         CoverTile(game, modifier = Modifier.fillMaxSize())
+    }
+}
+
+@Composable
+private fun PlatformTile(
+    label: String,
+    count: Int,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    FocusSurface(
+        onClick = onClick,
+        modifier = modifier.size(width = 132.dp, height = 154.dp),
+        shape = RoundedCornerShape(14.dp),
+        background = if (selected) GameColors.surfaceHigh else GameColors.surface,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Box(
+                modifier = Modifier.size(62.dp).clip(RoundedCornerShape(12.dp)).background(GameColors.panel),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("🎮", fontSize = 30.sp)
+            }
+            Text(
+                text = label,
+                color = if (selected) GameColors.text else GameColors.textDim,
+                fontSize = 12.sp,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                maxLines = 2,
+                modifier = Modifier.padding(top = 10.dp),
+            )
+            Text(
+                text = count.toString() + if (count == 1) " jogo" else " jogos",
+                color = GameColors.textDim,
+                fontSize = 11.sp,
+                modifier = Modifier.padding(top = 5.dp),
+            )
+        }
     }
 }
 
