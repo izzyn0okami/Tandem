@@ -326,3 +326,17 @@ ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD a24abb7aedbc8e6d9113c7453e740ed1934d3cf
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
 - Pendências: validar visualmente os cartões em aparelho e telas estreitas; avaliar ícones reais por plataforma em vez do ícone genérico; continuar composição da página inicial conforme referência RomM; validar foco direcional/gamepad, TalkBack e escala de fonte.
 - A CI automatizada não substitui testes físicos no Motorola Edge 30 Fusion.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (ETAPAS DA NOVA COMPOSIÇÃO DA BIBLIOTECA)
+- Commit 1737eb45ee24cc57f3b6a3be4c166fda86dc7200: CI #46189819153 concluída com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefato ID 15281243289, tamanho 46.718.509 bytes, expira em 2027-02-26.
+- Commit 44b13f91a339cc74afe3a62eab8383c65499a9b2: CI #46189884846 concluída com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefato ID 15281710519, tamanho 46.720.307 bytes, expira em 2027-02-26.
+- Commit a92d30ca41c374709c07103f3f961720b04d7339: CI #46189952482 concluída com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefato ID 15280728829, tamanho 46.728.573 bytes, expira em 2027-02-26.
+- Commit 6fba9cf09a078e72c661ea906dd57d9a1d540df2: CIs #46189963164 e #46189963594 concluídas com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefatos IDs 15281258819 (46.728.035 bytes) e 15280479461 (46.728.288 bytes), expiram em 2027-02-26.
+- Commit 565beb8297c274e2464f2253bf7bff71d9dff5fd: CIs #46189999179, #46190001266, #46190082147, #46190115132 e #46190126668 concluídas com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefato mais recente ID 15280564767, tamanho 46.732.336 bytes, expira em 2027-02-26.
+- Funcionalidades registradas nesta sequência: resumo da biblioteca com quantidade de jogos e plataformas; cartão de escolha aleatória com abertura dos detalhes do jogo selecionado; seção “Para descobrir”, ordenada priorizando jogos nunca ou há mais tempo não jogados; identificações abreviadas de plataformas nos cartões.
+- A seção “Para descobrir” usa o histórico local de partidas; não representa recomendação baseada em avaliação externa ou algoritmo de recomendação do RomM.
+- A correção do atalho Y para contabilizar o resumo e a seção “Para descobrir” foi feita separadamente no commit 6fcddd8760c77baca97bee2a319e72191b35332d; CI ainda em execução no momento deste registro.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: aguardar CI da correção do atalho Y; testar visualmente os novos cartões/seções e o gamepad em aparelho; revisar ícones/identidade visual real de plataformas, escala de fonte, TalkBack e telas estreitas.
