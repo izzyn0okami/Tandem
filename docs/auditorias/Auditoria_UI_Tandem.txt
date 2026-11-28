@@ -311,3 +311,18 @@ ATUALIZAÇÃO DE CI E DIRETRIZ VISUAL — 2026-11-28 (HEAD 5dbd128c0bbbd382d3c8f
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
 - Pendências mantidas: auditoria da composição da página inicial e Biblioteca segundo a referência aprovada; revisar filtros/ordenação/estados vazios/carregamento/erro e telas pequenas; eliminar redundâncias sem remover funções; validar gamepad, atalho Y, TalkBack, escala de fonte, quatro abas dos detalhes e notificações RA em aparelho.
 - A CI automatizada não substitui validação visual/funcional no Motorola Edge 30 Fusion.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD a24abb7aedbc8e6d9113c7453e740ed1934d3cff)
+- CI da PR #65 #46188814155 concluída com sucesso no HEAD exato a24abb7aedbc8e6d9113c7453e740ed1934d3cff.
+- CI adicional #46188875138 e CI #46188926489 também concluídas com sucesso no mesmo HEAD.
+- check-style / Spotless: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Testes unitários e final-status: sucesso.
+- Artefato Debug APK: ID 15281202058, nome assembleLawnWithQuickstepGithubDebug, tamanho 46.718.625 bytes, expira em 2027-02-26. SHA-256 não foi disponibilizado pela consulta do artefato.
+- Alteração validada: a seção Plataformas da Biblioteca usa cartões maiores com ícone de controle, nome, quantidade de jogos e estado selecionado. O filtro por plataforma e o filtro Android continuam associados aos respectivos cartões.
+- A atualização documental anterior, commit a46d428886cb2f3e39859361111857d9d07b2016, teve CI #46188736472 concluída com sucesso (estilo, build Debug APK e final-status). Artefato ID 15280468129, tamanho 46.716.600 bytes, expira em 2027-02-26.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: validar visualmente os cartões em aparelho e telas estreitas; avaliar ícones reais por plataforma em vez do ícone genérico; continuar composição da página inicial conforme referência RomM; validar foco direcional/gamepad, TalkBack e escala de fonte.
+- A CI automatizada não substitui testes físicos no Motorola Edge 30 Fusion.
