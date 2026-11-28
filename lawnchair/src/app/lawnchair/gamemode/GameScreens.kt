@@ -876,35 +876,76 @@ private fun HeroSection(
     themePlaying: Boolean = false,
     onToggleTheme: () -> Unit = {},
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Bottom) {
-        CoverTile(game, modifier = Modifier.size(width = 112.dp, height = 150.dp).clip(RoundedCornerShape(12.dp)))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                text = stringResource(if (played) R.string.game_continue_playing else R.string.game_featured).uppercase(),
-                color = GameColors.textDim,
-                fontSize = 12.sp,
-            )
-            Text(text = game.title, color = GameColors.text, fontSize = 24.sp, fontWeight = FontWeight.Bold, maxLines = 2)
-            Text(text = game.platform.name, color = GameColors.textDim, fontSize = 13.sp)
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp)) {
-                GameButton(
-                    label = stringResource(if (played) R.string.game_continue else R.string.game_play),
-                    onClick = onPlay,
-                    primary = true,
-                    enabled = !busy,
-                    modifier = Modifier.width(140.dp).focusRequester(focus),
-                )
-                GameIconButton(
-                    label = stringResource(R.string.game_details),
-                    symbol = "ⓘ",
-                    onClick = onDetails,
-                )
-                if (showThemeButton) {
-                    GameIconButton(
-                        label = stringResource(if (themePlaying) R.string.game_theme_stop else R.string.game_theme_play),
-                        symbol = if (themePlaying) "Ⅱ" else "♫",
-                        onClick = onToggleTheme,
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val compact = maxWidth < 520.dp
+        if (compact) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    CoverTile(game, modifier = Modifier.size(width = 88.dp, height = 118.dp).clip(RoundedCornerShape(12.dp)))
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = stringResource(if (played) R.string.game_continue_playing else R.string.game_featured).uppercase(),
+                            color = GameColors.textDim,
+                            fontSize = 11.sp,
+                        )
+                        Text(text = game.title, color = GameColors.text, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 3)
+                        Text(text = game.platform.name, color = GameColors.textDim, fontSize = 12.sp, maxLines = 1)
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    GameButton(
+                        label = stringResource(if (played) R.string.game_continue else R.string.game_play),
+                        onClick = onPlay,
+                        primary = true,
+                        enabled = !busy,
+                        modifier = Modifier.weight(1f).focusRequester(focus),
                     )
+                    GameIconButton(
+                        label = stringResource(R.string.game_details),
+                        symbol = "ⓘ",
+                        onClick = onDetails,
+                    )
+                    if (showThemeButton) {
+                        GameIconButton(
+                            label = stringResource(if (themePlaying) R.string.game_theme_stop else R.string.game_theme_play),
+                            symbol = if (themePlaying) "Ⅱ" else "♫",
+                            onClick = onToggleTheme,
+                        )
+                    }
+                }
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Bottom) {
+                CoverTile(game, modifier = Modifier.size(width = 112.dp, height = 150.dp).clip(RoundedCornerShape(12.dp)))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = stringResource(if (played) R.string.game_continue_playing else R.string.game_featured).uppercase(),
+                        color = GameColors.textDim,
+                        fontSize = 12.sp,
+                    )
+                    Text(text = game.title, color = GameColors.text, fontSize = 24.sp, fontWeight = FontWeight.Bold, maxLines = 2)
+                    Text(text = game.platform.name, color = GameColors.textDim, fontSize = 13.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp)) {
+                        GameButton(
+                            label = stringResource(if (played) R.string.game_continue else R.string.game_play),
+                            onClick = onPlay,
+                            primary = true,
+                            enabled = !busy,
+                            modifier = Modifier.width(140.dp).focusRequester(focus),
+                        )
+                        GameIconButton(
+                            label = stringResource(R.string.game_details),
+                            symbol = "ⓘ",
+                            onClick = onDetails,
+                        )
+                        if (showThemeButton) {
+                            GameIconButton(
+                                label = stringResource(if (themePlaying) R.string.game_theme_stop else R.string.game_theme_play),
+                                symbol = if (themePlaying) "Ⅱ" else "♫",
+                                onClick = onToggleTheme,
+                            )
+                        }
+                    }
                 }
             }
         }
