@@ -385,3 +385,11 @@ REVISÃO ADICIONAL — ÍNDICE DO ATALHO Y — 2026-11-28
 - As CIs #46192876790 (commit 3291ab86e5c22171ba8f648c8c00f2d069da683a), #46192915384 (commit 4b138f18a561628fefcd5830b1a360698c6178ae) e #46192936936 (commit 8ef19008f7da49b426c5c1d797a1f30465df8dff) foram confirmadas como sucesso, com estilo/Spotless, testes unitários, build Debug APK e final-status aprovados. Artefatos e SHA-256 registrados na atualização anterior.
 - CI do commit documental 03948bc35da46c34dc3e2cc92abcae489ecf5198 estava em execução na última consulta (#46199908860); atualizar este registro após conclusão.
 - PR #65 permanece aberta em Draft, sem merge.
+
+REVISÃO RESPONSIVA DA BIBLIOTECA — 2026-11-28
+- Identificado risco de overflow horizontal no destaque da Biblioteca em telas estreitas: a composição anterior mantinha capa, texto e até três ações em uma única linha, mesmo quando a largura disponível não comportava os controles.
+- Ajustado no commit a1a46ca927a63842183b8246354dd49914ac0963: abaixo de 520 dp de largura disponível, a capa e as informações passam para uma primeira linha e as ações para uma segunda linha; em larguras maiores, preserva-se a composição horizontal existente.
+- A alteração ainda depende de CI e inspeção visual em aparelho; o breakpoint é uma solução responsiva estática e não substitui teste em resoluções reais.
+- Também corrigido o cálculo do índice do atalho Y no commit 0271a3535073c4b0b99c7881056c295ff4eaa9c4, contabilizando a seção de coleções quando há erro mesmo sem itens.
+- CI #46199908860 do commit documental 03948bc35da46c34dc3e2cc92abcae489ecf5198 foi consultada e estava em execução; CI #46199925070 da correção do atalho Y estava na fila. Consultar novamente antes de declarar conclusão.
+- PR #65 continua aberta em Draft, sem merge.
