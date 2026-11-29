@@ -140,7 +140,7 @@ fun GameIconButton(
         enabled = enabled,
         shape = RoundedCornerShape(8.dp),
         background = if (selected) GameColors.surfaceHigh else GameColors.surface,
-        modifier = modifier.size(42.dp).semantics { contentDescription = label },
+        modifier = modifier.size(48.dp).semantics { contentDescription = label },
     ) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(
