@@ -534,3 +534,14 @@ ATUALIZAÇÃO DE CI — 2026-11-29 (runs 2286 e 2288)
 - Foi solicitada reexecução somente dos jobs falhos da CI #2288. Resultado da reexecução será registrado após consulta; até lá, check-style permanece pendente e a CI não deve ser considerada integralmente aprovada.
 - A correção de foco inicial nos detalhes (2e23d9f...) está validada pela CI #2286. A altura mínima de 48dp dos filtros PlatformChip (52f06c9...) está validada em testes/build, mas aguarda aprovação da etapa check-style e inspeção visual no aparelho.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. Testes físicos de foco/gamepad, toque, TalkBack e escala de fonte continuam pendentes.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-29 (reexecução #2288 e HEAD #2294)
+- Reexecução da CI #46268874834 (run 2288), commit original 52f06c9c09b23f57488da5b4903f8d067eeed4c1: concluída com sucesso. O job check-style aplicou Spotless, publicou o commit de formatação e confirmou a verificação final; build assembleLawnWithQuickstepGithubDebug, testes unitários e final-status também aprovados.
+- APK da execução #2288: artefato 15313236983, 46.732.273 bytes, SHA-256 8f24b9313153da2a9a3749bbc937187fb64df98d7bc85799c2353cc196761f7a, expira em 2027-02-27. A falha transitória anterior de resolução do KSP 2.3.13 fica encerrada.
+- O Spotless criou o commit documental/de formatação 173b0c1466c6abfe9379e244d65c325a82190a93 e a PR #65 passou a apontar para esse HEAD.
+- CI #46276622329 (run 2294), HEAD 173b0c1466c6abfe9379e244d65c325a82190a93: concluída com sucesso. check-style, testes unitários, build assembleLawnWithQuickstepGithubDebug e final-status aprovados. Jobs de release/notificação ignorados conforme configuração.
+- APK do HEAD atual: artefato 15316991253, 46.732.192 bytes, SHA-256 17c21e238cb69131e4994adc534a2591ef5e2fe70c06d0b9b7cedc9f4829a325, disponível e não expirado na consulta de 2026-11-29.
+- As alterações de foco inicial (2e23d9f...) e de alvo mínimo de toque 48dp nos PlatformChip (52f06c9...) estão cobertas por CIs aprovadas. A correção de foco está validada por compilação/testes; comportamento físico com gamepad ainda requer teste no aparelho.
+- PR #65 permanece aberta, em Draft, base game-mode-m2-dev, HEAD 173b0c1466c6abfe9379e244d65c325a82190a93, sem merge.
+- Pendências de validação física/visual permanecem: Motorola Edge 30 Fusion, navegação por gamepad (incluindo jogos remotos com várias versões), toque, TalkBack, escala de fonte e telas compactas.
