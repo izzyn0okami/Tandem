@@ -495,3 +495,14 @@ REVISÃO DE ACESSIBILIDADE DOS CONTROLES — 2026-11-28
 - Revisão da Biblioteca: a grade usa largura de capa de 96dp e calcula no mínimo duas colunas; esse mínimo ainda cabe em larguras compactas usuais com padding lateral de 24dp. Busca, ordenação e filtros remotos usam listas horizontais roláveis; não foi encontrada evidência estática de corte nesses controles.
 - Revisão dos detalhes: o conteúdo principal possui rolagem vertical, ações principais rolagem horizontal e indicadores de resumo usam FlowRow; a aba RomM permanece extensa para jogos com muitos metadados, mídias e notas. Manter como pendência avaliar seções internas recolhíveis após inspeção visual com registros densos.
 - PR #65 permanece aberta em Draft, sem merge. Testes de toque, TalkBack, escala de fonte e gamepad no aparelho continuam pendentes.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-29 (runs 2276 e 2280)
+- CI #46212267258 (run 2276), commit documental 3b49e567efb72fc01a744f598de7317a029dcaa9: a reexecução dos jobs falhos concluiu com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, check-style/Spotless e final-status aprovados. Artefato 15292215691, 46.731.683 bytes, SHA-256 902c5ab8ae842d69678a4e3a0c066a7008b919e0b735f8d09cbef8309b636113, expira em 2027-02-27. A falha anterior de resolução do KSP não se reproduziu no reteste e fica encerrada como falha transitória de dependência/ambiente.
+- CI #46215643229 (run 2280), commit de código 2f6eb9ee83748eac05f7ad58b60e4e1b0b32658e: concluída com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, check-style/Spotless (incluindo aplicação e verificação final) e final-status aprovados.
+- APK Debug da correção de alvos de toque 48dp: artefato 15292235324, 46.731.388 bytes, SHA-256 166e754c96ac8ab1ad5c43f58650e0c917e556640bb22657cd10e39aefd0797d, expira em 2027-02-27.
+- Nenhum commit adicional de formatação alterou o HEAD da PR após essas execuções; HEAD consultado: 47703515d471206586bbcc84a5e3e89272919117.
+- As duas execuções passaram integralmente nos jobs obrigatórios; etapas de publicação/notificação foram ignoradas conforme configuração.
+- A alteração de GameIconButton para 48dp está validada por build/testes automatizados. Continua pendente confirmação visual e de usabilidade no aparelho, especialmente com gamepad e escala de fonte ampliada.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
