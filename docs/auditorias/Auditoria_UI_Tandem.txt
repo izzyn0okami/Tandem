@@ -445,3 +445,14 @@ REVISÃO DOS ESTADOS DE NOTAS ROMM — 2026-11-28
 - Commit documental 5d00958309794a7a7b37d577eca6aac5d3330da2 não teve execução de PR CI retornada pela consulta de workflows; a próxima CI de código/HEAD poderá validar o conteúdo acumulado. Não marcar como CI aprovada.
 - Commit 82a2880bd9afa2571e6d418acbfe8896b34e96b9 depende de CI.
 - PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (CIs #2262–#2264)
+- Commit 5d00958309794a7a7b37d577eca6aac5d3330da2: CI #46202736037 (run 2262) concluída com sucesso. O job build-debug-apk executou testes unitários, compilou assembleLawnWithQuickstepGithubDebug e publicou o APK; check-style aplicou/verificou Spotless; final-status aprovado. Artefato 15286816164, 46.733.096 bytes, SHA-256 95e656f00dbb97454bf57f874e3efec4abd8c700382821f9c40261d1494596d5.
+- Commit 82a2880bd9afa2571e6d418acbfe8896b34e96b9: CI #46202778923 (run 2263) concluída com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, Spotless/check-style e final-status aprovados. Artefato 15287015677, 46.733.126 bytes, SHA-256 1e08ce6266dac197f5ddf86ace0d8defd0201e4967adb5c0ab42b032f41ae3c1.
+- HEAD atual be527f6f89cb51ad3ee179cf1da0901479d2bbc9: CI #46202789525 (run 2264) concluída com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, Spotless/check-style e final-status aprovados. Artefato 15286332094, 46.732.980 bytes, SHA-256 9828d3c069c26c15300ddf72354de0e51507e3aa3974452ec52a6a7e4e785a05.
+- Em todas as execuções, os jobs de estilo, build e final-status passaram; publicação/notificações foram ignoradas conforme esperado. Os três artefatos estão disponíveis e expiram em 2027-02-26.
+- A execução #2262 também confirmou a conclusão do commit automático de formatação Spotless, com verificação final aprovada. Não foi identificada pendência de formatação nessas execuções.
+- A correção dos estados de notas RomM (commit 82a2880...) e o conteúdo acumulado no HEAD be527f... estão cobertos por builds aprovados.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge. Testes físicos, acessibilidade e revisão visual continuam pendentes; CI não substitui validação no aparelho.
