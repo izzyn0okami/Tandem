@@ -2,6 +2,7 @@ package app.lawnchair.gamemode
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
@@ -118,7 +119,11 @@ internal fun RomMGameDataPanel(
         if (user == null) {
             Text("Ainda não há registro pessoal para este jogo. Salvar criará as propriedades da sua conta no RomM.", color = GameColors.textDim, fontSize = 12.sp)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             Column {
                 Text("No backlog", color = GameColors.textDim, fontSize = 12.sp)
                 Switch(checked = backlogged, onCheckedChange = { backlogged = it })
@@ -141,14 +146,20 @@ internal fun RomMGameDataPanel(
             "retired" to "Abandonado",
             "never_playing" to "Nunca jogar",
         )
-        statusOptions.chunked(3).forEach { options ->
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                options.forEach { (value, label) ->
-                    GameButton(label, onClick = { status = value }, enabled = !saving)
-                }
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            statusOptions.forEach { (value, label) ->
+                GameButton(label, onClick = { status = value }, enabled = !saving)
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             OutlinedTextField(
                 value = rating,
                 onValueChange = { rating = it.filter(Char::isDigit).take(2) },
