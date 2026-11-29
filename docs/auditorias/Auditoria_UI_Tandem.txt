@@ -465,3 +465,14 @@ REVISÃO RESPONSIVA DOS DETALHES — 2026-11-28
 - No momento do registro, ainda não havia execução de CI retornada para o commit 1cc9c33cc549469d9a14d7fc903470c5ea455a80. Não marcar como validado até a conclusão.
 - CI #46206588348 (run 2268) do commit documental anterior e366b5c966a2d31a631edde999a0a19e1ba4e4ee estava em andamento na última consulta; verificar resultado e artefatos.
 - PR #65 permanece aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO E RETIFICAÇÃO DE CI — 2026-11-28
+- CI #46206588348 (run 2268), commit documental e366b5c966a2d31a631edde999a0a19e1ba4e4ee: concluída com sucesso. Build Debug, testes unitários, Spotless/check-style e final-status aprovados. Artefato 15288277398, 46.733.267 bytes, SHA-256 4867904d30a223dca6b8b9b2288842dc7fc8bfb6590662c57c6d45645ee4163b.
+- CI #46206629215 (run 2269), correção responsiva 1cc9c33cc549469d9a14d7fc903470c5ea455a80: concluída com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, check-style e final-status aprovados. Artefato 15287353987, 46.733.081 bytes, SHA-256 fa0e34aed43098175d5129f06178fcb2b66df21b2002822fe978f6fbe8a503f3.
+- CI #46206643298 (run 2270), commit documental 0c319eea55da0ecf06677de8d1af74c870ff3fa2: build e testes passaram, mas check-style falhou somente na etapa de push do commit automático Spotless. Log do job confirma rejeição non-fast-forward porque a branch remota recebeu outro commit enquanto a execução tentava publicar a formatação. Não foi falha de compilação nem erro de estilo persistente.
+- Reteste CI #46206758151 (run 2273), HEAD ed343c1cd01f80c66a12ffb95c55a2c3b31e0638: todos os jobs passaram, incluindo Spotless automático, commit da formatação e verificação final. Testes unitários, build Debug e final-status aprovados. Artefato 15289525475, 46.733.068 bytes, SHA-256 7dbf9a5dff62c656a3158c847b3351ea6f0ff66bce317a679e618f443b6dcb62.
+- A falha #2270 foi resolvida pela execução posterior #2273; a formatação foi aplicada e validada. HEAD passou a ed343c1cd01f80c66a12ffb95c55a2c3b31e0638.
+- Nova revisão da aba RomM: encontrados três grupos rígidos no painel de dados pessoais (toggles, opções de status e campos numéricos) que poderiam exceder a largura de aparelhos estreitos. Alterados para FlowRow com quebra automática; removido import não utilizado. Commits 50aaba99925d5625ce32c4d4c69070c4201658dc e d1b60c28c5dfef354afcdc54f76bc29135c0c042. CI ainda pendente no momento deste registro.
+- A correção da Visão geral (FlowRow dos indicadores) está coberta pela CI #2269. A organização responsiva dos dados pessoais RomM ainda precisa de CI e inspeção visual no aparelho.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
