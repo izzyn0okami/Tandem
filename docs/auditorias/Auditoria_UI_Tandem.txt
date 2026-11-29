@@ -506,3 +506,13 @@ ATUALIZAÇÃO DE CI — 2026-11-29 (runs 2276 e 2280)
 - As duas execuções passaram integralmente nos jobs obrigatórios; etapas de publicação/notificação foram ignoradas conforme configuração.
 - A alteração de GameIconButton para 48dp está validada por build/testes automatizados. Continua pendente confirmação visual e de usabilidade no aparelho, especialmente com gamepad e escala de fonte ampliada.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+
+
+
+REVISÃO DO FOCO INICIAL NOS DETALHES — 2026-11-29
+- A inspeção do GameDetailScreen identificou que o foco inicial era solicitado exclusivamente ao botão principal de jogar ou baixar.
+- Para jogos remotos com múltiplas versões, não há botão de download direto no cabeçalho; nesses casos, o FocusRequester ficava sem alvo associado e a solicitação de foco falhava silenciosamente. Isso poderia deixar a navegação por controle sem um ponto inicial previsível.
+- Corrigido no commit 2e23d9f3d75a00a27058407f93c2f1e06d493cb5: quando não existe ação principal de jogar/baixar, o foco inicial passa para a aba “Visão geral”. Nos demais casos, o comportamento anterior é preservado.
+- A alteração depende de CI e teste com gamepad. Validar também o fluxo de jogos remotos com múltiplas versões.
+- ACI #46215643229 (run 2280) do ajuste anterior de alvos 48dp e a reexecução #46212267258 (run 2276) foram aprovadas; os artefatos e hashes estão registrados acima.
+- PR #65 permanece aberta em Draft, sem merge.
