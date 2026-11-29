@@ -545,3 +545,11 @@ ATUALIZAÇÃO DE CI — 2026-11-29 (reexecução #2288 e HEAD #2294)
 - As alterações de foco inicial (2e23d9f...) e de alvo mínimo de toque 48dp nos PlatformChip (52f06c9...) estão cobertas por CIs aprovadas. A correção de foco está validada por compilação/testes; comportamento físico com gamepad ainda requer teste no aparelho.
 - PR #65 permanece aberta, em Draft, base game-mode-m2-dev, HEAD 173b0c1466c6abfe9379e244d65c325a82190a93, sem merge.
 - Pendências de validação física/visual permanecem: Motorola Edge 30 Fusion, navegação por gamepad (incluindo jogos remotos com várias versões), toque, TalkBack, escala de fonte e telas compactas.
+
+
+ATUALIZAÇÃO DE CI E REVISÃO DA ABA ROMM — 2026-11-29
+- CI #46312853938 (execução #2297), commit documental 947db15ba66d464543c864762527aac191b2fca0: concluída com sucesso. check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status aprovados. O passo de formatação automática/commit foi concluído e a verificação final passou.
+- APK Debug: artefato 15330599095, 46.732.348 bytes, SHA-256 b644bdbd5f21541a6b7e5150ef9336f39ac075838e99c04ad01d6569fa424df5. Artefato disponível; expira em 2027-02-27.
+- Revisão da densidade vertical na aba RomM: os blocos secundários “Informações somente de leitura” e “Atividade atual no RomM” agora são recolhíveis, mantendo-se fechados inicialmente. Os dados pessoais editáveis e a ação de salvar permanecem sempre visíveis. Os conteúdos originais de leitura/atividade foram preservados; quando não há dados pessoais, a seção informa explicitamente essa condição.
+- Implementação no commit 494fdf226402c0c3da04747a91f65664ad287ed5, arquivo lawnchair/src/app/lawnchair/gamemode/RomMGameData.kt. A consulta de workflows para esse commit ainda não retornou execução; não considerar a alteração validada até CI de estilo, testes e build.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. Testes visuais e funcionais em aparelho continuam pendentes.
