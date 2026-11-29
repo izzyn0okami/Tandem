@@ -1241,7 +1241,13 @@ internal fun GameDetailScreen(
                         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 6.dp, bottom = 2.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        GameButton("Visão geral", { selectedDetailTab = "overview" }, compact = true, primary = selectedDetailTab == "overview")
+                        GameButton(
+                            "Visão geral",
+                            { selectedDetailTab = "overview" },
+                            modifier = if (local == null && (group == null || manyVersions)) Modifier.focusRequester(firstFocus) else Modifier,
+                            compact = true,
+                            primary = selectedDetailTab == "overview",
+                        )
                         GameButton("RomM", { selectedDetailTab = "romm" }, compact = true, primary = selectedDetailTab == "romm")
                         GameButton("Arquivos e versões", { selectedDetailTab = "files" }, compact = true, primary = selectedDetailTab == "files")
                         GameButton("Saves e sincronização", { selectedDetailTab = "saves" }, compact = true, primary = selectedDetailTab == "saves")
