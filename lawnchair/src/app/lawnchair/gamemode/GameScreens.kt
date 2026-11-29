@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -851,7 +852,7 @@ private fun PlatformTile(
 internal fun PlatformChip(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     FocusSurface(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.heightIn(min = 48.dp),
         shape = RoundedCornerShape(20.dp),
         background = if (selected) GameColors.surfaceHigh else GameColors.surface,
     ) {
