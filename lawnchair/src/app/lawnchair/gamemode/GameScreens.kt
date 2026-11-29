@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -1569,7 +1570,11 @@ internal fun GameDetailScreen(
                         )
                     }
                     if (selectedDetailTab == "overview") {
-                        Row(horizontalArrangement = Arrangement.spacedBy(28.dp), modifier = Modifier.padding(top = 8.dp)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(20.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.padding(top = 8.dp).fillMaxWidth(),
+                        ) {
                             Stat(stringResource(R.string.game_stat_playtime), formatPlaytime(history.playtimeMs))
                             Stat(
                                 stringResource(R.string.game_stat_last_played),
