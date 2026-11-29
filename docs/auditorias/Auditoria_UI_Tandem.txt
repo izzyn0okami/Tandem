@@ -485,3 +485,13 @@ ATUALIZAÇÃO DE CI — 2026-11-28 (runs 2275–2276)
 - CI #46212267258 (run 2276), execução documental: check-style/Spotless passou, mas o job de build/testes falhou antes de executar os testes ou compilar o app. A causa registrada no log foi indisponibilidade/resolução do plugin Gradle com.google.devtools.ksp versão 2.3.13 nos repositórios Google, Gradle Plugin Portal e Maven Central. Não há indicação de falha causada por código ou pelos testes da auditoria; entretanto, esta execução não valida o commit documental e não produziu APK.
 - A CI de código #2275 valida as alterações de FlowRow no painel de dados pessoais RomM. A falha da #2276 é classificada como falha de resolução de dependência externa do ambiente de build; requer nova execução para confirmação.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. A validação visual e funcional no aparelho continua pendente.
+
+
+
+REVISÃO DE ACESSIBILIDADE DOS CONTROLES — 2026-11-28
+- A inspeção do componente reutilizável GameIconButton identificou que o alvo clicável tinha 42dp, abaixo da referência recomendada de 48dp para interação por toque.
+- Ajustado para 48dp no commit 2f6eb9ee83748eac05f7ad58b60e4e1b0b32658e. A descrição semântica do botão foi preservada; o tamanho visual e a área interativa passam a ter 48dp.
+- A mudança é pequena e localizada, mas depende de CI e de verificação visual para confirmar que a navegação principal e cabeçalhos continuam proporcionais em telas compactas.
+- Revisão da Biblioteca: a grade usa largura de capa de 96dp e calcula no mínimo duas colunas; esse mínimo ainda cabe em larguras compactas usuais com padding lateral de 24dp. Busca, ordenação e filtros remotos usam listas horizontais roláveis; não foi encontrada evidência estática de corte nesses controles.
+- Revisão dos detalhes: o conteúdo principal possui rolagem vertical, ações principais rolagem horizontal e indicadores de resumo usam FlowRow; a aba RomM permanece extensa para jogos com muitos metadados, mídias e notas. Manter como pendência avaliar seções internas recolhíveis após inspeção visual com registros densos.
+- PR #65 permanece aberta em Draft, sem merge. Testes de toque, TalkBack, escala de fonte e gamepad no aparelho continuam pendentes.
