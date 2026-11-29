@@ -476,3 +476,12 @@ ATUALIZAÇÃO E RETIFICAÇÃO DE CI — 2026-11-28
 - Nova revisão da aba RomM: encontrados três grupos rígidos no painel de dados pessoais (toggles, opções de status e campos numéricos) que poderiam exceder a largura de aparelhos estreitos. Alterados para FlowRow com quebra automática; removido import não utilizado. Commits 50aaba99925d5625ce32c4d4c69070c4201658dc e d1b60c28c5dfef354afcdc54f76bc29135c0c042. CI ainda pendente no momento deste registro.
 - A correção da Visão geral (FlowRow dos indicadores) está coberta pela CI #2269. A organização responsiva dos dados pessoais RomM ainda precisa de CI e inspeção visual no aparelho.
 - PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (runs 2275–2276)
+- CI #46212255116 (run 2275), commit de código d1b60c28c5dfef354afcdc54f76bc29135c0c042: concluída com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, Spotless/check-style (incluindo commit automático de formatação e verificação final) e final-status aprovados.
+- APK Debug publicado: artefato 15290307902, 46.731.740 bytes, SHA-256 ced208c46bd02004d16510bba1fc101bb3de121e2864c21ba5054292d7c70132. Expiração informada: 2027-02-27.
+- CI #46212267258 (run 2276), execução documental: check-style/Spotless passou, mas o job de build/testes falhou antes de executar os testes ou compilar o app. A causa registrada no log foi indisponibilidade/resolução do plugin Gradle com.google.devtools.ksp versão 2.3.13 nos repositórios Google, Gradle Plugin Portal e Maven Central. Não há indicação de falha causada por código ou pelos testes da auditoria; entretanto, esta execução não valida o commit documental e não produziu APK.
+- A CI de código #2275 valida as alterações de FlowRow no painel de dados pessoais RomM. A falha da #2276 é classificada como falha de resolução de dependência externa do ambiente de build; requer nova execução para confirmação.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. A validação visual e funcional no aparelho continua pendente.
