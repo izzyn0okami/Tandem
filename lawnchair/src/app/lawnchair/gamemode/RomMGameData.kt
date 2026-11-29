@@ -47,6 +47,8 @@ internal fun RomMGameDataPanel(
     var message by remember(game.id) { mutableStateOf("") }
     var activity by remember(game.id) { mutableStateOf<List<RemoteActivity>?>(null) }
     var activityError by remember(game.id) { mutableStateOf("") }
+    var showReadOnlyInfo by remember(game.id) { mutableStateOf(false) }
+    var showActivity by remember(game.id) { mutableStateOf(false) }
 
     LaunchedEffect(game.id, RomMSettings.url(context), RomMSettings.token(context)) {
         activity = null
@@ -187,27 +189,39 @@ internal fun RomMGameDataPanel(
         GameButton("Salvar dados pessoais", onClick = ::save, primary = true, enabled = !saving)
         if (message.isNotBlank()) Text(message, color = if (message.startsWith("Falha") || message.contains("deve estar") || message.contains("não tem o escopo")) GameColors.danger else GameColors.textDim, fontSize = 11.sp)
 
-        Text("Informações somente de leitura", color = GameColors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-        user?.let {
-            Text("Criado: ${formatRomMDate(it.createdAtMs)} · Atualizado: ${formatRomMDate(it.updatedAtMs)}", color = GameColors.textDim, fontSize = 11.sp)
-            Text("Última partida no RomM: ${formatRomMDate(it.lastPlayedAtMs ?: 0L)}", color = GameColors.textDim, fontSize = 11.sp)
-            Text("Versão principal: ${if (it.isMainSibling) "Sim" else "Não"}", color = GameColors.textDim, fontSize = 11.sp)
-            if (it.pinnedMedia.isNotEmpty()) Text("Mídias fixadas: ${it.pinnedMedia.joinToString(" · ")}", color = GameColors.textDim, fontSize = 11.sp)
+        GameButton(
+            label = if (showReadOnlyInfo) "Ocultar informações somente de leitura" else "Mostrar informações somente de leitura",
+            onClick = { showReadOnlyInfo = !showReadOnlyInfo },
+            compact = true,
+        )
+        if (showReadOnlyInfo) {
+            user?.let {
+                Text("Criado: ${formatRomMDate(it.createdAtMs)} · Atualizado: ${formatRomMDate(it.updatedAtMs)}", color = GameColors.textDim, fontSize = 11.sp)
+                Text("Última partida no RomM: ${formatRomMDate(it.lastPlayedAtMs ?: 0L)}", color = GameColors.textDim, fontSize = 11.sp)
+                Text("Versão principal: ${if (it.isMainSibling) "Sim" else "Não"}", color = GameColors.textDim, fontSize = 11.sp)
+                if (it.pinnedMedia.isNotEmpty()) Text("Mídias fixadas: ${it.pinnedMedia.joinToString(" · ")}", color = GameColors.textDim, fontSize = 11.sp)
+            } ?: Text("O RomM ainda não retornou informações pessoais para este jogo.", color = GameColors.textDim, fontSize = 11.sp)
         }
-        Text("Atividade atual no RomM", color = GameColors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-        when {
-            activity == null -> Text("Consultando sessões ativas…", color = GameColors.textDim, fontSize = 11.sp)
+        GameButton(
+            label = if (showActivity) "Ocultar atividade atual no RomM" else "Mostrar atividade atual no RomM",
+            onClick = { showActivity = !showActivity },
+            compact = true,
+        )
+        if (showActivity) {
+            when {
+                activity == null -> Text("Consultando sessões ativas…", color = GameColors.textDim, fontSize = 11.sp)
 
-            activityError.isNotBlank() -> Text("Atividade indisponível: $activityError", color = GameColors.danger, fontSize = 11.sp)
+                activityError.isNotBlank() -> Text("Atividade indisponível: $activityError", color = GameColors.danger, fontSize = 11.sp)
 
-            activity!!.isEmpty() -> Text("Nenhuma sessão ativa informada pelo RomM.", color = GameColors.textDim, fontSize = 11.sp)
+                activity!!.isEmpty() -> Text("Nenhuma sessão ativa informada pelo RomM.", color = GameColors.textDim, fontSize = 11.sp)
 
-            else -> activity!!.forEach { session ->
-                Text(
-                    "${session.username} · ${session.deviceType} · desde ${formatRomMDate(session.startedAtMs)}",
-                    color = GameColors.textDim,
-                    fontSize = 11.sp,
-                )
+                else -> activity!!.forEach { session ->
+                    Text(
+                        "${session.username} · ${session.deviceType} · desde ${formatRomMDate(session.startedAtMs)}",
+                        color = GameColors.textDim,
+                        fontSize = 11.sp,
+                    )
+                }
             }
         }
     }
