@@ -516,3 +516,12 @@ REVISÃO DO FOCO INICIAL NOS DETALHES — 2026-11-29
 - A alteração depende de CI e teste com gamepad. Validar também o fluxo de jogos remotos com múltiplas versões.
 - ACI #46215643229 (run 2280) do ajuste anterior de alvos 48dp e a reexecução #46212267258 (run 2276) foram aprovadas; os artefatos e hashes estão registrados acima.
 - PR #65 permanece aberta em Draft, sem merge.
+
+
+
+REVISÃO DOS ALVOS DE TOQUE DOS FILTROS — 2026-11-29
+- A revisão do componente PlatformChip identificou que o conteúdo tinha apenas 7dp de padding vertical, resultando em área clicável inferior à referência de 48dp.
+- Aplicado tamanho mínimo de 48dp no modificador do componente, preservando a aparência horizontal e a navegação por foco. Commit 52f06c9c09b23f57488da5b4903f8d067eeed4c1.
+- A correção cobre chips de filtro de plataforma que reutilizam PlatformChip. A mudança depende de CI e inspeção visual para confirmar espaçamento e quebra em telas compactas.
+- A correção anterior do foco inicial dos detalhes, commit 2e23d9f3d75a00a27058407f93c2f1e06d493cb5, também está aguardando CI.
+- PR #65 permanece aberta em Draft, sem merge.
