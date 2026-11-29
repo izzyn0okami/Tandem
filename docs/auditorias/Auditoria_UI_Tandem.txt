@@ -456,3 +456,12 @@ ATUALIZAÇÃO DE CI — 2026-11-28 (CIs #2262–#2264)
 - A execução #2262 também confirmou a conclusão do commit automático de formatação Spotless, com verificação final aprovada. Não foi identificada pendência de formatação nessas execuções.
 - A correção dos estados de notas RomM (commit 82a2880...) e o conteúdo acumulado no HEAD be527f... estão cobertos por builds aprovados.
 - PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge. Testes físicos, acessibilidade e revisão visual continuam pendentes; CI não substitui validação no aparelho.
+
+
+REVISÃO RESPONSIVA DOS DETALHES — 2026-11-28
+- A inspeção da aba Visão geral encontrou três indicadores de resumo (tempo jogado, última sessão e origem) organizados em uma Row sem quebra. Em telas estreitas, valores localizados ou textos maiores poderiam ultrapassar a largura disponível e ficar cortados.
+- Corrigido no commit 1cc9c33cc549469d9a14d7fc903470c5ea455a80: os indicadores passaram para FlowRow, com espaçamento horizontal/vertical e preenchimento da largura disponível. Em telas largas permanecem na mesma linha; em telas menores podem quebrar em linhas sem overflow.
+- A correção é estática e precisa de validação por build e inspeção visual em aparelho, incluindo escala de fonte ampliada.
+- No momento do registro, ainda não havia execução de CI retornada para o commit 1cc9c33cc549469d9a14d7fc903470c5ea455a80. Não marcar como validado até a conclusão.
+- CI #46206588348 (run 2268) do commit documental anterior e366b5c966a2d31a631edde999a0a19e1ba4e4ee estava em andamento na última consulta; verificar resultado e artefatos.
+- PR #65 permanece aberta em Draft, sem merge.
