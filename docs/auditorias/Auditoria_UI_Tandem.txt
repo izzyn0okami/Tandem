@@ -525,3 +525,12 @@ REVISÃO DOS ALVOS DE TOQUE DOS FILTROS — 2026-11-29
 - A correção cobre chips de filtro de plataforma que reutilizam PlatformChip. A mudança depende de CI e inspeção visual para confirmar espaçamento e quebra em telas compactas.
 - A correção anterior do foco inicial dos detalhes, commit 2e23d9f3d75a00a27058407f93c2f1e06d493cb5, também está aguardando CI.
 - PR #65 permanece aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-29 (runs 2286 e 2288)
+- CI #46268795025 (run 2286), commit de código 2e23d9f3d75a00a27058407f93c2f1e06d493cb5: concluída com sucesso. check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status aprovados. Artefato 15313327730, 46.732.106 bytes, SHA-256 674182e58bf82c26fbd6f2010dbcd94ded40fba53c788daa2e12e3ac7ed7e73a, expira em 2027-02-27.
+- CI #46268874834 (run 2288), commit de código 52f06c9c09b23f57488da5b4903f8d067eeed4c1: testes unitários e build assembleLawnWithQuickstepGithubDebug passaram e o APK foi publicado. Artefato 15313236983, 46.732.273 bytes, SHA-256 8f24b9313153da2a9a3749bbc937187fb64df98d7bc85799c2353cc196761f7a, expira em 2027-02-27.
+- Na CI #2288, check-style falhou durante a configuração Gradle/execução de spotlessApply, antes de aplicar ou verificar formatação. O log registra que o plugin com.google.devtools.ksp:2.3.13 não pôde ser resolvido nos repositórios Google, Gradle Plugin Portal e Maven Central. O build principal, testes e geração do APK passaram; não há evidência nesta execução de falha de estilo causada pelo código.
+- Foi solicitada reexecução somente dos jobs falhos da CI #2288. Resultado da reexecução será registrado após consulta; até lá, check-style permanece pendente e a CI não deve ser considerada integralmente aprovada.
+- A correção de foco inicial nos detalhes (2e23d9f...) está validada pela CI #2286. A altura mínima de 48dp dos filtros PlatformChip (52f06c9...) está validada em testes/build, mas aguarda aprovação da etapa check-style e inspeção visual no aparelho.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. Testes físicos de foco/gamepad, toque, TalkBack e escala de fonte continuam pendentes.
