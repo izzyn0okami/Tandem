@@ -609,3 +609,12 @@ OTIMIZAÇÃO DO PAINEL DE ATIVIDADE ROMM — 2026-11-29
 - Benefício esperado: evitar requisições de rede desnecessárias ao navegar pelos detalhes e reduzir trabalho quando a atividade não é consultada.
 - CI de estilo, testes unitários e build Debug APK pendentes; não considerar validado até conclusão da CI.
 - PR #65 permanece aberta em Draft, sem merge.
+
+
+REVISÃO ESTÁTICA DA NAVEGAÇÃO PRINCIPAL — 2026-11-29
+- Conferidos TopBar, seleção de abas, ciclo L1/R1, abertura de sub-telas de Configurações e retorno pelo BackHandler em GameModeActivity.kt.
+- As quatro áreas principais continuam acessíveis (Biblioteca, Música, Conquistas e Configurações); L1/R1 percorre GameTab.entries quando não há detalhes abertos.
+- As sub-telas BIOS, Emuladores, Pastas, Núcleos, Scraper e RomM ficam subordinadas a Configurações; seleção de outra aba fecha os estados dessas sub-telas.
+- O botão B/voltar fecha primeiro a sub-tela ativa ou os detalhes, sem encerrar o modo de jogos. Nenhuma duplicidade funcional ou rota sem retorno foi confirmada nesta leitura estática.
+- Pendência: validar ordem de foco e navegação direcional com controle físico, além de conferir a disposição em telas estreitas; a leitura de código não substitui o teste real.
+- Nenhuma alteração de navegação aplicada nesta etapa.
