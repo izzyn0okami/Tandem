@@ -50,7 +50,8 @@ internal fun RomMGameDataPanel(
     var showReadOnlyInfo by remember(game.id) { mutableStateOf(false) }
     var showActivity by remember(game.id) { mutableStateOf(false) }
 
-    LaunchedEffect(game.id, RomMSettings.url(context), RomMSettings.token(context)) {
+    LaunchedEffect(game.id, RomMSettings.url(context), RomMSettings.token(context), showActivity) {
+        if (!showActivity) return@LaunchedEffect
         activity = null
         activityError = ""
         if (RomMSettings.isConnected(context)) {
