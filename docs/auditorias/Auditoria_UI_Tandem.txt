@@ -554,3 +554,12 @@ ATUALIZAÇÃO DE CI E REVISÃO DA ABA ROMM — 2026-11-29
 - Implementação no commit 494fdf226402c0c3da04747a91f65664ad287ed5, arquivo lawnchair/src/app/lawnchair/gamemode/RomMGameData.kt. CI #46319074819 (execução #2299) concluída com sucesso: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status aprovados. Spotless aplicou formatação e criou o commit automático; verificação final passou.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. Testes visuais e funcionais em aparelho continuam pendentes.
 - APK da CI #2299: artefato 15333308689, 46.733.272 bytes, SHA-256 c1b7f30c5e875e421bc86f25db5a06f5f8d01124a9a14a77ad3fd02fe44ed2dc; expira em 2027-02-27. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46319074819.
+
+
+CONTINUAÇÃO DA AUDITORIA — 2026-11-29
+- CI #46319074819 (execução #2299), commit de código 494fdf226402c0c3da04747a91f65664ad287ed5: concluída com sucesso. check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status aprovados. O Spotless executou a formatação automática e a verificação final passou.
+- APK Debug da CI #2299: artefato 15333308689, 46.733.272 bytes, SHA-256 c1b7f30c5e875e421bc86f25db5a06f5f8d01124a9a14a77ad3fd02fe44ed2dc. Expira em 2027-02-27. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46319074819.
+- Nova melhoria: a seção de metadados extensos da aba RomM agora pode ser expandida/recolhida e começa recolhida. O conteúdo só aparece quando o usuário solicita; a seção só é apresentada quando existem metadados. Implementação no arquivo lawnchair/src/app/lawnchair/gamemode/GameScreens.kt, commit 4945acf9ad7581cf7a9c993ead53829f52ad5863.
+- CI desta última alteração ainda não foi localizada/iniciada na consulta inicial. Não considerar validada até aprovação de estilo, testes unitários e build.
+- A consulta de execução para o commit documental 66af82be4297578664a71847297d7fd12168f435 não retornou workflow PR; alteração documental registrada na branch.
+- PR #65 segue aberta em Draft, sem merge. Validação visual/física permanece pendente.
