@@ -1140,6 +1140,7 @@ internal fun GameDetailScreen(
     val detailScope = rememberCoroutineScope()
     var showAchievements by remember(entry.key) { mutableStateOf(false) }
     var selectedDetailTab by remember(entry.key) { mutableStateOf("overview") }
+    var showRomMMetadata by remember(entry.key) { mutableStateOf(false) }
     val achievements by produceState<List<RaEntry>?>(null, entry.key) {
         value = if (local != null) withContext(Dispatchers.IO) { loadAchievementPreview(context, local.path) } else null
     }
@@ -1633,9 +1634,16 @@ internal fun GameDetailScreen(
                             RomMMediaPanel(games = detailGames)
                         }
                         if (metadataText.isNotBlank()) {
-                            Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(top = 8.dp).fillMaxWidth().widthIn(max = 520.dp)) {
-                                Text("Metadados do RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                                Text(metadataText, color = GameColors.textDim, fontSize = 12.sp)
+                            GameButton(
+                                label = if (showRomMMetadata) "Ocultar metadados do RomM" else "Mostrar metadados do RomM",
+                                onClick = { showRomMMetadata = !showRomMMetadata },
+                                compact = true,
+                                modifier = Modifier.padding(top = 8.dp),
+                            )
+                            if (showRomMMetadata) {
+                                Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp)) {
+                                    Text(metadataText, color = GameColors.textDim, fontSize = 12.sp)
+                                }
                             }
                         }
                     }
