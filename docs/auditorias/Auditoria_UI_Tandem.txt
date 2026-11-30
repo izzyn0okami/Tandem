@@ -580,3 +580,11 @@ REVISÃO ESTÁTICA CONTINUADA DA BIBLIOTECA — 2026-11-29
 - Achado de experiência visual: a seção “Para descobrir” pode incluir jogos que já aparecem na faixa “Adicionados recentemente” quando há menos de dez jogos sem histórico. Isso pode duplicar capas na mesma página e reduzir a utilidade da seção de descoberta.
 - Correção proposta: excluir da seleção “Para descobrir” os caminhos já presentes em “Adicionados recentemente”, mantendo a prioridade para jogos nunca jogados e, depois, os mais antigos. Alteração de código ainda não aplicada; depende de revisão e CI.
 - Nenhuma função foi removida. PR #65 permanece aberta em Draft, sem merge.
+
+
+CORREÇÃO DA SEÇÃO “PARA DESCOBRIR” — 2026-11-29
+- Implementada no commit 60d5e66f88bb592e434051913d9b52e49e522073 a exclusão dos jogos locais que já aparecem na faixa “Adicionados recentemente”.
+- A seleção continua priorizando jogos sem histórico de partidas e, em seguida, os jogos há mais tempo não jogados; jogos somente remotos continuam elegíveis.
+- A lista de caminhos recentes passa a ser uma dependência explícita do cálculo memorizado da seção, evitando manter uma seleção desatualizada quando o histórico recente muda.
+- CI de estilo, testes unitários e build Debug APK ainda pendentes. Não considerar a correção validada até conclusão da CI.
+- PR #65 permanece aberta em Draft, sem merge.
