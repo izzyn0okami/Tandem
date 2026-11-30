@@ -588,3 +588,15 @@ CORREÇÃO DA SEÇÃO “PARA DESCOBRIR” — 2026-11-29
 - A lista de caminhos recentes passa a ser uma dependência explícita do cálculo memorizado da seção, evitando manter uma seleção desatualizada quando o histórico recente muda.
 - CI de estilo, testes unitários e build Debug APK ainda pendentes. Não considerar a correção validada até conclusão da CI.
 - PR #65 permanece aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-29 (CI #2310)
+- CI #46335086366, commit de código 60d5e66f88bb592e434051913d9b52e49e522073: concluída com sucesso.
+- check-style/Spotless: sucesso; formatação automática e verificação final concluídas.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15339688256, 46.732.919 bytes, SHA-256 d6f703d87893e30e09e8ea9e15b51ad15ab61a4685df3806550f374c9c2ef7b4; expira em 2027-02-28.
+- final-status: sucesso; etapas de publicação/notificação ignoradas conforme esperado.
+- Correção validada: seção “Para descobrir” exclui jogos locais já exibidos em “Adicionados recentemente”, preservando a prioridade de jogos sem histórico e os mais antigos; jogos exclusivamente remotos permanecem elegíveis.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46335086366.
+- PR #65 segue aberta em Draft, sem merge. A validação visual/física continua pendente.
