@@ -274,10 +274,12 @@ internal fun LibraryScreen(
     }
     val entryByPath = remember(entries) { entries.flatMap { entry -> entry.locals.map { it.path to entry } }.toMap() }
     val platforms = remember(entries) { entries.map { it.platform }.distinctBy { it.slug } }
-    val discover = remember(entries, version) {
-        entries.sortedBy { entry ->
-            entry.local?.let { PlayHistory.get(context, it.path).lastPlayedMs } ?: 0L
-        }.take(10)
+    val recentPaths = remember(recent) { recent.mapTo(hashSetOf()) { it.path } }
+    val discover = remember(entries, version, recentPaths) {
+        entries.filter { entry -> entry.local?.path?.let { it !in recentPaths } ?: true }
+            .sortedBy { entry ->
+                entry.local?.let { PlayHistory.get(context, it.path).lastPlayedMs } ?: 0L
+            }.take(10)
     }
     val hasRemoteFilters = collectionFilter != null || remoteFilters.isActive || sortBy.isNotEmpty()
     val searchedEntries = remember(entries, normalizedSearch, remoteSearchIds, hasRemoteFilters) {
