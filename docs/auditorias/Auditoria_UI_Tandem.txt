@@ -197,8 +197,7 @@ ATUALIZAÇÃO DE VALIDAÇÃO — 2026-11-28 (HEAD 033a5bcf4ffa918f3559b2541fa10e
 - check-style: sucesso; Spotless aplicado e verificação final aprovada.
 - Run unit tests: sucesso.
 - Build APK (assembleLawnWithQuickstepGithubDebug): sucesso.
-- Upload artifact: sucesso. Artefato: assembleLawnWithQuickstepGithubDebug (ID 15244371690; 46.7 MB; SHA-256 6c314404641e020049d5c65a5eef19b10ae26973e03e57e797558fc28032f063; expira em 2027-02-26).
-- Execução adicional #46097638980 no mesmo HEAD também concluiu com sucesso em formatação, testes e build.
+- Upload artifact: sucesso. Artefato: assembleLawnWithQuickstepGithubDebug (ID 15244371690; 46.7 MB; SHA-256 6c314404641e020049d5c65a5eef19b10ae26973e03e57e797558fc28032f063; expira em 2027-02-26).- Execução adicional #46097638980 no mesmo HEAD também concluiu com sucesso em formatação, testes e build.
 - Correção de parâmetros de GameScreenHeader e omissão de dados pessoais RomM não preenchidos estão incluídas no HEAD validado.
 - CI e build automatizado estão concluídos; validação visual/funcional no aparelho continua pendente. Não declarar auditoria encerrada antes do teste do usuário.
 - PR #65 continua aberta em Draft, base game-mode-m2-dev; nenhuma mesclagem foi realizada.
@@ -397,8 +396,7 @@ REVISÃO RESPONSIVA DA BIBLIOTECA — 2026-11-28
 
 ATUALIZAÇÃO DE CI — 2026-11-28 (QUATRO EXECUÇÕES CONCLUÍDAS)
 - Commit 03948bc35da46c34dc3e2cc92abcae489ecf5198: CI #46199908860 concluída com sucesso. check-style/Spotless (incluindo aplicação e verificação final), testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status aprovados. Artefato ID 15284783413, tamanho 46.732.248 bytes, SHA-256 fa8fcc0a0ee1ebd37be1b33ad2941c58e780b3d287c25194619609a9a71d1565, expira em 2027-02-26.
-- Commit 0271a3535073c4b0b99c7881056c295ff4eaa9c4: CI #46199925070 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15284989766, tamanho 46.731.955 bytes, SHA-256 32fbde328bfe568c2a16d77f029eb63bac79695a4b539b4e0631f3e2dad21dd8, expira em 2027-02-26.
-- Commit a1a46ca927a63842183b8246354dd49914ac0963: CI #46199959609 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15285517848, tamanho 46.732.792 bytes, SHA-256 d1d58547acaa41960b2eb581392f5768a6ca54a3bd24bf47bf5a50858a127bee, expira em 2027-02-26.
+- Commit 0271a3535073c4b0b99c7881056c295ff4eaa9c4: CI #46199925070 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15284989766, tamanho 46.731.955 bytes, SHA-256 32fbde328bfe568c2a16d77f029eb63bac79695a4b539b4e0631f3e2dad21dd8, expira em 2027-02-26.- Commit a1a46ca927a63842183b8246354dd49914ac0963: CI #46199959609 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15285517848, tamanho 46.732.792 bytes, SHA-256 d1d58547acaa41960b2eb581392f5768a6ca54a3bd24bf47bf5a50858a127bee, expira em 2027-02-26.
 - Commit documental a86caebd087b42afc3daf41b5e48ce338c851040: CI #46199967150 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15285148983, tamanho 46.732.732 bytes, SHA-256 6b0b9f692c3c5f653fbfb4eaf245ebc17d029a33b42b51156d72f8fd3010c922, expira em 2027-02-26.
 - Em todas as quatro execuções, etapas de publicação/notificação foram ignoradas conforme esperado; não houve falha de estilo, testes ou build.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
@@ -563,3 +561,22 @@ CONTINUAÇÃO DA AUDITORIA — 2026-11-29
 - CI desta última alteração ainda não foi localizada/iniciada na consulta inicial. Não considerar validada até aprovação de estilo, testes unitários e build.
 - A consulta de execução para o commit documental 66af82be4297578664a71847297d7fd12168f435 não retornou workflow PR; alteração documental registrada na branch.
 - PR #65 segue aberta em Draft, sem merge. Validação visual/física permanece pendente.
+
+ATUALIZAÇÃO DE CI — 2026-11-29 (CI #2304)
+- CI #46333462287, commit de código 4945acf9ad7581cf7a9c993ead53829f52ad5863: concluída com sucesso.
+- check-style/Spotless: sucesso; aplicação automática e verificação final concluídas.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15339835772, 46.733.365 bytes, SHA-256 2592defe67e18e3c1da71fe614160d4b2e3ae3b4458cb95446bd8d3a323d345c; expira em 2027-02-28.
+- final-status: sucesso. Etapas de release/notificação foram ignoradas conforme esperado.
+- Alteração validada: metadados extensos da aba RomM agora ficam em seção recolhível, fechada inicialmente; conteúdo renderizado somente quando expandido e seção omitida quando não há metadados.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46333462287.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. HEAD consultado após a CI: 7886e60ca669782e9e2cb8c43cdc17d066c7282a.
+- A CI valida estilo, testes unitários e compilação; inspeção visual e teste físico no Motorola Edge 30 Fusion continuam pendentes.
+
+REVISÃO ESTÁTICA CONTINUADA DA BIBLIOTECA — 2026-11-29
+- Reexaminados os estados de pesquisa remota, filtros, ordenação, paginação, seções da página inicial e cálculo do destino do atalho Y em GameScreens.kt.
+- O cálculo do índice da seção Plataformas contabiliza corretamente a busca, resumo, destaque, recentes, descoberta, coleções (inclusive erro sem itens) e filtros RomM quando conectados.
+- Achado de experiência visual: a seção “Para descobrir” pode incluir jogos que já aparecem na faixa “Adicionados recentemente” quando há menos de dez jogos sem histórico. Isso pode duplicar capas na mesma página e reduzir a utilidade da seção de descoberta.
+- Correção proposta: excluir da seleção “Para descobrir” os caminhos já presentes em “Adicionados recentemente”, mantendo a prioridade para jogos nunca jogados e, depois, os mais antigos. Alteração de código ainda não aplicada; depende de revisão e CI.
+- Nenhuma função foi removida. PR #65 permanece aberta em Draft, sem merge.
