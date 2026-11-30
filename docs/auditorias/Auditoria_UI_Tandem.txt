@@ -600,3 +600,12 @@ ATUALIZAÇÃO DE CI — 2026-11-29 (CI #2310)
 - Correção validada: seção “Para descobrir” exclui jogos locais já exibidos em “Adicionados recentemente”, preservando a prioridade de jogos sem histórico e os mais antigos; jogos exclusivamente remotos permanecem elegíveis.
 - Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46335086366.
 - PR #65 segue aberta em Draft, sem merge. A validação visual/física continua pendente.
+
+
+OTIMIZAÇÃO DO PAINEL DE ATIVIDADE ROMM — 2026-11-29
+- Identificado que a consulta de atividade atual do RomM era executada ao abrir os detalhes, mesmo com a seção “Atividade atual no RomM” recolhida.
+- Corrigido em RomMGameData.kt no commit 699e2b2b6aaa492389cd64dc12283e15bfeaa220: a consulta agora só começa quando o usuário expande a seção.
+- A mudança mantém o indicador de carregamento, a mensagem de erro e o estado vazio já existentes. Ao abrir novamente, a consulta é renovada.
+- Benefício esperado: evitar requisições de rede desnecessárias ao navegar pelos detalhes e reduzir trabalho quando a atividade não é consultada.
+- CI de estilo, testes unitários e build Debug APK pendentes; não considerar validado até conclusão da CI.
+- PR #65 permanece aberta em Draft, sem merge.
