@@ -1147,6 +1147,7 @@ internal fun GameDetailScreen(
     val detailScope = rememberCoroutineScope()
     var showAchievements by remember(entry.key) { mutableStateOf(false) }
     var showRomMMetadata by remember(entry.key) { mutableStateOf(false) }
+    var showRomMMedia by remember(entry.key) { mutableStateOf(false) }
     var showAssociatedFiles by remember(entry.key) { mutableStateOf(false) }
     val achievements by produceState<List<RaEntry>?>(null, entry.key) {
         value = if (local != null) withContext(Dispatchers.IO) { loadAchievementPreview(context, local.path) } else null
@@ -1656,8 +1657,20 @@ internal fun GameDetailScreen(
                         detailGames.firstOrNull()?.let { remoteGame ->
                             RomMGameDataPanel(game = remoteGame)
                         }
-                        detailGames.firstOrNull()?.let { remoteGame ->
-                            RomMMediaPanel(games = detailGames)
+                        if (detailGames.isNotEmpty()) {
+                            GameButton(
+                                label = if (showRomMMedia) {
+                                    "Ocultar mídias, documentos e ferramentas do RomM"
+                                } else {
+                                    "Mostrar mídias, documentos e ferramentas do RomM"
+                                },
+                                onClick = { showRomMMedia = !showRomMMedia },
+                                compact = true,
+                                modifier = Modifier.padding(top = 8.dp),
+                            )
+                            if (showRomMMedia) {
+                                RomMMediaPanel(games = detailGames)
+                            }
                         }
                         if (metadataText.isNotBlank()) {
                             GameButton(
