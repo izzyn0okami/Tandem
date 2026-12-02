@@ -1145,6 +1145,7 @@ internal fun GameDetailScreen(
     val detailScope = rememberCoroutineScope()
     var showAchievements by remember(entry.key) { mutableStateOf(false) }
     var showRomMMetadata by remember(entry.key) { mutableStateOf(false) }
+    var showAssociatedFiles by remember(entry.key) { mutableStateOf(false) }
     val achievements by produceState<List<RaEntry>?>(null, entry.key) {
         value = if (local != null) withContext(Dispatchers.IO) { loadAchievementPreview(context, local.path) } else null
     }
@@ -1668,38 +1669,49 @@ internal fun GameDetailScreen(
                         }
                         if (associatedFiles.isNotEmpty()) {
                             Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(top = 8.dp).fillMaxWidth().widthIn(max = 520.dp)) {
-                                Text("Arquivos associados do RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                                associatedFiles.forEach { file ->
-                                    val category = file.category?.replaceFirstChar { it.uppercase() } ?: "Jogo"
-                                    val size = when {
-                                        file.sizeBytes <= 0L -> "Tamanho não informado"
-                                        file.sizeBytes < 1024L -> file.sizeBytes.toString() + " bytes"
-                                        else -> (file.sizeBytes / 1024).toString() + " KB"
-                                    }
-                                    val hashes = listOfNotNull(
-                                        file.crcHash?.let { "CRC: $it" },
-                                        file.md5Hash?.let { "MD5: $it" },
-                                        file.sha1Hash?.let { "SHA-1: $it" },
-                                    )
-                                    Column(
-                                        verticalArrangement = Arrangement.spacedBy(3.dp),
-                                        modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
-                                    ) {
-                                        Text(file.fileName, color = GameColors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                                        Text(
-                                            text = buildString {
-                                                append(category)
-                                                append(" · ")
-                                                append(size)
-                                                if (file.isTopLevel) append(" · Arquivo principal")
-                                                append(" · ID ")
-                                                append(file.id)
-                                            },
-                                            color = GameColors.textDim,
-                                            fontSize = 11.sp,
+                                GameButton(
+                                    label = if (showAssociatedFiles) {
+                                        "Ocultar arquivos associados (${associatedFiles.size})"
+                                    } else {
+                                        "Mostrar arquivos associados (${associatedFiles.size})"
+                                    },
+                                    onClick = { showAssociatedFiles = !showAssociatedFiles },
+                                    compact = true,
+                                )
+                                if (showAssociatedFiles) {
+                                    Text("Arquivos associados do RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                    associatedFiles.forEach { file ->
+                                        val category = file.category?.replaceFirstChar { it.uppercase() } ?: "Jogo"
+                                        val size = when {
+                                            file.sizeBytes <= 0L -> "Tamanho não informado"
+                                            file.sizeBytes < 1024L -> file.sizeBytes.toString() + " bytes"
+                                            else -> (file.sizeBytes / 1024).toString() + " KB"
+                                        }
+                                        val hashes = listOfNotNull(
+                                            file.crcHash?.let { "CRC: ${it}" },
+                                            file.md5Hash?.let { "MD5: ${it}" },
+                                            file.sha1Hash?.let { "SHA-1: ${it}" },
                                         )
-                                        hashes.forEach { hash ->
-                                            Text(hash, color = GameColors.textDim, fontSize = 10.sp)
+                                        Column(
+                                            verticalArrangement = Arrangement.spacedBy(3.dp),
+                                            modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                                        ) {
+                                            Text(file.fileName, color = GameColors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                            Text(
+                                                text = buildString {
+                                                    append(category)
+                                                    append(" · ")
+                                                    append(size)
+                                                    if (file.isTopLevel) append(" · Arquivo principal")
+                                                    append(" · ID ")
+                                                    append(file.id)
+                                                },
+                                                color = GameColors.textDim,
+                                                fontSize = 11.sp,
+                                            )
+                                            hashes.forEach { hash ->
+                                                Text(hash, color = GameColors.textDim, fontSize = 10.sp)
+                                            }
                                         }
                                     }
                                 }
