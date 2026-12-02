@@ -693,7 +693,7 @@ MELHORIA VISUAL — STATUS PESSOAL ROMM — 2026-12-02
 - Identificado que os botões de status pessoal na aba RomM não indicavam visualmente qual opção estava selecionada.
 - Alterado RomMGameData.kt: o status atual agora usa o destaque primário do componente GameButton; ao selecionar outro status, o destaque acompanha imediatamente a nova opção. O estado “Não definido” também é destacado quando status está vazio.
 - Alteração enviada no commit e1f96e3664f8f92a0c83b7feaddad185f8d3627a.
-- A mudança ainda aguarda CI de estilo, testes unitários e build Debug APK. Não considerar validada até conclusão da CI.
+- Validação concluída pela CI #2346 (run 46979114789): estilo/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. A seleção visual do status pessoal está validada.
 - PR #65 permanece aberta em Draft, sem merge.
 
 
@@ -706,3 +706,12 @@ ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2346)
 - final-status: sucesso. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46979114789.
 - Alteração validada: os botões de status pessoal na aba RomM destacam a opção selecionada, inclusive “Não definido”; o destaque acompanha o estado local escolhido.
 - PR #65 permanece aberta em Draft, sem merge. Revisão visual/física e acessibilidade no aparelho continuam pendentes.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2350 e #2351)
+- CI #46980977981 (#2350), commit documental 9ee9036f12ab37d5ef3db737af3173dfa00c1495: check-style/Spotless, build Debug APK, upload e final-status concluídos com sucesso. Artefato 15661360176, 46.735.567 bytes, SHA-256 c585759accfe10eef3f8f643bb209b2a50abf9b5218243434006f49c2e552659; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46980977981.
+- CI #46981004628 (#2351), HEAD de código 280ead5ed69b1f2f046a3a50d09fb752dffdb075: a primeira tentativa falhou antes dos testes por indisponibilidade/resolução do plugin Gradle KSP 2.3.13. Após reexecução somente dos jobs falhos, check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluíram com sucesso.
+- APK validado na reexecução: artefato 15660709250, 46.735.438 bytes, SHA-256 7b76d9bb7e62a781a14764b1a1e0e7c5baef1bebb84b7cf28065ca7d6c7002bf; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46981004628.
+- Alteração validada no HEAD 280ead5ed69b1f2f046a3a50d09fb752dffdb075: botões de status pessoal RomM usam apresentação compacta, permitindo opções lado a lado e quebra de linha conforme a largura disponível, mantendo o destaque da opção selecionada.
+- A falha inicial KSP foi transitória e não se reproduziu na reexecução; não houve falha de teste ou erro de compilação de código.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 280ead5ed69b1f2f046a3a50d09fb752dffdb075, sem merge. Revisão visual/física, acessibilidade e testes no aparelho continuam pendentes.
