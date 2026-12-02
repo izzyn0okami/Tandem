@@ -737,3 +737,20 @@ ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2358)
 - Alteração validada: a seção de mídias, documentos e ferramentas de patch RomM inicia recolhida e só compõe RomMMediaPanel após expansão explícita. Isso evita consultas de trilhas e processamento/carregamento de miniaturas antes de o usuário solicitar a seção, preservando os recursos existentes quando expandida.
 - PR #65 permanece aberta em Draft, sem merge. HEAD atual da branch deve ser confirmado após a atualização documental.
 
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2359, #2362 e #2363)
+- CI #46989916749 (#2359), HEAD cb14731064d8db6e15213bb17b0574799e90cc24: build Debug APK, check-style/Spotless e final-status concluídos com sucesso. Artefato 15664626814, 46.740.806 bytes, SHA-256 817915efe42bc1b7a10c5dc1bdadc15df1168103900ee0b740ea097118bc7088; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46989916749.
+- CI #46992676760 (#2362), commit documental 51dd41f19acd54ace159895674ca28881c19b906: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato 15665476865, 46.741.144 bytes, SHA-256 7b61bd697731a056971d10ec4e75f7fb0200e9118c1346b25866f673b3652f3c; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46992676760.
+- CI #46992732535 (#2363), HEAD de código 792d402f6e14fb3f2bd67a1b291819e6d5e8cec4: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato 15666201512, 46.742.192 bytes, SHA-256 58ca3427189e5538156da78917f89035e7ea110e6ad96f5d19db9d7bb98116a2; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46992732535.
+- Alteração validada na CI #2363: a identificação técnica e as versões RomM na aba Arquivos e versões começam recolhidas; permanecem acessíveis por expansão, sem remover IDs, nomes ou vínculos técnicos.
+- Nas três execuções, todos os jobs essenciais passaram. Os jobs de publicação, notificações e release foram ignorados conforme esperado.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 792d402f6e14fb3f2bd67a1b291819e6d5e8cec4, sem merge.
+
+REVISÃO DE DENSIDADE — ABA SAVES E SINCRONIZAÇÃO — 2026-12-02
+- Inspeção estática de GameScreens.kt: o histórico remoto de SRAM é carregado somente após solicitação e ordenado do mais recente para o mais antigo. Cada versão preserva data, núcleo, tamanho, hash parcial e ação individual de restauração.
+- O resumo da inspeção de sincronização permanece visível, enquanto detalhes técnicos ficam em seção expansível. A sincronização informa uploads, downloads, conflitos preservados, exclusões/ações desconhecidas recusadas e falhas.
+- Ponto de atenção identificado: quando o servidor retorna muitas versões SRAM, a lista expandida cria uma sequência longa de metadados e botões de restauração individuais. Não há perda funcional, mas a densidade vertical pode ficar excessiva em telas de telefone.
+- Próxima melhoria proposta: manter o histórico integral e ordenado, mostrar inicialmente um pequeno conjunto das versões mais recentes e oferecer “Mostrar todas as versões”/“Mostrar menos”. Cada versão continuará com restauração individual e os dados completos serão preservados. Não limitar nem excluir versões do servidor.
+- Também revisar a apresentação dos resultados de inspeção/sincronização para manter detalhes técnicos recolhíveis e ações críticas sempre explícitas.
+
