@@ -1089,7 +1089,8 @@ internal fun GameDetailScreen(
         }.trim()
     }
     val noteGames = remember(entry.key) { group?.versions?.filter { it.hasNotes }.orEmpty() }
-    val rommNotes by produceState<Result<List<Pair<String, RemoteGameNote>>>?>(null, entry.key, RomMSettings.url(context), RomMSettings.token(context)) {
+    val rommNotes by produceState<Result<List<Pair<String, RemoteGameNote>>>?>(null, entry.key, selectedDetailTab, RomMSettings.url(context), RomMSettings.token(context)) {
+        if (selectedDetailTab != "romm") return@produceState
         value = if (noteGames.isEmpty() || !RomMSettings.isConnected(context)) {
             Result.success(emptyList())
         } else {
