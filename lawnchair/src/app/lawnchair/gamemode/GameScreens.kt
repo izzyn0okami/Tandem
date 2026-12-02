@@ -1088,6 +1088,7 @@ internal fun GameDetailScreen(
             appendValues("Mídia fixada", values.flatMap { it.pinnedMedia })
         }.trim()
     }
+    var selectedDetailTab by remember(entry.key) { mutableStateOf("overview") }
     val noteGames = remember(entry.key) { group?.versions?.filter { it.hasNotes }.orEmpty() }
     val rommNotes by produceState<Result<List<Pair<String, RemoteGameNote>>>?>(null, entry.key, selectedDetailTab, RomMSettings.url(context), RomMSettings.token(context)) {
         if (selectedDetailTab != "romm") return@produceState
@@ -1142,7 +1143,6 @@ internal fun GameDetailScreen(
     var coreUpdateMessage by remember(entry.key) { mutableStateOf<String?>(null) }
     val detailScope = rememberCoroutineScope()
     var showAchievements by remember(entry.key) { mutableStateOf(false) }
-    var selectedDetailTab by remember(entry.key) { mutableStateOf("overview") }
     var showRomMMetadata by remember(entry.key) { mutableStateOf(false) }
     val achievements by produceState<List<RaEntry>?>(null, entry.key) {
         value = if (local != null) withContext(Dispatchers.IO) { loadAchievementPreview(context, local.path) } else null
