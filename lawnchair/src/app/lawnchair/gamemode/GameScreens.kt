@@ -1090,8 +1090,9 @@ internal fun GameDetailScreen(
     }
     var selectedDetailTab by remember(entry.key) { mutableStateOf("overview") }
     val noteGames = remember(entry.key) { group?.versions?.filter { it.hasNotes }.orEmpty() }
-    val rommNotes by produceState<Result<List<Pair<String, RemoteGameNote>>>?>(null, entry.key, selectedDetailTab, RomMSettings.url(context), RomMSettings.token(context)) {
-        if (selectedDetailTab != "romm") return@produceState
+    var showRomMNotes by remember(entry.key) { mutableStateOf(false) }
+    val rommNotes by produceState<Result<List<Pair<String, RemoteGameNote>>>?>(null, entry.key, selectedDetailTab, showRomMNotes, RomMSettings.url(context), RomMSettings.token(context)) {
+        if (selectedDetailTab != "romm" || !showRomMNotes) return@produceState
         value = if (noteGames.isEmpty() || !RomMSettings.isConnected(context)) {
             Result.success(emptyList())
         } else {
@@ -1732,34 +1733,41 @@ internal fun GameDetailScreen(
                     }
                     if (selectedDetailTab == "romm" && noteGames.isNotEmpty()) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp).fillMaxWidth().widthIn(max = 520.dp)) {
-                            Text("Notas do RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                            when {
-                                rommNotes == null -> Text("Carregando notas…", color = GameColors.textDim, fontSize = 12.sp)
+                            GameButton(
+                                label = if (showRomMNotes) "Ocultar notas do RomM (${noteGames.size} versões)" else "Mostrar notas do RomM (${noteGames.size} versões)",
+                                onClick = { showRomMNotes = !showRomMNotes },
+                                compact = true,
+                            )
+                            if (showRomMNotes) {
+                                Text("Notas do RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                when {
+                                    rommNotes == null -> Text("Carregando notas…", color = GameColors.textDim, fontSize = 12.sp)
 
-                                rommNotes!!.isFailure -> Text(
-                                    "Falha ao carregar as notas: ${rommNotes!!.exceptionOrNull()?.message ?: "erro desconhecido"}",
-                                    color = GameColors.danger,
-                                    fontSize = 12.sp,
-                                )
+                                    rommNotes!!.isFailure -> Text(
+                                        "Falha ao carregar as notas: ${rommNotes!!.exceptionOrNull()?.message ?: "erro desconhecido"}",
+                                        color = GameColors.danger,
+                                        fontSize = 12.sp,
+                                    )
 
-                                rommNotes!!.getOrNull().orEmpty().isEmpty() -> Text("Nenhuma nota disponível para este jogo.", color = GameColors.textDim, fontSize = 12.sp)
+                                    rommNotes!!.getOrNull().orEmpty().isEmpty() -> Text("Nenhuma nota disponível para este jogo.", color = GameColors.textDim, fontSize = 12.sp)
 
-                                else -> rommNotes!!.getOrNull().orEmpty().forEach { (versionName, note) ->
-                                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                        Text(note.title, color = GameColors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                                        if (note.content.isNotBlank()) Text(note.content, color = GameColors.textDim, fontSize = 12.sp)
-                                        if (note.tags.isNotEmpty()) Text(note.tags.joinToString(" · "), color = GameColors.accent, fontSize = 11.sp)
-                                        Text(
-                                            text = buildString {
-                                                if (note.username.isNotBlank()) append(note.username)
-                                                if (versionName.isNotBlank()) {
-                                                    if (isNotEmpty()) append(" • ")
-                                                    append(versionName)
-                                                }
-                                            },
-                                            color = GameColors.textDim,
-                                            fontSize = 10.sp,
-                                        )
+                                    else -> rommNotes!!.getOrNull().orEmpty().forEach { (versionName, note) ->
+                                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                            Text(note.title, color = GameColors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                            if (note.content.isNotBlank()) Text(note.content, color = GameColors.textDim, fontSize = 12.sp)
+                                            if (note.tags.isNotEmpty()) Text(note.tags.joinToString(" · "), color = GameColors.accent, fontSize = 11.sp)
+                                            Text(
+                                                text = buildString {
+                                                    if (note.username.isNotBlank()) append(note.username)
+                                                    if (versionName.isNotBlank()) {
+                                                        if (isNotEmpty()) append(" • ")
+                                                        append(versionName)
+                                                    }
+                                                },
+                                                color = GameColors.textDim,
+                                                fontSize = 10.sp,
+                                            )
+                                        }
                                     }
                                 }
                             }
