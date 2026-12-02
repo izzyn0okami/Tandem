@@ -715,3 +715,17 @@ ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2350 e #2351)
 - Alteração validada no HEAD 280ead5ed69b1f2f046a3a50d09fb752dffdb075: botões de status pessoal RomM usam apresentação compacta, permitindo opções lado a lado e quebra de linha conforme a largura disponível, mantendo o destaque da opção selecionada.
 - A falha inicial KSP foi transitória e não se reproduziu na reexecução; não houve falha de teste ou erro de compilação de código.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 280ead5ed69b1f2f046a3a50d09fb752dffdb075, sem merge. Revisão visual/física, acessibilidade e testes no aparelho continuam pendentes.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2354 e #2355)
+- CI #46985190808 (#2354), commit documental 152a3efdf50faafd41d6c1b7bd000d2a3b546d48: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato 15663460458, 46.735.521 bytes, digest informado pelo GitHub: 0f3bce9b462aeaab4cae09d1e419e7aa93e73a8da; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46985190808.
+- CI #46985440043 (#2355), HEAD de código d1a7f85d83f696b12ef89d1e419e7aa93e73a8da: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato 15663765349, 46.738.135 bytes, SHA-256 4409e8c67b216ae31e30aa02902a1f6959d151d3b65e4d6d3996fab8065d3446; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46985440043.
+- Alteração validada no HEAD d1a7f85: notas do RomM são consultadas somente quando o usuário expande a seção na aba RomM; os estados de carregamento, erro e vazio permanecem preservados.
+- CI #2354 validou a atualização documental anterior e concluiu todos os jobs essenciais. CI #2355 validou a implementação de notas sob demanda. Nenhuma das duas execuções apresentou falha.
+- PR #65 permanece aberta em Draft, sem merge. HEAD posterior: cce3ab35f6f1ab1ef8b3c87efb56177d70344329, com nova alteração de mídias RomM sob demanda aguardando CI.
+
+MELHORIA DE DESEMPENHO — MÍDIAS E DOCUMENTOS ROMM SOB DEMANDA — 2026-12-02
+- Na aba RomM dos detalhes, RomMMediaPanel era composto imediatamente ao abrir a aba. Isso iniciava a consulta de trilhas sonoras e o carregamento de miniaturas de screenshots mesmo quando o usuário não pretendia consultar mídias.
+- Alterado GameScreens.kt para agrupar mídias, documentos e ferramentas de patch sob um controle expansível. RomMMediaPanel só é composto depois que o usuário escolhe explicitamente mostrar a seção.
+- Ao manter a seção recolhida, as consultas e os downloads/decodificações associados ao painel não são iniciados. Ao expandir, galeria, manuais, walkthroughs, trilhas, previews de arquivos e ferramentas de patch permanecem disponíveis.
+- Implementação enviada no commit cce3ab35f6f1ab1ef8b3c87efb56177d70344329; CI própria ainda pendente.
