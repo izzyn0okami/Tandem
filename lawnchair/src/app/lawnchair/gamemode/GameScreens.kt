@@ -1113,6 +1113,7 @@ internal fun GameDetailScreen(
     var deviceSyncInspection by remember(entry.key) { mutableStateOf<DeviceSyncSaveInspection?>(null) }
     var deviceSyncInspectionLoading by remember(entry.key) { mutableStateOf(false) }
     var deviceSyncInspectionError by remember(entry.key) { mutableStateOf<String?>(null) }
+    var showDeviceSyncInspectionDetails by remember(entry.key) { mutableStateOf(false) }
     var deviceSyncExecution by remember(entry.key) { mutableStateOf<DeviceSyncExecutionResult?>(null) }
     var deviceSyncExecutionLoading by remember(entry.key) { mutableStateOf(false) }
     var deviceSyncExecutionError by remember(entry.key) { mutableStateOf<String?>(null) }
@@ -1418,32 +1419,42 @@ internal fun GameDetailScreen(
                                     color = GameColors.text,
                                     fontSize = 13.sp,
                                 )
-                                Text(
-                                    text = "Sem alterações: nenhuma operação foi aplicada. " +
-                                        "Sem ação: ${operations.count { it.action == DeviceSyncAction.NoOp }} · " +
-                                        "Enviar: ${operations.count { it.action == DeviceSyncAction.Upload }} · " +
-                                        "Baixar: ${operations.count { it.action == DeviceSyncAction.Download }} · " +
-                                        "Conflitos: ${operations.count { it.action == DeviceSyncAction.Conflict }} · " +
-                                        "Excluir: ${operations.count { it.action == DeviceSyncAction.Delete }} · " +
-                                        "Desconhecidas: ${operations.count { it.action == DeviceSyncAction.Unknown }}",
-                                    color = GameColors.textDim,
-                                    fontSize = 12.sp,
+                                GameButton(
+                                    label = if (showDeviceSyncInspectionDetails) {
+                                        "Ocultar detalhes da inspeção"
+                                    } else {
+                                        "Mostrar detalhes da inspeção (${operations.size} operação(ões))"
+                                    },
+                                    onClick = { showDeviceSyncInspectionDetails = !showDeviceSyncInspectionDetails },
+                                    compact = true,
                                 )
-                                Text(
-                                    text = "Save local: " +
-                                        (inspection.localSaveSizeBytes?.let { "$it bytes" } ?: "ausente") +
-                                        " · atualizado: ${inspection.localSaveUpdatedAt ?: "—"} · MD5: " +
-                                        (inspection.localSaveMd5?.take(8) ?: "—") +
-                                        ". Operações remotas: " +
-                                        operations.joinToString(" | ") { op ->
-                                            "${op.action}/ROM ${op.romId}/slot ${op.slot ?: "—"}/ID ${op.saveId ?: "—"}/" +
-                                                "${op.fileName ?: "—"}/emulador ${op.emulator ?: "—"}/" +
-                                                "atualizado ${op.serverUpdatedAt ?: "—"}/MD5 ${op.serverContentHash?.take(8) ?: "—"}"
-                                        },
-                                    color = GameColors.textDim,
-                                    fontSize = 11.sp,
-                                )
-                            }
+                                if (showDeviceSyncInspectionDetails) {
+                                    Text(
+                                        text = "Sem alterações: nenhuma operação foi aplicada. " +
+                                            "Sem ação: ${operations.count { it.action == DeviceSyncAction.NoOp }} · " +
+                                            "Enviar: ${operations.count { it.action == DeviceSyncAction.Upload }} · " +
+                                            "Baixar: ${operations.count { it.action == DeviceSyncAction.Download }} · " +
+                                            "Conflitos: ${operations.count { it.action == DeviceSyncAction.Conflict }} · " +
+                                            "Excluir: ${operations.count { it.action == DeviceSyncAction.Delete }} · " +
+                                            "Desconhecidas: ${operations.count { it.action == DeviceSyncAction.Unknown }}",
+                                        color = GameColors.textDim,
+                                        fontSize = 12.sp,
+                                    )
+                                    Text(
+                                        text = "Save local: " +
+                                            (inspection.localSaveSizeBytes?.let { "$it bytes" } ?: "ausente") +
+                                            " · atualizado: ${inspection.localSaveUpdatedAt ?: "—"} · MD5: " +
+                                            (inspection.localSaveMd5?.take(8) ?: "—") +
+                                            ". Operações remotas: " +
+                                            operations.joinToString(" | ") { op ->
+                                                "${op.action}/ROM ${op.romId}/slot ${op.slot ?: "—"}/ID ${op.saveId ?: "—"}/" +
+                                                    "${op.fileName ?: "—"}/emulador ${op.emulator ?: "—"}/" +
+                                                    "atualizado ${op.serverUpdatedAt ?: "—"}/MD5 ${op.serverContentHash?.take(8) ?: "—"}"
+                                            },
+                                        color = GameColors.textDim,
+                                        fontSize = 11.sp,
+                                    )
+                                }
                             deviceSyncInspectionError?.let { error ->
                                 Text(
                                     text = "Falha na inspeção: $error",
