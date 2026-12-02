@@ -1455,6 +1455,7 @@ internal fun GameDetailScreen(
                                         fontSize = 11.sp,
                                     )
                                 }
+                            }
                             deviceSyncInspectionError?.let { error ->
                                 Text(
                                     text = "Falha na inspeção: $error",
