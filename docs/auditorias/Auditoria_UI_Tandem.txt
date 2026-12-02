@@ -729,3 +729,11 @@ MELHORIA DE DESEMPENHO — MÍDIAS E DOCUMENTOS ROMM SOB DEMANDA — 2026-12-02
 - Alterado GameScreens.kt para agrupar mídias, documentos e ferramentas de patch sob um controle expansível. RomMMediaPanel só é composto depois que o usuário escolhe explicitamente mostrar a seção.
 - Ao manter a seção recolhida, as consultas e os downloads/decodificações associados ao painel não são iniciados. Ao expandir, galeria, manuais, walkthroughs, trilhas, previews de arquivos e ferramentas de patch permanecem disponíveis.
 - Implementação enviada no commit cce3ab35f6f1ab1ef8b3c87efb56177d70344329; CI própria ainda pendente.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2358)
+- CI #46989837392, commit de código cce3ab35f6f1ab1ef8b3c87efb56177d70344329: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso.
+- Artefato 15663719672, 46.741.048 bytes, SHA-256 8112183541cf3431e4f113b40a12cb0c43a52b78aac2337d80bec42f486febe3; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46989837392.
+- Alteração validada: a seção de mídias, documentos e ferramentas de patch RomM inicia recolhida e só compõe RomMMediaPanel após expansão explícita. Isso evita consultas de trilhas e processamento/carregamento de miniaturas antes de o usuário solicitar a seção, preservando os recursos existentes quando expandida.
+- PR #65 permanece aberta em Draft, sem merge. HEAD atual da branch deve ser confirmado após a atualização documental.
+
