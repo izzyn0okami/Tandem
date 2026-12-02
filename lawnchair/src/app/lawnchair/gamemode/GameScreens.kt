@@ -1148,6 +1148,7 @@ internal fun GameDetailScreen(
     var showAchievements by remember(entry.key) { mutableStateOf(false) }
     var showRomMMetadata by remember(entry.key) { mutableStateOf(false) }
     var showRomMMedia by remember(entry.key) { mutableStateOf(false) }
+    var showRomMIdentity by remember(entry.key) { mutableStateOf(false) }
     var showAssociatedFiles by remember(entry.key) { mutableStateOf(false) }
     val achievements by produceState<List<RaEntry>?>(null, entry.key) {
         value = if (local != null) withContext(Dispatchers.IO) { loadAchievementPreview(context, local.path) } else null
@@ -1689,8 +1690,19 @@ internal fun GameDetailScreen(
                     if (selectedDetailTab == "files") {
                         if (rommIdentityText.isNotBlank()) {
                             Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(top = 8.dp).fillMaxWidth().widthIn(max = 520.dp)) {
-                                Text("Identificação e versões RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                                Text(rommIdentityText, color = GameColors.textDim, fontSize = 12.sp)
+                                GameButton(
+                                    label = if (showRomMIdentity) {
+                                        "Ocultar identificação técnica e versões RomM"
+                                    } else {
+                                        "Mostrar identificação técnica e versões RomM"
+                                    },
+                                    onClick = { showRomMIdentity = !showRomMIdentity },
+                                    compact = true,
+                                )
+                                if (showRomMIdentity) {
+                                    Text("Identificação e versões RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                    Text(rommIdentityText, color = GameColors.textDim, fontSize = 12.sp)
+                                }
                             }
                         }
                         if (associatedFiles.isNotEmpty()) {
