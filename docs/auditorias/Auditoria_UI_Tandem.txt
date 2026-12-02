@@ -677,3 +677,21 @@ ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2335–#2338)
 - Execuções: https://github.com/izzyn0okami/Tandem/actions/runs/46973523190 ; https://github.com/izzyn0okami/Tandem/actions/runs/46973710029 ; https://github.com/izzyn0okami/Tandem/actions/runs/46973794182 ; https://github.com/izzyn0okami/Tandem/actions/runs/46973977367.
 - O evento de PR #46973990659 terminou como action_required sem jobs executados; não substitui a CI manual aprovada #2338.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 4318000e55a711e7756fb95682b2c46e107c7d45, sem merge. Testes visuais/físicos e acessibilidade continuam pendentes.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2343)
+- CI #46976199234, HEAD de código 2bc421d09e8b43dbf8abe6fcff5c67b021cbdc66: concluída com sucesso.
+- check-style/Spotless: sucesso; formatação automática, commit da formatação e verificação final concluídos.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15657854426, 46.735.559 bytes, SHA-256 a228c4aa9905eb3bd2e064c0f674aa196fe3b0f735e58d528a0bdcbc7f2c64e6; expira em 2027-03-02.
+- final-status: sucesso; publicação/notificações/release foram ignoradas conforme esperado.
+- Alteração validada: resumo da inspeção de saves permanece visível e a contagem/detalhes das operações ficam em seção expansível, sem alterar as ações de sincronização.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46976199234.
+
+MELHORIA VISUAL — STATUS PESSOAL ROMM — 2026-12-02
+- Identificado que os botões de status pessoal na aba RomM não indicavam visualmente qual opção estava selecionada.
+- Alterado RomMGameData.kt: o status atual agora usa o destaque primário do componente GameButton; ao selecionar outro status, o destaque acompanha imediatamente a nova opção. O estado “Não definido” também é destacado quando status está vazio.
+- Alteração enviada no commit e1f96e3664f8f92a0c83b7feaddad185f8d3627a.
+- A mudança ainda aguarda CI de estilo, testes unitários e build Debug APK. Não considerar validada até conclusão da CI.
+- PR #65 permanece aberta em Draft, sem merge.
