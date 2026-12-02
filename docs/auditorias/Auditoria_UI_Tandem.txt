@@ -618,3 +618,22 @@ REVISÃO ESTÁTICA DA NAVEGAÇÃO PRINCIPAL — 2026-11-29
 - O botão B/voltar fecha primeiro a sub-tela ativa ou os detalhes, sem encerrar o modo de jogos. Nenhuma duplicidade funcional ou rota sem retorno foi confirmada nesta leitura estática.
 - Pendência: validar ordem de foco e navegação direcional com controle físico, além de conferir a disposição em telas estreitas; a leitura de código não substitui o teste real.
 - Nenhuma alteração de navegação aplicada nesta etapa.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-30 (CI #2316)
+- CI #46341971149, commit de código 699e2b2b6aaa492389cd64dc12283e15bfeaa220: concluída com sucesso.
+- check-style/Spotless: sucesso; formatação automática, commit e verificação final concluídos.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15341554946, 46.732.901 bytes, SHA-256 eacc239a65fec86f9b0b8b8d28975978356633b0b0c3bc4eb626bba43e552859; expira em 2027-02-28.
+- final-status: sucesso; etapas de release/notificação ignoradas conforme esperado.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46341971149.
+- Otimização validada: a consulta de atividade atual do RomM só é executada quando o bloco é expandido; estados de carregamento, erro e vazio foram preservados.
+- Revisão estática da aba RomM encontrou outra consulta prematura: as notas do RomM eram carregadas ao abrir os detalhes, mesmo quando a aba RomM não estava selecionada. Corrigido no commit 1f33100cb3b51b9d263387a9d511ad4a8f86f9f3 para iniciar a consulta somente quando a aba RomM for aberta. A mudança ainda aguarda CI.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge. Validação visual/física permanece pendente.
+
+REVISÃO DE DENSIDADE — DETALHES DO JOGO — 2026-11-30
+- Aba RomM: dados pessoais editáveis continuam visíveis; informações somente de leitura e atividade atual são recolhíveis; metadados extensos são recolhíveis; mídia e notas aparecem em blocos separados. A consulta de atividade já é sob demanda e a consulta de notas foi ajustada para carregar apenas ao entrar na aba RomM.
+- Aba Arquivos e versões: identificadores e checksums são exibidos em texto corrido por arquivo. Com muitos arquivos ou hashes longos, a linha pode ficar excessivamente densa; avaliar cartões compactos por arquivo e quebra de linha sem ocultar identificadores.
+- Aba Saves e sincronização: o histórico remoto de SRAM pode renderizar uma ação de restauração para cada versão; com histórico longo, a tela cresce bastante. A consulta é acionada pelo usuário e a restauração mantém confirmação, backup e histórico. Avaliar agrupamento/expansão do histórico e hierarquia entre inspeção e restauração, sem reduzir segurança nem esconder versões.
+- A tela limita conteúdo a 520dp, mas precisa de teste real em paisagem, telas menores e escala de fonte. Nenhuma mudança visual adicional foi aplicada nesta revisão.
