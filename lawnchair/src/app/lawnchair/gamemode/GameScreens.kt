@@ -1106,6 +1106,7 @@ internal fun GameDetailScreen(
     }
     var remoteSaveVersions by remember(entry.key) { mutableStateOf<List<RemoteFile>?>(null) }
     var showRemoteSaveVersions by remember(entry.key) { mutableStateOf(false) }
+    var showAllRemoteSaveVersions by remember(entry.key) { mutableStateOf(false) }
     var remoteSaveVersionsLoading by remember(entry.key) { mutableStateOf(false) }
     var remoteSaveVersionsError by remember(entry.key) { mutableStateOf<String?>(null) }
     var pendingSaveVersionRestore by remember(entry.key) { mutableStateOf<RemoteFile?>(null) }
@@ -1341,7 +1342,8 @@ internal fun GameDetailScreen(
                                     color = GameColors.text,
                                     fontSize = 13.sp,
                                 )
-                                versions.forEachIndexed { index, version ->
+                                val visibleVersions = if (showAllRemoteSaveVersions) versions else versions.take(3)
+                                visibleVersions.forEachIndexed { index, version ->
                                     val timestamp = if (version.updatedAtMs > 0L) {
                                         DateFormat.getDateTimeInstance().format(Date(version.updatedAtMs))
                                     } else {
@@ -1363,6 +1365,17 @@ internal fun GameDetailScreen(
                                         onClick = { pendingSaveVersionRestore = version },
                                         enabled = !saveVersionRestoreLoading && !busy,
                                         modifier = Modifier.width(260.dp),
+                                    )
+                                }
+                                if (versions.size > 3) {
+                                    GameButton(
+                                        label = if (showAllRemoteSaveVersions) {
+                                            "Mostrar menos versões"
+                                        } else {
+                                            "Mostrar todas as versões (${versions.size})"
+                                        },
+                                        onClick = { showAllRemoteSaveVersions = !showAllRemoteSaveVersions },
+                                        compact = true,
                                     )
                                 }
                             }
