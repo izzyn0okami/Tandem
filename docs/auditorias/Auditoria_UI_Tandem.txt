@@ -695,3 +695,14 @@ MELHORIA VISUAL — STATUS PESSOAL ROMM — 2026-12-02
 - Alteração enviada no commit e1f96e3664f8f92a0c83b7feaddad185f8d3627a.
 - A mudança ainda aguarda CI de estilo, testes unitários e build Debug APK. Não considerar validada até conclusão da CI.
 - PR #65 permanece aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2346)
+- CI #46979114789, commit de código e HEAD validado e1f96e3664f8f92a0c83b7feaddad185f8d3627a: concluída com sucesso.
+- check-style/Spotless: sucesso; aplicação automática, commit da formatação (quando necessário) e verificação final concluídos.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15660482252, 46.735.515 bytes, SHA-256 e58de2df2d148121b79405c3a78b8415e1022aa6d5e8e2105f2755b3e95a0d4d; expira em 2027-03-02.
+- final-status: sucesso. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46979114789.
+- Alteração validada: os botões de status pessoal na aba RomM destacam a opção selecionada, inclusive “Não definido”; o destaque acompanha o estado local escolhido.
+- PR #65 permanece aberta em Draft, sem merge. Revisão visual/física e acessibilidade no aparelho continuam pendentes.
