@@ -154,7 +154,7 @@ internal fun RomMGameDataPanel(
             modifier = Modifier.fillMaxWidth(),
         ) {
             statusOptions.forEach { (value, label) ->
-                GameButton(label, onClick = { status = value }, enabled = !saving)
+                GameButton(label, onClick = { status = value }, primary = status == value, enabled = !saving)
             }
         }
         FlowRow(
