@@ -652,3 +652,16 @@ ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2325 e #2326)
 - APK da CI documental: artefato 15651797051, 46.732.785 bytes, SHA-256 d06c4dbb1c9aeba5a851cbaaadefc03c84c84927e943043e00444caf0d02fb35; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46965284279.
 - Os dois workflows eram execuções distintas e ambas foram concluídas; não há build pendente dessas alterações.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 15faa3be6fe774536ef1b08f7f56956210c252af, sem merge. Validação visual/física continua pendente.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2332)
+- CI #46967157107, HEAD 96573236bd65bc3406f1591845f9b1da9a17597e: concluída com sucesso após reexecução dos jobs inicialmente falhos.
+- check-style/Spotless: sucesso; aplicação automática, commit da formatação e verificação final concluídos.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15655085655, 46.733.906 bytes, SHA-256 62e6b78db989f657f7803805a311a5497bed9602594c04f8b91b216473fa65d8; expira em 2027-03-02.
+- final-status: sucesso. Jobs de publicação, notificações e release foram ignorados conforme esperado.
+- A primeira tentativa apresentou falha de resolução do plugin Gradle KSP 2.3.13 antes da compilação; a falha não se reproduziu na reexecução. A nova execução concluiu testes, build e upload sem erros.
+- Alterações validadas neste HEAD: arquivos associados apresentados em blocos compactos na aba Arquivos e versões; histórico remoto de SRAM recolhível, mantendo consulta sob demanda, filtro por slot, ordenação, versões completas e ação segura de restauração.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46967157107.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 96573236bd65bc3406f1591845f9b1da9a17597e, sem merge. A validação visual/física e acessibilidade no aparelho continuam pendentes.
