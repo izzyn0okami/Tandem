@@ -1104,6 +1104,7 @@ internal fun GameDetailScreen(
         }
     }
     var remoteSaveVersions by remember(entry.key) { mutableStateOf<List<RemoteFile>?>(null) }
+    var showRemoteSaveVersions by remember(entry.key) { mutableStateOf(false) }
     var remoteSaveVersionsLoading by remember(entry.key) { mutableStateOf(false) }
     var remoteSaveVersionsError by remember(entry.key) { mutableStateOf<String?>(null) }
     var pendingSaveVersionRestore by remember(entry.key) { mutableStateOf<RemoteFile?>(null) }
@@ -1286,9 +1287,16 @@ internal fun GameDetailScreen(
                         }
                         if (canInspectDeviceSyncSave) {
                             GameButton(
-                                label = if (remoteSaveVersionsLoading) "Carregando histórico…" else "Histórico de SRAM",
+                                label = when {
+                                    remoteSaveVersionsLoading -> "Carregando histórico…"
+                                    remoteSaveVersions != null && showRemoteSaveVersions -> "Ocultar histórico de SRAM"
+                                    remoteSaveVersions != null -> "Mostrar histórico de SRAM (" + remoteSaveVersions!!.size + ")"
+                                    else -> "Histórico de SRAM"
+                                },
                                 onClick = {
-                                    if (!remoteSaveVersionsLoading && local != null) {
+                                    if (remoteSaveVersions != null) {
+                                        showRemoteSaveVersions = !showRemoteSaveVersions
+                                    } else if (!remoteSaveVersionsLoading && local != null) {
                                         remoteSaveVersionsLoading = true
                                         remoteSaveVersionsError = null
                                         saveVersionRestoreMessage = null
@@ -1306,12 +1314,13 @@ internal fun GameDetailScreen(
                                                         .sortedByDescending { it.updatedAtMs }
                                                 }
                                                 remoteSaveVersions = versions
+                                                showRemoteSaveVersions = true
                                                 if (versions.isEmpty()) saveVersionRestoreMessage = "Nenhuma versão de SRAM foi encontrada neste slot."
                                             } catch (error: CancellationException) {
                                                 throw error
                                             } catch (error: Exception) {
                                                 remoteSaveVersionsError = error.message ?: "Não foi possível carregar o histórico do RomM."
-                                                GameLog.error("Device Sync", "falha ao consultar histórico SRAM de ${entry.title}", error)
+                                                GameLog.error("Device Sync", "falha ao consultar histórico SRAM de " + entry.title, error)
                                             } finally {
                                                 remoteSaveVersionsLoading = false
                                             }
@@ -1321,7 +1330,7 @@ internal fun GameDetailScreen(
                                 enabled = !remoteSaveVersionsLoading && !deviceSyncExecutionLoading && !busy,
                                 modifier = Modifier.width(210.dp),
                             )
-                            remoteSaveVersions?.let { versions ->
+                            remoteSaveVersions?.takeIf { showRemoteSaveVersions }?.let { versions ->
                                 Text(
                                     text = "Histórico de SRAM no RomM — ${versions.size} versão(ões). A mais recente aparece primeiro.",
                                     color = GameColors.text,
@@ -1662,15 +1671,37 @@ internal fun GameDetailScreen(
                                 Text("Arquivos associados do RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                 associatedFiles.forEach { file ->
                                     val category = file.category?.replaceFirstChar { it.uppercase() } ?: "Jogo"
-                                    val size = if (file.sizeBytes > 0L) " · ${file.sizeBytes / 1024} KB" else ""
-                                    val level = if (file.isTopLevel) " · Principal" else ""
-                                    val fileId = " · ID ${file.id}"
+                                    val size = when {
+                                        file.sizeBytes <= 0L -> "Tamanho não informado"
+                                        file.sizeBytes < 1024L -> file.sizeBytes.toString() + " bytes"
+                                        else -> (file.sizeBytes / 1024).toString() + " KB"
+                                    }
                                     val hashes = listOfNotNull(
-                                        file.crcHash?.let { "CRC $it" },
-                                        file.md5Hash?.let { "MD5 $it" },
-                                        file.sha1Hash?.let { "SHA-1 $it" },
-                                    ).joinToString(" · ").let { if (it.isBlank()) "" else " · $it" }
-                                    Text("$category · ${file.fileName}$size$level$fileId$hashes", color = GameColors.textDim, fontSize = 11.sp)
+                                        file.crcHash?.let { "CRC: $it" },
+                                        file.md5Hash?.let { "MD5: $it" },
+                                        file.sha1Hash?.let { "SHA-1: $it" },
+                                    )
+                                    Column(
+                                        verticalArrangement = Arrangement.spacedBy(3.dp),
+                                        modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                                    ) {
+                                        Text(file.fileName, color = GameColors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                        Text(
+                                            text = buildString {
+                                                append(category)
+                                                append(" · ")
+                                                append(size)
+                                                if (file.isTopLevel) append(" · Arquivo principal")
+                                                append(" · ID ")
+                                                append(file.id)
+                                            },
+                                            color = GameColors.textDim,
+                                            fontSize = 11.sp,
+                                        )
+                                        hashes.forEach { hash ->
+                                            Text(hash, color = GameColors.textDim, fontSize = 10.sp)
+                                        }
+                                    }
                                 }
                             }
                         }
