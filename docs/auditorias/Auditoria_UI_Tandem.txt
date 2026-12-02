@@ -637,3 +637,5 @@ REVISÃO DE DENSIDADE — DETALHES DO JOGO — 2026-11-30
 - Aba Arquivos e versões: identificadores e checksums são exibidos em texto corrido por arquivo. Com muitos arquivos ou hashes longos, a linha pode ficar excessivamente densa; avaliar cartões compactos por arquivo e quebra de linha sem ocultar identificadores.
 - Aba Saves e sincronização: o histórico remoto de SRAM pode renderizar uma ação de restauração para cada versão; com histórico longo, a tela cresce bastante. A consulta é acionada pelo usuário e a restauração mantém confirmação, backup e histórico. Avaliar agrupamento/expansão do histórico e hierarquia entre inspeção e restauração, sem reduzir segurança nem esconder versões.
 - A tela limita conteúdo a 520dp, mas precisa de teste real em paisagem, telas menores e escala de fonte. Nenhuma mudança visual adicional foi aplicada nesta revisão.
+
+- Ajuste de compilação preventiva: o estado da aba selecionada foi movido para antes do produtor de estado das notas, para que a consulta sob demanda possa usar a seleção sem referência anterior à declaração. Correção no commit 5f96230a2b3324d2d7e6491c4f7233fe89ba6d02; aguarda CI própria.
