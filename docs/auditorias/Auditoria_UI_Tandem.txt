@@ -665,3 +665,15 @@ ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2332)
 - Alterações validadas neste HEAD: arquivos associados apresentados em blocos compactos na aba Arquivos e versões; histórico remoto de SRAM recolhível, mantendo consulta sob demanda, filtro por slot, ordenação, versões completas e ação segura de restauração.
 - Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46967157107.
 - PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 96573236bd65bc3406f1591845f9b1da9a17597e, sem merge. A validação visual/física e acessibilidade no aparelho continuam pendentes.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2335–#2338)
+- CI #46973523190 (#2335), commit bb17bb5011604ae1059b98ee97ea3a3eded67361: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato 15657606881, 46.733.862 bytes, SHA-256 cbff25a248fb9ca3afa06c24addb1fe90e762924aa18c01bc40693918fcfed7a.
+- CI #46973710029 (#2336), commit d84a31ff455949c9fcad03c2bff995bb68b7e7fe: check-style/Spotless, testes unitários, build, upload e final-status concluídos com sucesso. Artefato 15657966068, 46.735.044 bytes, SHA-256 e58aa9a2e1ca5ffcf729885d48fe13b22582dcf89785a48ade3d9bc612c15ff8.
+- Reexecução manual #46973794182 (#2337), mesmo commit d84a31ff455949c9fcad03c2bff995bb68b7e7fe: todos os jobs essenciais passaram. Artefato 15655757730, 46.735.443 bytes, SHA-256 b9a6aaab5a2ffc06e531cd5e42268c8685aa1f0923dfbfee60921614d962233b.
+- Após as execuções de Spotless, a branch recebeu o commit formatado e HEAD passou a 4318000e55a711e7756fb95682b2c46e107c7d45. CI manual #46973977367 (#2338) executada sobre esse HEAD: Spotless/check-style, testes unitários, build, upload e final-status concluídos com sucesso. Artefato 15656667176, 46.735.187 bytes, SHA-256 a3db0a57433492eb7d9f9b34deec73f5ed88ebe215738d66ca0f86f39148ed4b. Este é o APK de referência mais recente para a alteração.
+- Todos os artefatos acima expiram em 2027-03-02. Os workflows de release/publicação foram ignorados conforme esperado.
+- Alteração adicional validada: a lista de arquivos associados na aba Arquivos e versões inicia recolhida; botão indica quantidade de arquivos e mantém acesso aos metadados, IDs e checksums completos ao expandir.
+- Execuções: https://github.com/izzyn0okami/Tandem/actions/runs/46973523190 ; https://github.com/izzyn0okami/Tandem/actions/runs/46973710029 ; https://github.com/izzyn0okami/Tandem/actions/runs/46973794182 ; https://github.com/izzyn0okami/Tandem/actions/runs/46973977367.
+- O evento de PR #46973990659 terminou como action_required sem jobs executados; não substitui a CI manual aprovada #2338.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 4318000e55a711e7756fb95682b2c46e107c7d45, sem merge. Testes visuais/físicos e acessibilidade continuam pendentes.
