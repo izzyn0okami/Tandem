@@ -1688,9 +1688,9 @@ internal fun GameDetailScreen(
                                             else -> (file.sizeBytes / 1024).toString() + " KB"
                                         }
                                         val hashes = listOfNotNull(
-                                            file.crcHash?.let { "CRC: ${it}" },
-                                            file.md5Hash?.let { "MD5: ${it}" },
-                                            file.sha1Hash?.let { "SHA-1: ${it}" },
+                                            file.crcHash?.let { "CRC: $it" },
+                                            file.md5Hash?.let { "MD5: $it" },
+                                            file.sha1Hash?.let { "SHA-1: $it" },
                                         )
                                         Column(
                                             verticalArrangement = Arrangement.spacedBy(3.dp),
