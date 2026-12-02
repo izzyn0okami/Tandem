@@ -639,3 +639,16 @@ REVISÃO DE DENSIDADE — DETALHES DO JOGO — 2026-11-30
 - A tela limita conteúdo a 520dp, mas precisa de teste real em paisagem, telas menores e escala de fonte. Nenhuma mudança visual adicional foi aplicada nesta revisão.
 
 - Ajuste de compilação preventiva: o estado da aba selecionada foi movido para antes do produtor de estado das notas, para que a consulta sob demanda possa usar a seleção sem referência anterior à declaração. Correção no commit 5f96230a2b3324d2d7e6491c4f7233fe89ba6d02; aguarda CI própria.
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2325 e #2326)
+- CI #46965260134, validação do commit de código 5f96230a2b3324d2d7e6491c4f7233fe89ba6d02: concluída com sucesso.
+- check-style/Spotless: sucesso; formatação automática e verificação final concluídas.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15654005352, 46.733.081 bytes, SHA-256 765f91a00bd66431eecfb0abb5e1f083a975f937c2bb6e06e5432909dc19488c; expira em 2027-03-02.
+- final-status: sucesso. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46965260134.
+- Correção validada: a consulta das notas do RomM só é executada quando a aba RomM é selecionada; estado da aba declarado antes do produtor de estado.
+- CI #46965284279, acionada pelo commit documental 15faa3be6fe774536ef1b08f7f56956210c252af: também concluída com sucesso em check-style/Spotless, testes unitários, build, upload e final-status.
+- APK da CI documental: artefato 15651797051, 46.732.785 bytes, SHA-256 d06c4dbb1c9aeba5a851cbaaadefc03c84c84927e943043e00444caf0d02fb35; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46965284279.
+- Os dois workflows eram execuções distintas e ambas foram concluídas; não há build pendente dessas alterações.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 15faa3be6fe774536ef1b08f7f56956210c252af, sem merge. Validação visual/física continua pendente.
