@@ -321,8 +321,14 @@ internal fun LibraryScreen(
     val hero = if (normalizedSearch.isEmpty()) recent.firstOrNull() ?: games.firstOrNull() else null
     val randomPick = remember(entries) { entries.randomOrNull() }
     val heroFocus = remember { FocusRequester() }
-    LaunchedEffect(hero?.path) {
-        if (hero != null) runCatching { heroFocus.requestFocus() }
+    val emptyLibraryFocus = remember { FocusRequester() }
+    val isLibraryEmpty = entries.isEmpty() && androidGames.isEmpty() && normalizedSearch.isEmpty()
+    LaunchedEffect(hero?.path, isLibraryEmpty) {
+        if (hero != null) {
+            runCatching { heroFocus.requestFocus() }
+        } else if (isLibraryEmpty) {
+            runCatching { emptyLibraryFocus.requestFocus() }
+        }
     }
 
     // Tema musical do jogo em destaque (experimental, desligado por padrão): trocar de destaque
@@ -355,13 +361,20 @@ internal fun LibraryScreen(
         }
     }
 
-    if (entries.isEmpty() && androidGames.isEmpty() && normalizedSearch.isEmpty()) {
-        Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
-            Text(
-                text = stringResource(R.string.game_mode_empty_library),
-                color = GameColors.textDim,
-                fontSize = 16.sp,
-            )
+    if (isLibraryEmpty) {
+        Column(modifier = Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center) {
+            FocusSurface(
+                onClick = onRefresh,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp).focusRequester(emptyLibraryFocus),
+                shape = RoundedCornerShape(14.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.game_mode_empty_library) + "\nToque ou pressione A para atualizar a biblioteca.",
+                    color = GameColors.textDim,
+                    fontSize = 16.sp,
+                    modifier = Modifier.padding(20.dp),
+                )
+            }
         }
         return
     }
