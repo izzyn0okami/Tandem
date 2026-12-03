@@ -982,3 +982,12 @@ VALIDAÇÃO DA CORREÇÃO ROMM E FORMATAÇÃO — 2026-12-03
 - CI #2452 (run 47129358059), mesmo HEAD 6f6805e7d26078d34fa7041dd4c29eac4eb557ee: check-style/Spotless, testes unitários, build, upload e final-status passaram integralmente. Artefato #15733439534, 46.753.601 bytes, SHA-256 109a5a2129b8d2623cf231f54486ed2b9dbf33245c6bf12d47cedd62d4cd1129; expira em 2027-03-03T14:40:24Z. https://github.com/izzyn0okami/Tandem/actions/runs/47129358059
 - A ausência do import androidx.compose.foundation.layout.fillMaxWidth em RomMScreen.kt foi corrigida e validada. As CIs #2449–#2452 confirmam a correção e o HEAD atual.
 - PR #65 permanece aberta em Draft, sem merge. Testes físicos de TalkBack, D-pad/gamepad, escalas de fonte, landscape e inspeção visual real continuam pendentes.
+
+
+VALIDAÇÃO DOCUMENTAL E AJUSTE DE RESPONSIVIDADE — 2026-12-03
+- CI #2453 (run 47132574330), commit documental 7af6b7077a440301f5db2f89a3b994e4c1cf65ed: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status passaram integralmente.
+- Artefato #15738931842, 46.753.374 bytes, SHA-256 e1f6c687f8a12a872a1ade08ff971ca02b72ab7c03ec17124a04b4b15de44e13; expira em 2027-03-03T14:56:42Z. https://github.com/izzyn0okami/Tandem/actions/runs/47132574330
+- RomMMusic.kt, commit 44338e7b37f8e781e759ab92faa3f40a96b2d0a1: formulário de criação de playlist alterado para FlowRow; o campo usa largura disponível com limite máximo e o botão pode quebrar para uma linha própria em telas estreitas. Filtros de artista e álbum agora permitem rolagem horizontal para nomes extensos.
+- CI #2454 (run 47132750903), HEAD 44338e7b37f8e781e759ab92faa3f40a96b2d0a1: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug e upload do APK concluíram com sucesso. O job final-status ainda estava pendente na última consulta; portanto, a CI ainda não deve ser marcada como integralmente concluída até esse job terminar.
+- Artefato #15738741507, 46.752.055 bytes, SHA-256 5ae75f1a2d5398d3806a5bbdb71db3758de41dc0316c686085c9021d8c04197d; expira em 2027-03-03T14:57:36Z.
+- PR #65 permanece aberta em Draft, sem merge. Testes físicos de TalkBack, navegação D-pad/gamepad, escala de fonte, landscape e inspeção visual real continuam pendentes.
