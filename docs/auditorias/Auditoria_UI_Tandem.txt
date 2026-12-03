@@ -754,3 +754,11 @@ REVISÃO DE DENSIDADE — ABA SAVES E SINCRONIZAÇÃO — 2026-12-02
 - Próxima melhoria proposta: manter o histórico integral e ordenado, mostrar inicialmente um pequeno conjunto das versões mais recentes e oferecer “Mostrar todas as versões”/“Mostrar menos”. Cada versão continuará com restauração individual e os dados completos serão preservados. Não limitar nem excluir versões do servidor.
 - Também revisar a apresentação dos resultados de inspeção/sincronização para manter detalhes técnicos recolhíveis e ações críticas sempre explícitas.
 
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2366 e #2367)
+- CI #46995713189 (#2367), alteração do histórico de SRAM: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso. Artefato 15668605269, 46.743.201 bytes, SHA-256 486a0921354d9eccb28402cdfc706779a1f9da4cfaf11f4d0a37f8a4221d6e9e; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46995713189.
+- Alteração validada: histórico remoto SRAM apresenta três versões mais recentes inicialmente e permite expandir para todas as versões. Cada item mantém seus metadados e ação individual de restauração; nenhuma versão é removida ou alterada no servidor.
+- CI #46995661079 (#2366), execução de validação documental: check-style/Spotless passou, mas o build falhou durante a instalação do Android NDK 28.2.13676358, com erro de arquivo ZIP inválido (Archive is not a ZIP archive). A falha ocorreu antes dos testes e da compilação do projeto, indicando problema de download/ambiente do SDK, não erro Kotlin identificado.
+- Foi solicitada a reexecução somente dos jobs falhos da CI #2366. Resultado da nova tentativa ainda pendente; não considerar a execução documental validada até a reexecução concluir.
+- PR #65 permanece aberta em Draft, sem merge.
