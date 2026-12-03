@@ -25,6 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -126,7 +129,10 @@ internal fun AchievementsScreen() {
                     hardcore = !hardcore
                     RaSettings.setHardcore(context, hardcore)
                 },
-                modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp).semantics {
+                    contentDescription = context.getString(R.string.game_ra_hardcore)
+                    selected = hardcore
+                },
                 shape = RoundedCornerShape(8.dp),
             ) {
                 Row(
