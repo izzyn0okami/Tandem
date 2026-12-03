@@ -55,6 +55,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -2471,7 +2472,14 @@ private fun SettingsSection(title: String) {
 
 @Composable
 private fun SettingsSwitchRow(label: String, checked: Boolean, onToggle: () -> Unit) {
-    FocusSurface(onClick = onToggle, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)) {
+    FocusSurface(
+        onClick = onToggle,
+        modifier = Modifier.fillMaxWidth().semantics {
+            contentDescription = label
+            selected = checked
+        },
+        shape = RoundedCornerShape(8.dp),
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
