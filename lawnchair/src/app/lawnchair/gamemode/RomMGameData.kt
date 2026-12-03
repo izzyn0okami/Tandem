@@ -19,6 +19,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -128,15 +130,27 @@ internal fun RomMGameDataPanel(
         ) {
             Column {
                 Text("No backlog", color = GameColors.textDim, fontSize = 12.sp)
-                Switch(checked = backlogged, onCheckedChange = { backlogged = it })
+                Switch(
+                    checked = backlogged,
+                    onCheckedChange = { backlogged = it },
+                    modifier = Modifier.semantics { contentDescription = "No backlog" },
+                )
             }
             Column {
                 Text("Jogando agora", color = GameColors.textDim, fontSize = 12.sp)
-                Switch(checked = nowPlaying, onCheckedChange = { nowPlaying = it })
+                Switch(
+                    checked = nowPlaying,
+                    onCheckedChange = { nowPlaying = it },
+                    modifier = Modifier.semantics { contentDescription = "Jogando agora" },
+                )
             }
             Column {
                 Text("Oculto", color = GameColors.textDim, fontSize = 12.sp)
-                Switch(checked = hidden, onCheckedChange = { hidden = it })
+                Switch(
+                    checked = hidden,
+                    onCheckedChange = { hidden = it },
+                    modifier = Modifier.semantics { contentDescription = "Oculto na biblioteca RomM" },
+                )
             }
         }
         Text("Status", color = GameColors.textDim, fontSize = 12.sp)
@@ -154,7 +168,14 @@ internal fun RomMGameDataPanel(
             modifier = Modifier.fillMaxWidth(),
         ) {
             statusOptions.forEach { (value, label) ->
-                GameButton(label, onClick = { status = value }, primary = status == value, enabled = !saving, compact = true)
+                GameButton(
+                    label,
+                    onClick = { status = value },
+                    primary = status == value,
+                    enabled = !saving,
+                    compact = true,
+                    selected = status == value,
+                )
             }
         }
         FlowRow(
@@ -194,6 +215,7 @@ internal fun RomMGameDataPanel(
             label = if (showReadOnlyInfo) "Ocultar informações somente de leitura" else "Mostrar informações somente de leitura",
             onClick = { showReadOnlyInfo = !showReadOnlyInfo },
             compact = true,
+            selected = showReadOnlyInfo,
         )
         if (showReadOnlyInfo) {
             user?.let {
@@ -207,6 +229,7 @@ internal fun RomMGameDataPanel(
             label = if (showActivity) "Ocultar atividade atual no RomM" else "Mostrar atividade atual no RomM",
             onClick = { showActivity = !showActivity },
             compact = true,
+            selected = showActivity,
         )
         if (showActivity) {
             when {
