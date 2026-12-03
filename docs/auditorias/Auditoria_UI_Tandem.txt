@@ -1000,3 +1000,14 @@ REVISÃO DE ESTADOS DE CARREGAMENTO DA MÚSICA — 2026-12-03
 - Validação automatizada do commit 5c45e58986c0db8048594d14fd741678e8ea329e pendente. Não considerar concluída até check-style, testes, build, upload e final-status passarem.
 
 - Revisão de acessibilidade em RomMMusic.kt: o botão visual de estrela para favoritos usava apenas o glifo, sem nome de ação compreensível para leitor de tela. Substituído por GameIconButton com descrição contextual ("Adicionar aos favoritos"/"Remover dos favoritos") e estado selected correspondente. Commit 41c6c531c2a7d8aa90fdab558c5ec6981d5af032. Validação automatizada pendente.
+
+
+RESULTADOS DAS CIs E REVALIDAÇÃO — 2026-12-03
+- CI #2454 (run 47132750903), HEAD 44338e7b37f8e781e759ab92faa3f40a96b2d0a1: formatação, testes, build e upload foram concluídos com sucesso, mas o job final-status foi cancelado pela concorrência de novas execuções. Não classificar como CI integralmente aprovada.
+- CIs #2455 e #2456 (runs 47132865204 e 47133050147), mesmo HEAD: formatação, testes, build e upload concluíram com sucesso; final-status foi cancelado por novas execuções concorrentes.
+- CI #2460 (run 47136146999), commit 41c6c531c2a7d8aa90fdab558c5ec6981d5af032: formatação, testes e build passaram; final-status cancelado pela concorrência. O ajuste de acessibilidade dos favoritos está incluído e também foi validado pela CI #2461.
+- CI #2461 (run 47136181053), HEAD caf1c08622b620b423b863d0f6518e5eba3225e8: check-style, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status passaram integralmente. Esta execução valida em conjunto as alterações de criação de playlist responsiva, limpeza dos resultados antigos ao recarregar Música e descrição acessível dos botões de favoritos.
+- Artefato #15737924749, 46.751.278 bytes, SHA-256 ed62fe35a013a6347c54668a15f2be4c4f73d9e2032e005479f8713c7f08a884; expira em 2027-03-03T15:14:40Z. https://github.com/izzyn0okami/Tandem/actions/runs/47136181053
+- CIs #2462–#2465 (runs 47136203549, 47136373538, 47136431541 e 47136432078), HEAD caf1c086: formatação e build/testes passaram, mas final-status foi cancelado pela concorrência de execuções posteriores. Não indicam falha de código.
+- CI #2466 (run 47136496475), HEAD caf1c086: check-style passou, mas a tarefa de testes não chegou a iniciar corretamente porque o Gradle não conseguiu resolver o plugin KSP 2.3.13 nos repositórios configurados (Google, Gradle Plugin Portal e Maven Central). O erro ocorreu na resolução externa do plugin, antes de executar os testes; não há evidência de falha nos testes nem de regressão de código. Requer nova execução para confirmar disponibilidade do repositório.
+- PR #65 continua aberta em Draft, sem merge. Testes físicos e inspeção visual no Motorola Edge 30 Fusion continuam pendentes.
