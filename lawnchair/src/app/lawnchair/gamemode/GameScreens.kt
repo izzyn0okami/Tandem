@@ -1275,10 +1275,11 @@ internal fun GameDetailScreen(
                             modifier = if (local == null && (group == null || manyVersions)) Modifier.focusRequester(firstFocus) else Modifier,
                             compact = true,
                             primary = selectedDetailTab == "overview",
+                            selected = selectedDetailTab == "overview",
                         )
-                        GameButton("RomM", { selectedDetailTab = "romm" }, compact = true, primary = selectedDetailTab == "romm")
-                        GameButton("Arquivos e versões", { selectedDetailTab = "files" }, compact = true, primary = selectedDetailTab == "files")
-                        GameButton("Saves e sincronização", { selectedDetailTab = "saves" }, compact = true, primary = selectedDetailTab == "saves")
+                        GameButton("RomM", { selectedDetailTab = "romm" }, compact = true, primary = selectedDetailTab == "romm", selected = selectedDetailTab == "romm")
+                        GameButton("Arquivos e versões", { selectedDetailTab = "files" }, compact = true, primary = selectedDetailTab == "files", selected = selectedDetailTab == "files")
+                        GameButton("Saves e sincronização", { selectedDetailTab = "saves" }, compact = true, primary = selectedDetailTab == "saves", selected = selectedDetailTab == "saves")
                     }
                     if (selectedDetailTab == "saves") {
                         if (syncStatus != null) {
