@@ -888,3 +888,11 @@ VALIDAÇÃO CONCLUÍDA — FOCO INICIAL RETROACHIEVEMENTS E HEAD ATUAL — 2026-
 - Artefato da CI #2415: #15681736268, 46.752.265 bytes; SHA-256 e51f03535e238fa216e002b73dd7f4a279a425ef9d7f6c6f156705217424c032; expira em 2027-03-03T03:03:32Z.
 - A falha de compilação por import ausente está corrigida e o estado atual da branch está compilando. Isso não substitui testes físicos de navegação, D-pad/gamepad, TalkBack e layouts em diferentes escalas.
 - PR #65 permanece Draft e sem merge.
+
+ACESSIBILIDADE — ESTADO SELECIONADO DOS CHIPS — 2026-12-03
+- Revisão estática identificou que os chips de plataforma, seção e filtros eram acionáveis e expunham o papel de botão pelo FocusSurface, mas não anunciavam explicitamente seu estado selecionado aos serviços de acessibilidade.
+- PlatformChip agora publica selected=true/false na árvore de semântica do Compose. A aparência, o foco visual, o clique e a navegação existentes não foram alterados.
+- Arquivo: lawnchair/src/app/lawnchair/gamemode/GameScreens.kt.
+- Commit: c70668ad39de4a2196109e343a9c6469d9dcb488.
+- CI obrigatória pendente; confirmar Spotless, testes e build antes de validar.
+- TalkBack ainda requer teste em aparelho físico para confirmar a verbalização do estado selecionado.
