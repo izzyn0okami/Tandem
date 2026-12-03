@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -74,13 +74,13 @@ internal fun AchievementsScreen() {
                 label = { Text(stringResource(R.string.game_ra_web_key)) },
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
-                modifier = Modifier.width(420.dp).focusRequester(initialFocus),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 420.dp).focusRequester(initialFocus),
             )
             GameButton(
                 label = stringResource(if (checkingWebApiKey) R.string.game_ra_web_key_checking else R.string.game_ra_web_key_save),
                 enabled = !checkingWebApiKey && webApiKeyInput.isNotBlank(),
                 primary = true,
-                modifier = Modifier.width(260.dp),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 260.dp),
                 onClick = {
                     val candidate = webApiKeyInput
                     checkingWebApiKey = true
@@ -108,7 +108,7 @@ internal fun AchievementsScreen() {
                 GameButton(
                     label = stringResource(R.string.game_ra_web_key_remove),
                     danger = true,
-                    modifier = Modifier.width(220.dp),
+                    modifier = Modifier.fillMaxWidth().widthIn(max = 220.dp),
                     onClick = {
                         RaSettings.clearWebApiKey(context)
                         webApiKeyConfigured = false
@@ -126,7 +126,7 @@ internal fun AchievementsScreen() {
                     hardcore = !hardcore
                     RaSettings.setHardcore(context, hardcore)
                 },
-                modifier = Modifier.width(520.dp),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp),
                 shape = RoundedCornerShape(8.dp),
             ) {
                 Row(
@@ -142,7 +142,7 @@ internal fun AchievementsScreen() {
             GameButton(
                 label = stringResource(R.string.game_ra_logout),
                 danger = true,
-                modifier = Modifier.width(220.dp),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 220.dp),
                 onClick = {
                     RaSettings.clear(context)
                     webApiKeyConfigured = false
@@ -157,7 +157,7 @@ internal fun AchievementsScreen() {
                 onValueChange = { typedUser = it },
                 label = { Text(stringResource(R.string.game_ra_user)) },
                 singleLine = true,
-                modifier = Modifier.width(420.dp).focusRequester(initialFocus),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 420.dp).focusRequester(initialFocus),
             )
             OutlinedTextField(
                 value = password,
@@ -165,13 +165,13 @@ internal fun AchievementsScreen() {
                 label = { Text(stringResource(R.string.game_ra_password)) },
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
-                modifier = Modifier.width(420.dp),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 420.dp),
             )
             GameButton(
                 label = stringResource(R.string.game_ra_login),
                 enabled = !busy && typedUser.isNotBlank() && password.isNotEmpty(),
                 primary = true,
-                modifier = Modifier.width(220.dp),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 220.dp),
                 onClick = {
                     scope.launch {
                         busy = true
