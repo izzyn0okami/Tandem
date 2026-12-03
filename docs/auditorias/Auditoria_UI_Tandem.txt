@@ -813,3 +813,12 @@ ACESSIBILIDADE DA BIBLIOTECA — ESTADO VAZIO — 2026-12-03
 - Alterado GameScreens.kt: o estado vazio agora apresenta uma superfície de foco com ação de atualizar a biblioteca, informa o uso por toque ou botão A e solicita foco inicial ao ser exibido. A ação reutiliza o callback de atualização já existente; não introduz novo fluxo de rede ou permissão.
 - A mudança preserva a mensagem de biblioteca vazia e oferece um ponto de entrada utilizável por controle físico. A validação de D-pad/gamepad e TalkBack continua necessária em aparelho.
 - Commit de implementação: 2d697c1f139add2193315460e68a74065a1a0ccf. CI ainda pendente.
+
+
+VALIDAÇÃO DA BIBLIOTECA VAZIA — CI #2383 — 2026-12-03
+- Commit de código validado: 2d697c1f139add2193315460e68a74065a1a0ccf.
+- CI #2383 (run 47005648963): check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso.
+- Artefato 15673005971, 46.745.205 bytes, SHA-256 46163ee956def620a05a48ce7312bbab29a64b0c5c93548af1d3bba87da927f7; expira em 2027-03-03.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/47005648963.
+- A biblioteca vazia agora apresenta uma superfície focável com ação de atualização, acessível por toque e botão A. A CI confirma formatação, testes e compilação; o comportamento físico com D-pad/gamepad e TalkBack continua pendente.
+- PR #65 permanece aberta em Draft, sem merge.
