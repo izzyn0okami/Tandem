@@ -1859,6 +1859,8 @@ internal fun GameDetailScreen(
     BackHandler(enabled = showAchievements) { showAchievements = false }
     pendingSaveVersionRestore?.let { selectedVersion ->
         Dialog(onDismissRequest = { if (!saveVersionRestoreLoading) pendingSaveVersionRestore = null }) {
+            val cancelRestoreFocus = remember { FocusRequester() }
+            LaunchedEffect(selectedVersion.id) { runCatching { cancelRestoreFocus.requestFocus() } }
             Column(
                 modifier = Modifier
                     .fillMaxWidth(0.94f)
@@ -1918,6 +1920,7 @@ internal fun GameDetailScreen(
                     label = "Cancelar",
                     onClick = { pendingSaveVersionRestore = null },
                     enabled = !saveVersionRestoreLoading,
+                    modifier = Modifier.focusRequester(cancelRestoreFocus),
                 )
             }
         }
