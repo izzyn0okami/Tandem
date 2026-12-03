@@ -863,3 +863,11 @@ REFINAMENTO DOS ESTADOS VAZIOS DA MÚSICA — 2026-12-03
 - Quando uma pesquisa não retorna resultados, a ação permite limpar a pesquisa; quando não há filtro, a ação atualiza a lista.
 - Commit: dded7e2d649c31f1b0616e2e6dc04780077292b6.
 - CI pendente.
+
+
+RECUPERAÇÃO DE FOCO — NAVEGAÇÃO DE PLAYLISTS — 2026-12-03
+- Ao abrir uma playlist, o foco passa ao botão de retorno “Playlists”, que permanece visível na tela de detalhes da playlist.
+- Ao sair da playlist, o foco retorna ao chip “Playlists”. Ao fechar a confirmação de exclusão, o foco volta a um destino seguro e visível: botão de retorno se ainda estiver dentro de uma playlist, ou chip da seção na lista geral.
+- A confirmação mantém “Cancelar” como foco inicial.
+- Commit: 250a825a51feaa6dce1c40372bcfeac7ef935ab3.
+- CI pendente; teste de navegação física ainda necessário.
