@@ -167,6 +167,7 @@ fun GameButton(
     danger: Boolean = false,
     enabled: Boolean = true,
     compact: Boolean = false,
+    selected: Boolean? = null,
 ) {
     val textColor = when {
         !enabled -> GameColors.textDim.copy(alpha = 0.5f)
@@ -179,7 +180,9 @@ fun GameButton(
         enabled = enabled,
         shape = RoundedCornerShape(8.dp),
         background = if (primary && enabled) GameColors.accent else GameColors.surface,
-        modifier = if (compact) modifier else modifier.fillMaxWidth(),
+        modifier = (if (compact) modifier else modifier.fillMaxWidth()).then(
+            if (selected != null) Modifier.semantics { this.selected = selected } else Modifier,
+        ),
     ) {
         Text(
             text = label,
