@@ -913,3 +913,12 @@ VALIDAÇÃO DE ACESSIBILIDADE — CHIPS E ABAS PRINCIPAIS — 2026-12-03
 - As falhas #2417, #2418 e #2420 são conflitos de push do passo automático do Spotless, não erros de Kotlin/testes/build. Não são consideradas CIs totalmente aprovadas. A #2419 é a validação completa aprovada para o código das abas principais.
 - A execução #2423 (run 47084230185) para o HEAD bb03a397fedc399c9713723a4d64bf22144959a3 está em action_required, sem jobs iniciados; depende de aprovação/liberação do workflow no GitHub. Não há resultado de build para esse HEAD ainda.
 - PR #65 permanece aberta em Draft e sem merge. Teste físico de TalkBack, D-pad/gamepad e layouts continua pendente.
+
+
+VALIDAÇÃO DOCUMENTAL — CI #2424 — 2026-12-03
+- Commit validado: 8e90b5cde5c8d3f69445abe2209b17a6c62fc64a.
+- CI #2424, run 47093918051: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status passaram integralmente.
+- Artefato #15712709458, 46.753.187 bytes, SHA-256 d4bc1c96beaf2a8ddfa20a130131ca95c2df79847564ca79d40ea2e741740c4f, expira em 2027-03-03T11:14:06Z.
+- Link: https://github.com/izzyn0okami/Tandem/actions/runs/47093918051
+- O sucesso desta CI valida o HEAD documental 8e90b5cde5c8d3f69445abe2209b17a6c62fc64a e o conteúdo de código nele incluído; não substitui teste físico de TalkBack/gamepad.
+- PR #65 segue aberta em Draft e sem merge.
