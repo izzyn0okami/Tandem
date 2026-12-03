@@ -856,3 +856,10 @@ ESTADOS VAZIOS DA MÚSICA — 2026-12-03
 - As mensagens não substituem nem ocultam os estados de carregamento e erro já existentes. A paginação e os controles de reprodução permanecem inalterados.
 - Commit: fb91fe81b92b77c47a5cfa8aaa44b1005b9ba3a3.
 - CI pendente; a alteração só será considerada validada após Spotless, testes e build Debug.
+
+
+REFINAMENTO DOS ESTADOS VAZIOS DA MÚSICA — 2026-12-03
+- Os estados vazios só aparecem quando não há carregamento nem erro ativo, evitando que uma falha de rede seja apresentada simultaneamente como biblioteca vazia.
+- Quando uma pesquisa não retorna resultados, a ação permite limpar a pesquisa; quando não há filtro, a ação atualiza a lista.
+- Commit: dded7e2d649c31f1b0616e2e6dc04780077292b6.
+- CI pendente.
