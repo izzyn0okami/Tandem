@@ -798,3 +798,11 @@ AUDITORIA DE FOCO E SEMÂNTICA ACESSÍVEL — 2026-12-03
 - Ponto de atenção mantido como pendência: confirmar foco inicial e recuperação de foco em telas sem conteúdo principal (biblioteca vazia, listas sem resultados, música/conquistas), transições AnimatedContent, teclado virtual e retorno de diálogos. A inspeção estática não permite provar comportamento de D-pad/gamepad nem TalkBack.
 - Alteração aplicada em GameUi.kt: import de Role e declaração explícita de Role.Button em FocusSurface. Commit: 7cab7edbe9a20d2d28611349d7986719c96261b7. CI ainda pendente nesta atualização.
 - Não foram alterados atalhos físicos nem a lógica de navegação nesta etapa para evitar mudança de comportamento sem teste em aparelho.
+
+
+VALIDAÇÃO DE ACESSIBILIDADE E CI — 2026-12-03 (CI #2377 e #2378)
+- CI #2377 (run 47002842638), commit de código 7cab7edbe9a20d2d28611349d7986719c96261b7: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso. Artefato 15671401157, 46.743.975 bytes, SHA-256 3122c30bf14c105bb20eaf9098b1fc728d82207764dd318b0f9e322633a54f8f; expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47002842638
+- CI #2378 (run 47002879915), commit documental 175023270ebb01ea35d3dbab08063d76fc187592: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso. Artefato 15671361731, 46.743.741 bytes, SHA-256 315540a37f42492d39bef1794584f9383ade524235ecb6a30b386270c2e26e71; expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47002879915
+- Alteração validada: FocusSurface declara explicitamente Role.Button em clickable, preservando ação, destaque de foco e navegação atual. O papel semântico explícito melhora a identificação das superfícies interativas por tecnologias assistivas.
+- As CIs validam formatação, testes unitários e compilação do APK; não substituem teste manual de TalkBack, navegação D-pad/gamepad ou inspeção visual no aparelho.
+- PR #65 permanece aberta em Draft, sem merge. HEAD confirmado após ambas as execuções: 175023270ebb01ea35d3dbab08063d76fc187592.
