@@ -934,3 +934,17 @@ VALIDAÇÃO E NOVAS CORREÇÕES — 2026-12-03
 - Execuções workflow_dispatch #2430, #2431 e #2432 para o mesmo HEAD 94f5c29e6730c3aca828396891779b8fa8e7bf8f estavam em andamento; resultados pendentes.
 - Os testes físicos de TalkBack, navegação D-pad/gamepad, rolagem das abas e layouts em telas estreitas continuam pendentes.
 - PR #65 permanece aberta em Draft e sem merge.
+
+
+VALIDAÇÃO FINAL DAS CORREÇÕES RECENTES — 2026-12-03 (HEAD 8c6b7c2c0b501a56703d34274d6fc3059ea4cf76)
+- CI #2426 (run 47105353865), commit 33a7feff91493e2675904231fa255e4d004ecf88: check-style, testes unitários, build Debug APK, upload e final-status concluídos com sucesso.
+- CI #2427 (run 47105374108), commit 4b100eb8c13e1aa001f2550a6369ba060a3207e2: check-style, testes unitários, build Debug APK, upload e final-status concluídos com sucesso.
+- CI #2428 (run 47105395852), commit 6f78c74075559906af950234739f5d1d5a0197f7: check-style, testes unitários, build Debug APK, upload e final-status concluídos com sucesso.
+- CI #2429 (run 47105430227), commit 94f5c29e6730c3aca828396891779b8fa8e7bf8f: a primeira tentativa falhou ao resolver o plugin Gradle KSP; a repetição concluiu com sucesso em check-style, testes, build Debug APK, upload e final-status.
+- Execuções adicionais #2430 (run 47105599081), #2432 (run 47105630142) e #2433 (run 47105813751), no commit 94f5c29e6730c3aca828396891779b8fa8e7bf8f: concluídas com sucesso.
+- A execução adicional #2431 (run 47105624541) falhou no job de testes unitários; check-style passou e o build foi pulado. A execução #2432 no mesmo commit e as validações posteriores do HEAD atualizado passaram integralmente; não há falha persistente confirmada.
+- CI #2434 (run 47105858967), HEAD 8c6b7c2c0b501a56703d34274d6fc3059ea4cf76: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato #15720626746, 46.754.389 bytes, SHA-256 12fb01233793f634cab7165b689d52be21399ce3debb9fc861c3f6b9ca38a1cd; expira em 2027-03-03T12:27:52Z. https://github.com/izzyn0okami/Tandem/actions/runs/47105858967
+- CI #2435 (run 47106064263), mesmo HEAD 8c6b7c2c0b501a56703d34274d6fc3059ea4cf76, execução workflow_dispatch independente: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato #15720581445, 46.754.325 bytes, SHA-256 0528ce92f42049f929f47c5ce162518d307bbea73f81c14aeb54ff7d101f15f7; expira em 2027-03-03T12:29:12Z. https://github.com/izzyn0okami/Tandem/actions/runs/47106064263
+- As correções de estado vazio da Música, semântica selected dos botões/abas e refinamentos recentes foram compiladas e testadas no HEAD atual. A CI confirma validação automatizada; não substitui TalkBack, D-pad/gamepad e inspeção visual física.
+- HEAD da PR confirmado: 8c6b7c2c0b501a56703d34274d6fc3059ea4cf76. PR #65 aberta em Draft, mergeable, sem merge.
+- Pendências físicas e visuais permanecem: TalkBack, navegação D-pad/gamepad, foco/retorno após diálogos e troca de abas, rolagem horizontal das abas, telas estreitas, escala de fonte e landscape. A auditoria não deve ser declarada encerrada até a validação desses fluxos.
