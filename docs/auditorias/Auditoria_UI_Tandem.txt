@@ -960,3 +960,15 @@ VALIDAÇÃO DE RESPONSIVIDADE E CONTROLES — 2026-12-03
 - As três CIs #2437–#2439 validam automaticamente os ajustes de responsividade, mas ainda não substituem inspeção em aparelhos de larguras e escalas de fonte diferentes.
 - HEAD confirmado da PR #65: 02df9f555dfe15cc804d7e81ea806d6a06eaa3ef. PR permanece aberta em Draft, sem merge.
 - Pendências: teste físico de TalkBack, navegação D-pad/gamepad, retorno de foco após diálogos, rolagem das abas, telas estreitas, escala de fonte ampliada e orientação landscape.
+
+
+
+VALIDAÇÃO DE CIs E CORREÇÃO DE COMPILAÇÃO — 2026-12-03
+- CI #2440 (run 47125244633), commit fd97c4e8355004f798fef122d979af0658b3fc80: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram integralmente. Artefato #15732661074, 46.753.584 bytes, SHA-256 41ee50ac5f0c7f733e4ded692762714edb33913e048b05675a876d5abc9e0c53; expira em 2027-03-03T14:18:54Z. https://github.com/izzyn0okami/Tandem/actions/runs/47125244633
+- CI #2441 (run 47125386300), commit d99fe21a24d449a4aa55c07b21260bd85a5d7b0f: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram integralmente. Artefato #15733555741, 46.754.249 bytes, SHA-256 c1a7aa5de3cae2a96bb6ea9361b01eb47a49f2b9847224b82597897caf539120; expira em 2027-03-03T14:19:39Z. https://github.com/izzyn0okami/Tandem/actions/runs/47125386300
+- CI #2442 (run 47125519550), mesmo commit d99fe21a24d449a4aa55c07b21260bd85a5d7b0f: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram integralmente. Artefato #15732747830, 46.754.669 bytes, SHA-256 a902f10be5d2063b8ff0d8f831f14d2326d80f2413b09694b5219bb4d661540e; expira em 2027-03-03T14:20:23Z. https://github.com/izzyn0okami/Tandem/actions/runs/47125519550
+- CIs #2443 (run 47125561793), #2444 (run 47125602218), #2445 (run 47125666995), #2446 (run 47125680608) e #2447 (run 47125974254) falharam na compilação Kotlin de RomMScreen.kt: uso de Modifier.fillMaxWidth() nas linhas 140 e 148 sem o import androidx.compose.foundation.layout.fillMaxWidth. Nas execuções #2443 e #2444 também houve conflito no push automático do Spotless; a falha determinante do build foi o import ausente.
+- Correção aplicada em RomMScreen.kt: adicionado o import androidx.compose.foundation.layout.fillMaxWidth, sem alterar a lógica dos formulários ou a responsividade. Commit 8ce7717f25270f9b33a057d0034bdee9c9b892d0.
+- CI #2448 (run 47125991403), para o HEAD anterior 8ac3006c779ed70f9bd3759d89851c7ce5f3050b, está em action_required e não iniciou jobs; não há validação de build para esse run.
+- A correção de compilação está aguardando nova CI. Não considerar o ajuste validado até Spotless, testes, build e upload concluírem com sucesso.
+- PR #65 continua aberta em Draft, sem merge. Testes físicos de TalkBack, D-pad/gamepad e layout em aparelho continuam pendentes.
