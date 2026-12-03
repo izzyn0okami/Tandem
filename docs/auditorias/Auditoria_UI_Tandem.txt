@@ -972,3 +972,13 @@ VALIDAÇÃO DE CIs E CORREÇÃO DE COMPILAÇÃO — 2026-12-03
 - CI #2448 (run 47125991403), para o HEAD anterior 8ac3006c779ed70f9bd3759d89851c7ce5f3050b, está em action_required e não iniciou jobs; não há validação de build para esse run.
 - A correção de compilação está aguardando nova CI. Não considerar o ajuste validado até Spotless, testes, build e upload concluírem com sucesso.
 - PR #65 continua aberta em Draft, sem merge. Testes físicos de TalkBack, D-pad/gamepad e layout em aparelho continuam pendentes.
+
+
+VALIDAÇÃO DA CORREÇÃO ROMM E FORMATAÇÃO — 2026-12-03
+- CI #2449 (run 47129039089), commit 8ce7717f25270f9b33a057d0034bdee9c9b892d0: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status passaram integralmente. Artefato #15734913354, 46.753.513 bytes, SHA-256 02ffab51784a1e0c1169aa5c5466fc927adef0b9961ea54503a207d589debf57; expira em 2027-03-03T14:38:44Z. https://github.com/izzyn0okami/Tandem/actions/runs/47129039089
+- Após a validação, a rotina automática Spotless atualizou a formatação e o HEAD passou a 6f6805e7d26078d34fa7041dd4c29eac4eb557ee.
+- CI #2450 (run 47129074700), HEAD 6f6805e7d26078d34fa7041dd4c29eac4eb557ee: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status passaram integralmente. Artefato #15733099735, 46.753.568 bytes, SHA-256 cedc6ac1880931490de6541cd83c382bb4fd74726a2dd608e47e19b3569010d6; expira em 2027-03-03T14:38:56Z. https://github.com/izzyn0okami/Tandem/actions/runs/47129074700
+- CI #2451 (run 47129334028), mesmo HEAD 6f6805e7d26078d34fa7041dd4c29eac4eb557ee: check-style/Spotless, testes unitários, build, upload e final-status passaram integralmente. Artefato #15734334040, 46.753.496 bytes, SHA-256 3727f1c173e5f3d9e06055293a7d05b8db5e5d805b505f03279b066958891f63; expira em 2027-03-03T14:40:18Z. https://github.com/izzyn0okami/Tandem/actions/runs/47129334028
+- CI #2452 (run 47129358059), mesmo HEAD 6f6805e7d26078d34fa7041dd4c29eac4eb557ee: check-style/Spotless, testes unitários, build, upload e final-status passaram integralmente. Artefato #15733439534, 46.753.601 bytes, SHA-256 109a5a2129b8d2623cf231f54486ed2b9dbf33245c6bf12d47cedd62d4cd1129; expira em 2027-03-03T14:40:24Z. https://github.com/izzyn0okami/Tandem/actions/runs/47129358059
+- A ausência do import androidx.compose.foundation.layout.fillMaxWidth em RomMScreen.kt foi corrigida e validada. As CIs #2449–#2452 confirmam a correção e o HEAD atual.
+- PR #65 permanece aberta em Draft, sem merge. Testes físicos de TalkBack, D-pad/gamepad, escalas de fonte, landscape e inspeção visual real continuam pendentes.
