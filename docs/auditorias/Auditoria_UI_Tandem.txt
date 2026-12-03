@@ -806,3 +806,10 @@ VALIDAÇÃO DE ACESSIBILIDADE E CI — 2026-12-03 (CI #2377 e #2378)
 - Alteração validada: FocusSurface declara explicitamente Role.Button em clickable, preservando ação, destaque de foco e navegação atual. O papel semântico explícito melhora a identificação das superfícies interativas por tecnologias assistivas.
 - As CIs validam formatação, testes unitários e compilação do APK; não substituem teste manual de TalkBack, navegação D-pad/gamepad ou inspeção visual no aparelho.
 - PR #65 permanece aberta em Draft, sem merge. HEAD confirmado após ambas as execuções: 175023270ebb01ea35d3dbab08063d76fc187592.
+
+
+ACESSIBILIDADE DA BIBLIOTECA — ESTADO VAZIO — 2026-12-03
+- A revisão de navegação identificou que, quando a biblioteca local e Android estavam vazias, a tela apresentava somente uma mensagem estática sem ação ou foco inicial definido.
+- Alterado GameScreens.kt: o estado vazio agora apresenta uma superfície de foco com ação de atualizar a biblioteca, informa o uso por toque ou botão A e solicita foco inicial ao ser exibido. A ação reutiliza o callback de atualização já existente; não introduz novo fluxo de rede ou permissão.
+- A mudança preserva a mensagem de biblioteca vazia e oferece um ponto de entrada utilizável por controle físico. A validação de D-pad/gamepad e TalkBack continua necessária em aparelho.
+- Commit de implementação: 2d697c1f139add2193315460e68a74065a1a0ccf. CI ainda pendente.
