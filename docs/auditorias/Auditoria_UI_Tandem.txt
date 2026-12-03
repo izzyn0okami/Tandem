@@ -840,3 +840,12 @@ REVISÃO ESTÁTICA — MÚSICA E CONQUISTAS — 2026-12-03
 - A tela de música preserva controles funcionais para reprodução, pausa, faixa anterior/próxima, busca, favoritos, paginação, playlists e navegação de volta da playlist. Não foi observada remoção de ação nesta revisão.
 - Pendências adicionadas: definir foco inicial coerente em Música e Conquistas; conferir foco quando alterna entre conectado/desconectado e seções; oferecer estado vazio/erro acionável quando apropriado; validar foco inicial seguro na exclusão de playlist e restauração após fechar diálogo; testar TalkBack, D-pad e gamepad físico.
 - Nenhuma alteração de código foi feita em RaScreen.kt ou RomMMusic.kt nesta rodada; são achados de auditoria, não correções concluídas.
+
+
+MELHORIAS DE FOCO — MÚSICA E RETROACHIEVEMENTS — 2026-12-03
+- RaScreen.kt: adicionados FocusRequester e foco inicial no primeiro campo da tela, conforme o estado da conta. Sem sessão conectada, o foco vai ao campo de usuário; com sessão conectada, vai à chave Web API. Ao concluir login/logout, o foco é reposicionado para o primeiro controle do novo estado.
+- RomMMusic.kt: foco inicial e após troca de seção é direcionado ao chip da seção atualmente selecionada, evitando que o controle comece em um elemento fora da área visível. A faixa selecionada continua navegável pelos demais chips e listas.
+- Diálogo de exclusão de playlist: foco inicial solicitado em “Cancelar”, opção não destrutiva. A ação “Excluir” e o texto de confirmação permanecem intactos.
+- Commits: RaScreen.kt aea7c0a0bd6e4f5a310a65f0b5607a35e09db3b7; RomMMusic.kt 54be8cfe97bcfd0ad88b169ff5af1659a5e87123.
+- CI pendente para ambas as alterações; não considerar validadas até a conclusão de formatação, testes e compilação.
+- O comportamento de foco após fechar diálogo, alternar seção, usar D-pad/gamepad e TalkBack ainda precisa ser verificado em aparelho físico.
