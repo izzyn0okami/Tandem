@@ -93,9 +93,24 @@ internal fun RomMMusicScreen() {
     val currentTrack = queue.getOrNull(currentIndex)
     val sectionFocus = remember { FocusRequester() }
     val cancelDeleteFocus = remember { FocusRequester() }
+    val playlistBackFocus = remember { FocusRequester() }
 
     LaunchedEffect(section) {
         runCatching { sectionFocus.requestFocus() }
+    }
+    LaunchedEffect(selectedPlaylist?.id) {
+        if (selectedPlaylist != null) {
+            runCatching { playlistBackFocus.requestFocus() }
+        } else if (section == RomMMusicSection.Playlists) {
+            runCatching { sectionFocus.requestFocus() }
+        }
+    }
+    LaunchedEffect(confirmDeletePlaylist) {
+        if (!confirmDeletePlaylist) {
+            runCatching {
+                if (selectedPlaylist != null) playlistBackFocus.requestFocus() else sectionFocus.requestFocus()
+            }
+        }
     }
 
     fun refreshCurrent() {
@@ -372,7 +387,12 @@ internal fun RomMMusicScreen() {
                 }
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    GameButton("‹ Playlists", onClick = { selectedPlaylist = null }, compact = true)
+                    GameButton(
+                        "‹ Playlists",
+                        onClick = { selectedPlaylist = null },
+                        compact = true,
+                        modifier = Modifier.focusRequester(playlistBackFocus),
+                    )
                     Text(selectedPlaylist!!.name, color = GameColors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
