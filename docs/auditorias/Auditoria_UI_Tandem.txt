@@ -1013,3 +1013,6 @@ RESULTADOS DAS CIs E REVALIDAÇÃO — 2026-12-03
 - PR #65 continua aberta em Draft, sem merge. Testes físicos e inspeção visual no Motorola Edge 30 Fusion continuam pendentes.
 
 - Revisão de acessibilidade do painel de dados pessoais RomM: os três controles Switch agora têm descrições explícitas ("No backlog", "Jogando agora" e "Oculto na biblioteca RomM"); os botões de status passam a publicar estado selecionado, assim como os controles de expandir/ocultar informações somente de leitura e atividade. Commit fccba4fbab47d4460d5e9a3b1ccba297226c6867. Validação automatizada pendente.
+
+- Revisão complementar de acessibilidade nas configurações: SettingsSwitchRow agora expõe a descrição do controle e seu estado selecionado ao TalkBack; o modo Hardcore do RetroAchievements também anuncia seu nome e estado selecionado. Commits 2027ce5e6a4b1e62952257e1d189f983520e6f6f e 77a0f4bdf206aa29b686913277a3ce1da1bded71. Validação automatizada pendente.
+- Novas execuções para as alterações de acessibilidade: CI #2467 (run 47151240710) valida a atualização do log e CI #2468 (run 47151319013) valida o painel de dados pessoais RomM; ambas estavam em execução na última consulta. CI #2469 (run 47151360267) valida os estados acessíveis dos controles de configurações e RA; também estava em execução.
