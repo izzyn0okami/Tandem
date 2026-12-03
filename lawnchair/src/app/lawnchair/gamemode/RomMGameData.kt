@@ -2,8 +2,10 @@ package app.lawnchair.gamemode
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
@@ -17,6 +19,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -30,8 +34,6 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun RomMGameDataPanel(
     game: RemoteGame,
-    localPlaytimeMs: Long,
-    localLastPlayedMs: Long,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -47,8 +49,11 @@ internal fun RomMGameDataPanel(
     var message by remember(game.id) { mutableStateOf("") }
     var activity by remember(game.id) { mutableStateOf<List<RemoteActivity>?>(null) }
     var activityError by remember(game.id) { mutableStateOf("") }
+    var showReadOnlyInfo by remember(game.id) { mutableStateOf(false) }
+    var showActivity by remember(game.id) { mutableStateOf(false) }
 
-    LaunchedEffect(game.id, RomMSettings.url(context), RomMSettings.token(context)) {
+    LaunchedEffect(game.id, RomMSettings.url(context), RomMSettings.token(context), showActivity) {
+        if (!showActivity) return@LaunchedEffect
         activity = null
         activityError = ""
         if (RomMSettings.isConnected(context)) {
@@ -113,23 +118,39 @@ internal fun RomMGameDataPanel(
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(7.dp), modifier = Modifier.width(520.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(7.dp), modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp)) {
         Text("RomM · dados pessoais", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         if (user == null) {
             Text("Ainda não há registro pessoal para este jogo. Salvar criará as propriedades da sua conta no RomM.", color = GameColors.textDim, fontSize = 12.sp)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             Column {
                 Text("No backlog", color = GameColors.textDim, fontSize = 12.sp)
-                Switch(checked = backlogged, onCheckedChange = { backlogged = it })
+                Switch(
+                    checked = backlogged,
+                    onCheckedChange = { backlogged = it },
+                    modifier = Modifier.semantics { contentDescription = "No backlog" },
+                )
             }
             Column {
                 Text("Jogando agora", color = GameColors.textDim, fontSize = 12.sp)
-                Switch(checked = nowPlaying, onCheckedChange = { nowPlaying = it })
+                Switch(
+                    checked = nowPlaying,
+                    onCheckedChange = { nowPlaying = it },
+                    modifier = Modifier.semantics { contentDescription = "Jogando agora" },
+                )
             }
             Column {
                 Text("Oculto", color = GameColors.textDim, fontSize = 12.sp)
-                Switch(checked = hidden, onCheckedChange = { hidden = it })
+                Switch(
+                    checked = hidden,
+                    onCheckedChange = { hidden = it },
+                    modifier = Modifier.semantics { contentDescription = "Oculto na biblioteca RomM" },
+                )
             }
         }
         Text("Status", color = GameColors.textDim, fontSize = 12.sp)
@@ -141,14 +162,27 @@ internal fun RomMGameDataPanel(
             "retired" to "Abandonado",
             "never_playing" to "Nunca jogar",
         )
-        statusOptions.chunked(3).forEach { options ->
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                options.forEach { (value, label) ->
-                    GameButton(label, onClick = { status = value }, enabled = !saving)
-                }
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            statusOptions.forEach { (value, label) ->
+                GameButton(
+                    label,
+                    onClick = { status = value },
+                    primary = status == value,
+                    enabled = !saving,
+                    compact = true,
+                    selected = status == value,
+                )
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             OutlinedTextField(
                 value = rating,
                 onValueChange = { rating = it.filter(Char::isDigit).take(2) },
@@ -177,39 +211,44 @@ internal fun RomMGameDataPanel(
         GameButton("Salvar dados pessoais", onClick = ::save, primary = true, enabled = !saving)
         if (message.isNotBlank()) Text(message, color = if (message.startsWith("Falha") || message.contains("deve estar") || message.contains("não tem o escopo")) GameColors.danger else GameColors.textDim, fontSize = 11.sp)
 
-        Text("Informações somente de leitura", color = GameColors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-        user?.let {
-            Text("Criado: ${formatRomMDate(it.createdAtMs)} · Atualizado: ${formatRomMDate(it.updatedAtMs)}", color = GameColors.textDim, fontSize = 11.sp)
-            Text("Última partida no RomM: ${formatRomMDate(it.lastPlayedAtMs ?: 0L)}", color = GameColors.textDim, fontSize = 11.sp)
-            Text("Versão principal: ${if (it.isMainSibling) "Sim" else "Não"}", color = GameColors.textDim, fontSize = 11.sp)
-            if (it.pinnedMedia.isNotEmpty()) Text("Mídias fixadas: ${it.pinnedMedia.joinToString(" · ")}", color = GameColors.textDim, fontSize = 11.sp)
+        GameButton(
+            label = if (showReadOnlyInfo) "Ocultar informações somente de leitura" else "Mostrar informações somente de leitura",
+            onClick = { showReadOnlyInfo = !showReadOnlyInfo },
+            compact = true,
+            selected = showReadOnlyInfo,
+        )
+        if (showReadOnlyInfo) {
+            user?.let {
+                Text("Criado: ${formatRomMDate(it.createdAtMs)} · Atualizado: ${formatRomMDate(it.updatedAtMs)}", color = GameColors.textDim, fontSize = 11.sp)
+                Text("Última partida no RomM: ${formatRomMDate(it.lastPlayedAtMs ?: 0L)}", color = GameColors.textDim, fontSize = 11.sp)
+                Text("Versão principal: ${if (it.isMainSibling) "Sim" else "Não"}", color = GameColors.textDim, fontSize = 11.sp)
+                if (it.pinnedMedia.isNotEmpty()) Text("Mídias fixadas: ${it.pinnedMedia.joinToString(" · ")}", color = GameColors.textDim, fontSize = 11.sp)
+            } ?: Text("O RomM ainda não retornou informações pessoais para este jogo.", color = GameColors.textDim, fontSize = 11.sp)
         }
-        Text("Histórico local do Tandem", color = GameColors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-        Text("Tempo jogado: ${formatLocalPlaytime(localPlaytimeMs)} · Última sessão: ${formatRomMDate(localLastPlayedMs)}", color = GameColors.textDim, fontSize = 11.sp)
-        Text("Atividade atual no RomM", color = GameColors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-        when {
-            activity == null -> Text("Consultando sessões ativas…", color = GameColors.textDim, fontSize = 11.sp)
+        GameButton(
+            label = if (showActivity) "Ocultar atividade atual no RomM" else "Mostrar atividade atual no RomM",
+            onClick = { showActivity = !showActivity },
+            compact = true,
+            selected = showActivity,
+        )
+        if (showActivity) {
+            when {
+                activity == null -> Text("Consultando sessões ativas…", color = GameColors.textDim, fontSize = 11.sp)
 
-            activityError.isNotBlank() -> Text("Atividade indisponível: $activityError", color = GameColors.danger, fontSize = 11.sp)
+                activityError.isNotBlank() -> Text("Atividade indisponível: $activityError", color = GameColors.danger, fontSize = 11.sp)
 
-            activity!!.isEmpty() -> Text("Nenhuma sessão ativa informada pelo RomM.", color = GameColors.textDim, fontSize = 11.sp)
+                activity!!.isEmpty() -> Text("Nenhuma sessão ativa informada pelo RomM.", color = GameColors.textDim, fontSize = 11.sp)
 
-            else -> activity!!.forEach { session ->
-                Text(
-                    "${session.username} · ${session.deviceType} · desde ${formatRomMDate(session.startedAtMs)}",
-                    color = GameColors.textDim,
-                    fontSize = 11.sp,
-                )
+                else -> activity!!.forEach { session ->
+                    Text(
+                        "${session.username} · ${session.deviceType} · desde ${formatRomMDate(session.startedAtMs)}",
+                        color = GameColors.textDim,
+                        fontSize = 11.sp,
+                    )
+                }
             }
         }
     }
-}
-
-private fun formatLocalPlaytime(ms: Long): String {
-    val totalMinutes = ms.coerceAtLeast(0L) / 60_000L
-    val hours = totalMinutes / 60L
-    val minutes = totalMinutes % 60L
-    return if (hours > 0L) "${hours}h ${minutes}min" else "${minutes}min"
 }
 
 private fun formatRomMDate(timestampMs: Long): String = if (timestampMs <= 0L) "Não informado" else DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(timestampMs))

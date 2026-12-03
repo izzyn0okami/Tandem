@@ -6,15 +6,18 @@ import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
@@ -30,6 +33,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -89,6 +94,27 @@ internal fun RomMMusicScreen() {
     var durationMs by remember { mutableIntStateOf(0) }
     var positionMs by remember { mutableIntStateOf(0) }
     val currentTrack = queue.getOrNull(currentIndex)
+    val sectionFocus = remember { FocusRequester() }
+    val cancelDeleteFocus = remember { FocusRequester() }
+    val playlistBackFocus = remember { FocusRequester() }
+
+    LaunchedEffect(section) {
+        runCatching { sectionFocus.requestFocus() }
+    }
+    LaunchedEffect(selectedPlaylist?.id) {
+        if (selectedPlaylist != null) {
+            runCatching { playlistBackFocus.requestFocus() }
+        } else if (section == RomMMusicSection.Playlists) {
+            runCatching { sectionFocus.requestFocus() }
+        }
+    }
+    LaunchedEffect(confirmDeletePlaylist) {
+        if (!confirmDeletePlaylist) {
+            runCatching {
+                if (selectedPlaylist != null) playlistBackFocus.requestFocus() else sectionFocus.requestFocus()
+            }
+        }
+    }
 
     fun refreshCurrent() {
         refreshTick++
@@ -137,6 +163,11 @@ internal fun RomMMusicScreen() {
         delay(250)
         loading = true
         error = ""
+        tracks = emptyList()
+        facets = emptyList()
+        playlists = emptyList()
+        total = 0
+        offset = 0
         try {
             when (section) {
                 RomMMusicSection.Tracks -> {
@@ -260,9 +291,13 @@ internal fun RomMMusicScreen() {
     ) {
         Text("Jukebox do RomM", color = GameColors.text, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Text("Música da biblioteca do servidor, independente do jogo que estiver em destaque.", color = GameColors.textDim, fontSize = 13.sp)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             RomMMusicSection.entries.forEach { item ->
-                PlatformChip(item.label, section == item) {
+                PlatformChip(
+                    item.label,
+                    section == item,
+                    modifier = if (item == section) Modifier.focusRequester(sectionFocus) else Modifier,
+                ) {
                     section = item
                     if (item != RomMMusicSection.Tracks) {
                         selectedArtist = null
@@ -278,11 +313,14 @@ internal fun RomMMusicScreen() {
                 onValueChange = { query = it },
                 label = { Text("Pesquisar música") },
                 singleLine = true,
-                modifier = Modifier.width(520.dp),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp),
             )
         }
         if (selectedArtist != null || selectedAlbum != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 selectedArtist?.let { PlatformChip("Artista: $it", true) { selectedArtist = null } }
                 selectedAlbum?.let { PlatformChip("Álbum: $it", true) { selectedAlbum = null } }
             }
@@ -290,13 +328,16 @@ internal fun RomMMusicScreen() {
 
         if (section == RomMMusicSection.Playlists) {
             if (selectedPlaylist == null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     OutlinedTextField(
                         value = playlistName,
                         onValueChange = { playlistName = it.take(400) },
                         label = { Text("Nova playlist privada") },
                         singleLine = true,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp),
                     )
                     GameButton(
                         "Criar",
@@ -322,6 +363,14 @@ internal fun RomMMusicScreen() {
                     )
                 }
                 LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (playlists.isEmpty() && !loading && error.isBlank()) {
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("Nenhuma playlist encontrada.", color = GameColors.textDim, fontSize = 13.sp)
+                                GameButton("Atualizar playlists", onClick = ::refreshCurrent, compact = true)
+                            }
+                        }
+                    }
                     items(playlists, key = { it.id }) { playlist ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FocusSurface(
@@ -352,7 +401,12 @@ internal fun RomMMusicScreen() {
                 }
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    GameButton("‹ Playlists", onClick = { selectedPlaylist = null }, compact = true)
+                    GameButton(
+                        "‹ Playlists",
+                        onClick = { selectedPlaylist = null },
+                        compact = true,
+                        modifier = Modifier.focusRequester(playlistBackFocus),
+                    )
                     Text(selectedPlaylist!!.name, color = GameColors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -363,6 +417,14 @@ internal fun RomMMusicScreen() {
                     }, danger = true, compact = true)
                 }
                 LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (tracks.isEmpty() && !loading && error.isBlank()) {
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("Esta playlist ainda não tem faixas.", color = GameColors.textDim, fontSize = 13.sp)
+                                GameButton("Atualizar playlist", onClick = ::refreshCurrent, compact = true)
+                            }
+                        }
+                    }
                     items(tracks, key = { it.romFileId }) { track ->
                         RomMMusicTrackRow(
                             track = track,
@@ -394,6 +456,18 @@ internal fun RomMMusicScreen() {
             }
         } else if (section == RomMMusicSection.Artists || section == RomMMusicSection.Albums) {
             LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                if (facets.isEmpty() && !loading && error.isBlank()) {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                if (section == RomMMusicSection.Artists) "Nenhum artista encontrado." else "Nenhum álbum encontrado.",
+                                color = GameColors.textDim,
+                                fontSize = 13.sp,
+                            )
+                            GameButton(if (query.isNotBlank()) "Limpar pesquisa" else "Atualizar", onClick = { if (query.isNotBlank()) query = "" else refreshCurrent() }, compact = true)
+                        }
+                    }
+                }
                 items(facets, key = { it.value }) { facet ->
                     FocusSurface(
                         onClick = {
@@ -417,6 +491,18 @@ internal fun RomMMusicScreen() {
                 Text("Destino: ${selectedPlaylist!!.name}", color = GameColors.success, fontSize = 12.sp)
             }
             LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (tracks.isEmpty() && !loading && error.isBlank()) {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                if (section == RomMMusicSection.Favorites) "Nenhuma faixa favorita encontrada." else "Nenhuma faixa encontrada.",
+                                color = GameColors.textDim,
+                                fontSize = 13.sp,
+                            )
+                            GameButton(if (query.isNotBlank()) "Limpar pesquisa" else "Atualizar faixas", onClick = { if (query.isNotBlank()) query = "" else refreshCurrent() }, compact = true)
+                        }
+                    }
+                }
                 items(tracks, key = { it.romFileId }) { track ->
                     RomMMusicTrackRow(
                         track = track,
@@ -499,6 +585,9 @@ internal fun RomMMusicScreen() {
 
     if (confirmDeletePlaylist) {
         val target = playlistToDelete ?: selectedPlaylist
+        LaunchedEffect(target?.id) {
+            runCatching { cancelDeleteFocus.requestFocus() }
+        }
         AlertDialog(
             onDismissRequest = {
                 confirmDeletePlaylist = false
@@ -529,10 +618,15 @@ internal fun RomMMusicScreen() {
                 }, danger = true, enabled = !busy, compact = true)
             },
             dismissButton = {
-                GameButton("Cancelar", onClick = {
-                    confirmDeletePlaylist = false
-                    playlistToDelete = null
-                }, compact = true)
+                GameButton(
+                    "Cancelar",
+                    onClick = {
+                        confirmDeletePlaylist = false
+                        playlistToDelete = null
+                    },
+                    compact = true,
+                    modifier = Modifier.focusRequester(cancelDeleteFocus),
+                )
             },
         )
     }
@@ -577,7 +671,12 @@ private fun RomMMusicTrackRow(
                     )
                 }
             }
-            GameButton(if (track.isFavorite) "★" else "☆", onFavorite, compact = true)
+            GameIconButton(
+                label = if (track.isFavorite) "Remover dos favoritos" else "Adicionar aos favoritos",
+                symbol = if (track.isFavorite) "★" else "☆",
+                onClick = onFavorite,
+                selected = track.isFavorite,
+            )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (!supported) Text("Formato .$extension não compatível com o player Android.", color = GameColors.textDim, fontSize = 11.sp)

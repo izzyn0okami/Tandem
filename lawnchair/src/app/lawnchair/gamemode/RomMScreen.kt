@@ -11,10 +11,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.OutlinedTextField
@@ -50,7 +52,7 @@ internal fun localNetworkGranted(context: Context): Boolean = Build.VERSION.SDK_
 
 /** Tela do servidor RomM (em Configurações): conectar por aprovação no navegador e gerenciar a conexão. */
 @Composable
-internal fun ServerScreen(remote: RemoteLibrary) {
+internal fun ServerScreen(remote: RemoteLibrary, onBack: () -> Unit) {
     val context = LocalContext.current
     var allowed by remember { mutableStateOf(localNetworkGranted(context)) }
     val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed = it }
@@ -58,13 +60,14 @@ internal fun ServerScreen(remote: RemoteLibrary) {
         if (!allowed) runCatching { request.launch(LOCAL_NETWORK_PERMISSION) }
     }
     Column(modifier = Modifier.fillMaxSize()) {
+        GameScreenHeader(stringResource(R.string.game_romm_title), onBack, modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
         if (!allowed) {
             Column(
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(stringResource(R.string.game_local_network_info), color = GameColors.danger, fontSize = 14.sp)
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     GameButton(
                         label = stringResource(R.string.game_local_network_allow),
                         onClick = { runCatching { request.launch(LOCAL_NETWORK_PERMISSION) } },
@@ -125,7 +128,6 @@ private fun ConnectForm(onConnect: () -> Unit) {
             .padding(horizontal = 24.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(stringResource(R.string.game_romm_title), color = GameColors.text, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Text(
             stringResource(if (manual) R.string.game_romm_howto else R.string.game_romm_howto_device),
             color = GameColors.textDim,
@@ -136,7 +138,7 @@ private fun ConnectForm(onConnect: () -> Unit) {
             onValueChange = { address = it },
             label = { Text(stringResource(R.string.game_romm_address)) },
             singleLine = true,
-            modifier = Modifier.width(520.dp),
+            modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp),
         )
         if (manual) {
             OutlinedTextField(
@@ -144,15 +146,15 @@ private fun ConnectForm(onConnect: () -> Unit) {
                 onValueChange = { code = it },
                 label = { Text(stringResource(R.string.game_romm_code)) },
                 singleLine = true,
-                modifier = Modifier.width(520.dp),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             GameButton(
                 label = stringResource(R.string.game_romm_connect),
                 enabled = !busy && address.isNotBlank() && (!manual || code.isNotBlank()),
                 primary = true,
-                modifier = Modifier.width(220.dp),
+                modifier = Modifier.widthIn(max = 220.dp),
                 onClick = {
                     scope.launch {
                         busy = true
@@ -176,7 +178,7 @@ private fun ConnectForm(onConnect: () -> Unit) {
             )
             GameButton(
                 label = stringResource(if (manual) R.string.game_romm_use_device else R.string.game_romm_use_code),
-                modifier = Modifier.width(300.dp),
+                modifier = Modifier.widthIn(max = 300.dp),
                 onClick = { manual = !manual },
             )
         }
@@ -231,14 +233,13 @@ private fun PairingWait(pairing: DevicePairing, onApprove: (String, Long) -> Uni
             .padding(horizontal = 24.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(stringResource(R.string.game_romm_title), color = GameColors.text, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Text(stringResource(R.string.game_romm_pair_code, pairing.userCode), color = GameColors.accent, fontSize = 32.sp, fontWeight = FontWeight.Bold)
         Text(stringResource(R.string.game_romm_pair_steps), color = GameColors.textDim, fontSize = 14.sp)
         Text(pairing.verificationUrl, color = GameColors.textDim, fontSize = 12.sp)
         GameButton(
             label = stringResource(R.string.game_romm_open_browser),
             primary = true,
-            modifier = Modifier.width(320.dp).focusRequester(openFocus),
+            modifier = Modifier.widthIn(max = 320.dp).focusRequester(openFocus),
             onClick = {
                 runCatching {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(pairing.verificationUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -246,7 +247,7 @@ private fun PairingWait(pairing: DevicePairing, onApprove: (String, Long) -> Uni
             },
         )
         Text(stringResource(R.string.game_romm_pair_wait), color = GameColors.textDim, fontSize = 14.sp)
-        GameButton(label = stringResource(R.string.game_romm_pair_cancel), onClick = onCancel, modifier = Modifier.width(220.dp))
+        GameButton(label = stringResource(R.string.game_romm_pair_cancel), onClick = onCancel, modifier = Modifier.widthIn(max = 220.dp))
     }
 }
 
@@ -319,7 +320,7 @@ private fun ServerManage(remote: RemoteLibrary) {
             Text(stringResource(R.string.game_romm_empty), color = GameColors.textDim, fontSize = 14.sp)
             if (remote.report.isNotEmpty()) Text(remote.report, color = GameColors.textDim, fontSize = 12.sp)
         }
-        GameButton(stringResource(R.string.game_romm_refresh), onClick = { remote.requestRefresh() }, modifier = Modifier.width(260.dp))
+        GameButton(stringResource(R.string.game_romm_refresh), onClick = { remote.requestRefresh() }, modifier = Modifier.widthIn(max = 260.dp))
         if (registeredDeviceId == null) {
             Text(
                 "Device Sync ainda não está registrado neste dispositivo para esta conta RomM.",
@@ -330,7 +331,7 @@ private fun ServerManage(remote: RemoteLibrary) {
                 label = if (registeringDevice) "Registrando dispositivo..." else "Registrar dispositivo no Device Sync",
                 enabled = !registeringDevice,
                 primary = true,
-                modifier = Modifier.width(340.dp),
+                modifier = Modifier.widthIn(max = 340.dp),
                 onClick = {
                     scope.launch {
                         registeringDevice = true
@@ -384,7 +385,7 @@ private fun ServerManage(remote: RemoteLibrary) {
         if (deviceSyncMessage.isNotEmpty()) {
             Text(deviceSyncMessage, color = if (registeredDeviceId != null) GameColors.textDim else GameColors.danger, fontSize = 13.sp)
         }
-        GameButton(stringResource(R.string.game_log_export), onClick = exportLog, modifier = Modifier.width(260.dp))
-        GameButton(stringResource(R.string.game_romm_disconnect), onClick = { remote.disconnect() }, danger = true, modifier = Modifier.width(260.dp))
+        GameButton(stringResource(R.string.game_log_export), onClick = exportLog, modifier = Modifier.widthIn(max = 260.dp))
+        GameButton(stringResource(R.string.game_romm_disconnect), onClick = { remote.disconnect() }, danger = true, modifier = Modifier.widthIn(max = 260.dp))
     }
 }

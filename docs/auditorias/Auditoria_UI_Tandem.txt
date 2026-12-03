@@ -1,0 +1,1020 @@
+AUDITORIA COMPLETA DE UI — TANDEM COM REFERÊNCIA VISUAL ROMM
+Data: 2026-11-27
+Repositório: izzyn0okami/Tandem
+Branch-base examinada: game-mode-m2-dev
+Commit-base examinado: 5ded882cbeef032ca416bb8390de6701755b0992
+Branch de trabalho: feat/ui-romm-inspired-overhaul
+Escopo: navegação, menus, biblioteca, detalhes de jogos, metadados RomM, opções de núcleos, notificações RA, mensagens do menu inicial, botões/ícones, consistência visual e navegação por controle.
+
+DIRETRIZ VISUAL
+Usar o RomM atual como referência de organização e linguagem visual: hierarquia clara, navegação por áreas, categorias explícitas, superfícies consistentes, filtros e ações contextuais, informação distribuída em seções, metadados legíveis e densidade visual controlada. Não copiar componentes web literalmente; adaptar os padrões ao Android/Compose, tela paisagem e controle físico.
+Preservar a identidade escura do Tandem e as funções específicas de Libretro/RA. A interface deve continuar utilizável por toque, direcional e gamepad.
+
+MÉTODO E LIMITES
+- Inspeção estática da branch-base e dos arquivos centrais de UI.
+- Arquivos examinados diretamente: GameModeActivity.kt, GameScreens.kt, GameSessionActivity.kt, GameModeSettings.kt, CoreOptionsPanel.kt, RaBadge.kt, RomMScreen.kt, RomMGameData.kt, RomMInsightsPanel.kt e docs/DIAGNOSTICO_ELEMENTOS_TELA.md.
+- Consultado o log de auditoria RetroAchievements de 2026-11-27 e o log integrado dos três pilares.
+- Não foi possível realizar teste visual em emulador/aparelho nem executar build nesta etapa.
+- A inspeção é de código e não prova o comportamento em todos os tamanhos de tela, escalas, idiomas ou modos de controle.
+- A branch de trabalho foi criada a partir do HEAD da branch padrão atual game-mode-m2-dev. O nome tandem-latest não aparece como branch no repositório consultado; o README aponta game-mode-m2-dev como ramo de desenvolvimento. Não alterar release nem mesclar sem validação da CI.
+
+RESULTADO EXECUTIVO
+[EM ANDAMENTO] A interface possui funcionalidades amplas, mas cresceu por módulos e telas adicionados em etapas. A navegação ainda reflete essa evolução incremental, em vez de uma taxonomia única e coerente.
+[CONFIRMADO] O painel de opções do núcleo é atualmente uma janela central flutuante, com largura fixa de até 560dp e altura de 92% da tela. As opções são agrupadas por heurística de palavras-chave, mas todas continuam na mesma lista.
+[CONFIRMADO] Os avisos RA já são serializados em fila para evitar sobreposição; desbloqueios, Mastery/Completed e mensagens textuais usam componentes de overlay. Porém, os cartões de conquista e Mastery ocupavam largura e altura excessivas para uma notificação durante a partida.
+[IMPLEMENTADO NESTA BRANCH] Redução do tamanho dos popups de desbloqueio, Mastery/Completed e mensagens RA em RaBadge.kt. As dimensões máximas, espaçamentos, ícones e tipografia foram reduzidos para uma apresentação mais discreta.
+[IMPLEMENTADO PARCIALMENTE] Configurações agora são organizadas em seis categorias; opções dos núcleos usam menus em tela cheia; mensagens de status/erro do menu inicial usam Snackbar; metadados são agregados entre versões e exibem todos os títulos/IDs/arquivos/checksums; há um botão de ícone acessível reutilizável. A navegação principal fora de Configurações e a padronização das demais telas ainda estão pendentes.
+[EM ANDAMENTO] CI #46094482305 (head aafe763ad6f84d3a20195a8172098e63cec33c40). Revisão visual em aparelho e teste com toque/gamepad ainda pendentes.
+
+1. NAVEGAÇÃO GLOBAL E CATEGORIAS
+Arquivos principais: GameModeActivity.kt, GameScreens.kt, RomMScreen.kt, BiosScreen.kt, CoresScreen.kt, EmulatorsScreen.kt, FoldersScreen.kt e ScraperScreen.kt.
+
+Achados:
+- A tela principal controla várias áreas por estados independentes (Biblioteca, detalhes, BIOS, emuladores, pastas, núcleos, scraper e servidor).
+- As áreas são funcionais, mas a organização ainda é baseada em telas adicionadas conforme os estágios do projeto. Falta uma taxonomia única que agrupe configurações relacionadas.
+- A navegação precisa deixar explícito o que é Biblioteca, Servidor/RomM, Emulação, Núcleos/BIOS, Aparência/Interface e Sistema/Diagnóstico.
+- Ações repetidas de voltar/fechar e títulos de telas devem seguir o mesmo padrão.
+- A hierarquia precisa funcionar igualmente com toque, foco por teclado e controle físico.
+
+Proposta:
+- Criar uma navegação principal por categorias, com cada categoria abrindo sua própria tela.
+- Biblioteca e detalhes de jogos permanecem como fluxo principal.
+- Agrupar Servidor RomM, conta, sincronização e recursos online em uma área RomM.
+- Agrupar núcleos, opções, BIOS e emuladores externos em Emulação.
+- Agrupar pastas e fontes de mídia em Armazenamento e Mídia.
+- Agrupar controles, áudio de navegação e aparência em Interface.
+- Agrupar logs, diagnóstico e exportação em Sistema.
+- Remover atalhos duplicados quando a mesma ação já existir em uma categoria superior; não remover funções sem confirmar que não há dependências.
+
+2. BIBLIOTECA E PADRÕES VISUAIS
+Arquivo principal: GameScreens.kt.
+
+Achados:
+- A biblioteca já oferece pesquisa, filtro por plataforma, coleção, filtros remotos, ordenação e paginação.
+- Há vários controles de ação textual que podem ser substituídos por ícones quando o significado for inequívoco (atualizar, voltar, fechar, pesquisar, ordenar, filtrar, abrir opções).
+- Ações destrutivas ou ambíguas devem manter rótulo textual ou confirmação acessível.
+- A barra de filtros e a área de ações devem ter agrupamento e hierarquia consistentes, sem competir com a grade de jogos.
+- O foco inicial e a navegação direcional precisam ser preservados ao alterar a estrutura.
+
+Proposta:
+- Padronizar cabeçalho, ações contextuais, chips/filtros e espaçamento.
+- Usar ícones com descrição de acessibilidade e rótulos/tooltip quando necessário.
+- Manter texto em ações que não sejam universalmente reconhecíveis.
+- Reduzir bordas, caixas e textos auxiliares repetidos; usar contraste e tipografia para separar níveis.
+
+3. DETALHES DOS JOGOS E METADADOS
+Arquivo principal: GameScreens.kt; modelo de dados em RomMGameData.kt e RomMClient.kt.
+
+Achados:
+- GameDetailScreen já obtém resumo, gêneros, franquias, coleções, empresas, editoras, desenvolvedores, modos de jogo, classificação etária, número de jogadores, lançamento, avaliação RomM, nomes alternativos e IDs de provedores.
+- Também há informações pessoais RomM, notas, atividade, mídias, versões e dados de sincronização em blocos separados.
+- A string metadataText é construída a partir de um subconjunto dos campos; nomes alternativos são limitados a 12. O modelo remoto pode conter mais campos do que os exibidos atualmente.
+- A tela combina informações descritivas com ferramentas operacionais de save/sync. É necessário separar visualmente metadados do jogo, dados pessoais, mídia, versões e ferramentas.
+
+Proposta:
+- Exibir todos os metadados disponíveis no objeto detalhado retornado pelo RomM, sem fabricar valores e sem esconder campos válidos.
+- Organizar em seções recolhíveis: Visão geral, Identificação e lançamento, Gêneros e temas, Empresas, Classificação e jogadores, Arquivos e versões, Identificadores externos, Dados pessoais e Atividade.
+- Exibir somente campos com valor; manter nomes de provedores e identificadores exatos.
+- Não confundir dados locais do Tandem com os dados oficiais do servidor.
+- Preservar a descrição completa, nomes alternativos e links/IDs disponíveis.
+- Revisar o modelo RemoteGame para confirmar a cobertura total antes de declarar os metadados concluídos.
+
+4. SOBREPOSIÇÕES E OPÇÕES DOS NÚCLEOS
+Arquivo principal: CoreOptionsPanel.kt; integração em GameSessionActivity.kt.
+
+Achados:
+- CoreOptionsPanel desenha um painel central flutuante (até 560dp e 92% da altura).
+- As categorias VIDEO, AUDIO, CONTROLS, SYSTEM e OTHER são inferidas por palavras-chave; é uma boa primeira organização, mas as categorias ainda aparecem numa única lista rolável.
+- Algumas opções podem ser classificadas incorretamente pela heurística. Nenhuma opção deve ser descartada.
+- A navegação de volta atualmente fecha o painel inteiro; não há fluxo explícito categoria > opções da categoria.
+
+Proposta obrigatória:
+- Remover a janela flutuante central.
+- Abrir um menu de categorias em tela própria, no mesmo espaço do menu de pausa.
+- Ao selecionar uma categoria, abrir uma segunda tela contendo somente as opções daquela categoria.
+- Categorias iniciais: Vídeo e imagem; Áudio; Controles e entrada; Sistema e desempenho; Saves e memória; Rede/serviços; Outros.
+- Categoria sem itens não deve aparecer.
+- Manter valores atuais visíveis, seleção por gamepad, A para alterar/confirmar e B/Voltar para retornar à categoria anterior.
+- Manter reset de opções por núcleo com confirmação e indicação clara de que o reset afeta somente o núcleo atual.
+- Preservar a regra Hardcore: opções proibidas continuam bloqueadas e explicadas.
+
+5. RETROACHIEVEMENTS — NOTIFICAÇÕES E INDICADORES
+Arquivos: RaBadge.kt, GameSessionActivity.kt e RetroAchievements.kt.
+
+Achados:
+- A fila raUnlockQueue / raMasteryQueue / raNoticeQueue garante que avisos não sejam exibidos simultaneamente.
+- AchievementOverlay, MasteryOverlay e GameMessageOverlay já são popups/overlays temporários.
+- ChallengeIndicatorsRow, ProgressIndicatorBadge, LeaderboardTrackersColumn, RichPresenceOverlay e RaSyncIndicator são indicadores de estado ou acompanhamento; não devem ser confundidos com notificações de evento.
+- O popup de conquista tinha largura máxima de 440dp/52% da tela, ícone de 56dp e espaçamento grande.
+- Mastery/Completed tinha largura máxima de 460dp/54% da tela, ícone de 64dp e cartão alto.
+- Mensagens RA tinham largura máxima de 420dp/62% da tela.
+
+Implementado nesta branch:
+- AchievementOverlay: largura máxima 340dp/40%, ícone 42dp, padding e tipografia menores.
+- MasteryOverlay: largura máxima 350dp/42%, ícone 44dp e conteúdo mais compacto.
+- GameMessageOverlay: largura máxima 340dp/45%, padding e texto reduzidos.
+- Fila e tempos de exibição foram preservados nesta alteração.
+
+Pendências:
+- Validar no aparelho a legibilidade das notificações reduzidas, especialmente em 1366x768, em celulares e em escalas de fonte maiores.
+- Confirmar que todos os eventos de RA que representam notificações passam por uma das três filas de popup.
+- Manter indicadores persistentes somente quando representarem estado contínuo (desafio ativo, progresso, tracker, Rich Presence e sincronização).
+- Não converter Rich Presence em popup: é estado dinâmico e já possui controle de visibilidade.
+- Verificar acessibilidade/descrições dos badges e comportamento de fila quando várias conquistas são desbloqueadas em sequência.
+
+6. AVISOS DO MENU INICIAL
+Arquivo principal: GameModeActivity.kt; mensagens originadas também por fluxos de Biblioteca e sincronização.
+
+Achados:
+- Há estado textual de status e erro usado durante importação, download, atualização de núcleo, conexão, sincronização e resolução de conflitos.
+- Mensagens de progresso são úteis, mas a exibição inline pode deslocar conteúdo ou permanecer visível por mais tempo que o necessário.
+- Mensagens que exigem decisão do usuário (conflito, falha de sincronização com opção de continuar, confirmação de vínculo) devem continuar em diálogos/telas de decisão, não em popups descartáveis.
+
+Proposta:
+- Mensagens curtas de sucesso, informação e progresso devem usar popup/snackbar consistente, com duração proporcional e fila para evitar sobreposição.
+- Erros recuperáveis devem usar popup com ação contextual quando existir.
+- Decisões que alterem dados ou escolham save devem permanecer em diálogo de confirmação.
+- Não ocultar automaticamente mensagens de erro que exigem ação ou que possam causar perda de informação.
+- Evitar duplicar a mesma mensagem em toast, status inline e log.
+
+7. BOTÕES DE ÍCONE E ACESSIBILIDADE
+- Substituir rótulos por ícones apenas em ações padronizadas e inequívocas.
+- Adicionar contentDescription e foco acessível a todos os botões de ícone.
+- Ações pouco frequentes, destrutivas ou específicas continuam com texto.
+- Ícones devem ter hit target adequado para toque e foco visível para controle.
+- Não remover rótulos sem garantir navegação por gamepad, leitor de tela e acessibilidade.
+
+8. LIMPEZA VISUAL E CONSISTÊNCIA
+- Padronizar dimensões de cabeçalhos, cards, bordas, elevação, cores, tipografia e espaçamento.
+- Reduzir caixas aninhadas, textos de ajuda repetidos e botões com larguras arbitrárias.
+- Usar divisores e títulos de seção com parcimônia.
+- Manter estados vazios, carregamento e erro claros.
+- Usar tokens de cor e componentes comuns do GameUi/GameColors; evitar cores ou estilos locais divergentes.
+- Adaptar densidade para telefone em paisagem e telas maiores sem fixar largura que corte conteúdo.
+- Não remover ações existentes sem mapear sua função e seu ponto alternativo de acesso.
+
+9. CHECKLIST DE EXECUÇÃO
+[✓] Consultar logs anteriores de auditoria RA e dos três pilares.
+[✓] Mapear os arquivos centrais da UI e as áreas principais.
+[✓] Identificar o painel flutuante e a heurística atual de categorias dos núcleos.
+[✓] Identificar a fila e os componentes de popup RA.
+[✓] Identificar campos de metadados já consumidos nos detalhes dos jogos.
+[✓] Criar branch isolada para a reformulação.
+[✓] Reduzir dimensões dos popups RA (commit d73c6965c4230b529355d9268167e5a9c3f8520b).
+[✓] Simplificar a navegação principal em quatro botões de ícone acessíveis (Biblioteca, Música, Conquistas e Configurações); manter as áreas funcionais existentes sem remover atalhos essenciais.
+[✓] Criar cabeçalho único com botão Voltar para BIOS, Núcleos, Emuladores, Pastas, Scraper e RomM; remover títulos duplicados da tela de conexão/gestão RomM.
+[✓] Adicionar retorno visível nas telas internas, mantendo também o botão B/Voltar do Android.
+[ ] Revisar redundâncias de navegação entre categorias e submenus.
+[✓] Transformar opções de núcleo em menu de categorias + telas de opções, sem janela flutuante (PR #65).
+[✓] Converter avisos curtos e erros do menu inicial em Snackbar/Popup (PR #65).
+[✓] Agregar metadados de todas as versões, exibir títulos alternativos e IDs sem limite e mostrar checksums dos arquivos (PR #65).
+[✓] Criar botão de ícone acessível e aplicá-lo à navegação principal, retornos, categorias de configurações e ações secundárias do jogo em destaque (PR #65).
+[✓] Exibir dados pessoais do RomM (status, avaliação, dificuldade, conclusão, datas, marcadores e mídia fixada) nos detalhes.
+[✓] Exibir IDs RomM, IDs de arquivos/versões relacionadas, nomes de servidor, IDs dos arquivos associados e formato da entrada.
+[✓] Confirmar redefinição das opções do núcleo com diálogo explícito e informar que o reset afeta somente o núcleo atual.
+[✓] Organizar Configurações em seis categorias independentes (PR #65).
+[ ] Remover redundâncias após confirmar cobertura funcional.
+[EM ANDAMENTO] CI #46095737119 / #46095733058 no commit 7e3967c88707f72dedfa6a2a41a98b8ce731117f; commits posteriores continuam gerando novas execuções. A primeira falha de compilação foi localizada em GameScreens.kt:1687 (acesso anulável a SettingsCategory?) e corrigida no commit 1630b82. Spotless passou nos runs mais recentes anteriores, mas o build ainda precisa ser confirmado no HEAD final.
+[ ] Revisar artefato/assinatura e resultado da CI.
+[~] Teste físico parcial confirmado pelo usuário: APK instalado e funcionando. Ainda não foi informado teste individual de todos os fluxos (toque/gamepad, metadados, opções de núcleo, notificações RA e acessibilidade).
+[✓] Atualizar este log após cada CI/PR concluída com sucesso.
+
+ATUALIZAÇÃO DE IMPLEMENTAÇÃO — 2026-11-28
+- PR #65 aberta em Draft: https://github.com/izzyn0okami/Tandem/pull/65.
+- Commits de UI nesta branch: redução de popups RA; menus independentes de opções de núcleo; Snackbar para status do menu inicial; metadados agregados e arquivos com checksums; categorias de Configurações; botão de ícone com descrição acessível.
+- A branch tandem-latest não existe no repositório consultado (API retornou 404); a PR usa game-mode-m2-dev, branch padrão atual.
+- As execuções iniciais falharam na compilação Kotlin por acesso anulável à categoria selecionada; o erro foi corrigido. As execuções seguintes estão em andamento e não devem ser registradas como sucesso antes da conclusão do HEAD final.
+- Novas melhorias após a primeira versão: barra principal convertida em botões de ícone; ações secundárias do jogo em destaque e retorno dos detalhes convertidos em ícones; cabeçalhos e botões Voltar padronizados nas telas BIOS, Núcleos, Emuladores, Pastas, Scraper e RomM; detalhes ampliados com dados pessoais e identificadores técnicos RomM; reset de opções do núcleo protegido por confirmação.
+- A etapa de formatação Spotless concluiu a tarefa localmente, mas o commit automático não conseguiu enviar alterações porque várias execuções concorrentes tentaram atualizar a mesma branch. A CI está sendo acompanhada no HEAD mais recente; não tratar isso como falha funcional do código nem como validação concluída.
+- Nenhuma mesclagem foi feita. A PR permanece Draft e depende de CI no HEAD final e teste no aparelho.
+
+10. CRITÉRIO DE CONCLUSÃO
+A auditoria só será encerrada quando todas as pendências acima estiverem implementadas ou justificadas, a CI passar, a revisão de regressão estiver concluída e o usuário validar o APK no aparelho. Não mesclar automaticamente para release.
+
+
+ATUALIZAÇÃO DE VALIDAÇÃO — 2026-11-28 (HEAD 033a5bcf4ffa918f3559b2541fa10e44a391b5ac)
+- CI #46098124814 concluída com sucesso no HEAD atual da PR #65.
+- check-style: sucesso; Spotless aplicado e verificação final aprovada.
+- Run unit tests: sucesso.
+- Build APK (assembleLawnWithQuickstepGithubDebug): sucesso.
+- Upload artifact: sucesso. Artefato: assembleLawnWithQuickstepGithubDebug (ID 15244371690; 46.7 MB; SHA-256 6c314404641e020049d5c65a5eef19b10ae26973e03e57e797558fc28032f063; expira em 2027-02-26).- Execução adicional #46097638980 no mesmo HEAD também concluiu com sucesso em formatação, testes e build.
+- Correção de parâmetros de GameScreenHeader e omissão de dados pessoais RomM não preenchidos estão incluídas no HEAD validado.
+- CI e build automatizado estão concluídos; validação visual/funcional no aparelho continua pendente. Não declarar auditoria encerrada antes do teste do usuário.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev; nenhuma mesclagem foi realizada.
+- Pendências restantes: revisar redundâncias de navegação, terminar a padronização visual da biblioteca/telas auxiliares e validar foco/acessibilidade/layout no Motorola Edge 30 Fusion.
+
+
+ATUALIZAÇÃO DE VALIDAÇÃO — 2026-11-28 (HEAD f49e290b258584dfb91d991b4630116af2d595e2)
+- CI #46098827934 concluída com sucesso no HEAD f49e290b258584dfb91d991b4630116af2d595e2.
+- check-style / Spotless: sucesso; a etapa de formatação e a verificação final concluíram sem falhas.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato assembleLawnWithQuickstepGithubDebug, ID 15244292982, tamanho 46.715.523 bytes (aprox. 44,5 MiB / 46,7 MB decimal), SHA-256 3278b588522a90773547ed0055e58ff4c00100328df1c558aa6b70b7f9db6cf0; expira em 2027-02-26.
+- Correção validada: registros com metadados editados manualmente no RomM agora são incluídos na agregação de metadados dos detalhes, mesmo sem conteúdo automático, nomes alternativos ou IDs de provedores.
+- O HEAD da PR permanece f49e290b258584dfb91d991b4630116af2d595e2; não houve commit automático adicional de formatação nesta execução.
+- CI adicional #46098952241, disparada manualmente no mesmo HEAD, também concluiu com sucesso.
+- CI e APK estão validados. Permanecem pendentes a revisão funcional/visual de redundâncias e a validação física no Motorola Edge 30 Fusion (toque, gamepad, metadados, menus de núcleo, popups RA, paisagem e acessibilidade).
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev. Nenhuma mesclagem foi realizada.
+
+
+ATUALIZAÇÃO DE VALIDAÇÃO — 2026-11-28 (HEAD e7906f4584af08d036a49df9643a0b0d2d4a5afe)
+- PR #65: https://github.com/izzyn0okami/Tandem/pull/65.
+- Organização dos detalhes dos jogos em quatro abas implementada:
+  1. Visão geral: descrição, tempo de jogo, última partida, dados básicos, compatibilidade EasyRPG e resumo de conquistas.
+  2. RomM: metadados, dados pessoais, mídia e notas.
+  3. Arquivos e versões: versões, identificadores técnicos, arquivos associados e checksums.
+  4. Saves e sincronização: estado, inspeção, histórico e ferramentas de sincronização/restauração.
+- Ações principais do jogo permanecem no cabeçalho; abas podem rolar horizontalmente em telas estreitas.
+- Correção de chave de fechamento excedente em GameScreens.kt aplicada no commit dab832898e727c5cbcf5c545ea1b428a1e6c6c6a. Spotless aplicou/validou formatação no HEAD final e a CI concluiu com sucesso.
+- CI #46101608465 no HEAD e7906f4584af08d036a49df9643a0b0d2d4a5afe: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug e upload do artefato concluídos com sucesso.
+- APK: artefato assembleLawnWithQuickstepGithubDebug, ID 15245926257, 46.716.562 bytes (aprox. 46,7 MB decimal), SHA-256 ddb68bf1974717ddd76fee2acf01368aec1966efe9938afcb7d5bbd99a223abc; expira em 2027-02-26.
+- O usuário confirmou que instalou/testou o APK e que está funcionando. Isso valida o funcionamento básico do pacote no aparelho; não equivale a uma validação individual documentada de todos os fluxos e tamanhos de tela.
+- PR #65 permanece aberta em Draft e não foi mesclada. Não houve autorização explícita de merge nesta etapa.
+- Pendências: revisão final de redundâncias de navegação; padronização visual residual da biblioteca/telas auxiliares; testes direcionais/gamepad e acessibilidade em todos os fluxos; confirmar visualmente as quatro abas e ferramentas de saves em diferentes jogos.
+
+
+ATUALIZAÇÃO DE CI DOCUMENTAL — 2026-11-28 (HEAD 0af593f3ad20548af825fb6865a87836120617fa)
+- CI #46102710056 concluída com sucesso no HEAD da branch feat/ui-romm-inspired-overhaul.
+- check-style: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- final-status: sucesso.
+- Esta execução valida também o commit documental que registrou a reorganização dos detalhes em quatro abas e o teste básico do APK pelo usuário.
+- A PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências funcionais/visuais permanecem: revisar redundâncias de navegação, concluir padronização visual residual da biblioteca/telas auxiliares e validar foco, acessibilidade, gamepad e comportamento das quatro abas em diferentes jogos/telas.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD e8e7b225b58eb9e4fc0a9ab45c5ad7885df12dff)
+- CI #46104762212 concluída com sucesso.
+- check-style: sucesso; build assembleLawnWithQuickstepGithubDebug: sucesso; final-status: sucesso.
+- Jobs de publicação/notificação foram ignorados por não se tratar de uma execução de release.
+- Esta CI valida o commit que atualizou este registro de auditoria após a CI documental anterior.
+- A PR #65 permanece aberta em Draft, sem merge. Pendências funcionais continuam conforme a seção de critérios de conclusão.
+
+
+REVISÃO ESTÁTICA ADICIONAL — 2026-11-28 (HEAD fd97bf6975aa86fa9b7962f1a4aff58077bc6b51)
+- CI #46104762212 no commit e8e7b225b58eb9e4fc0a9ab45c5ad7885df12dff: sucesso em check-style, testes unitários, build do APK e final-status.
+- Spotless gerou o commit automático fd97bf6975aa86fa9b7962f1a4aff58077bc6b51. A execução #46146833330, correspondente exatamente a esse HEAD, terminou com conclusão action_required antes de criar jobs; não é falha de compilação e não há logs de job para depurar. É necessária aprovação/liberação da execução pelo GitHub para que os checks rodem.
+- Revisão estática de GameModeRoot: navegação interna preserva telas BIOS, emuladores, pastas, núcleos, scraper e servidor; a troca de aba limpa os estados de sub-tela. O BackHandler e os cabeçalhos internos fornecem caminhos de retorno.
+- Revisão estática de CoreOptionsPanel: categorias vazias são omitidas, opções são agrupadas sem descarte, foco inicial é solicitado ao abrir categorias e a confirmação de reset deixa explícito que afeta apenas o núcleo atual.
+- Revisão estática de FocusSurface/GameIconButton: controles usam clickable, estado de foco visual e contentDescription nos botões de ícone. Isso não comprova, por inspeção de código, a ordem real de foco, o comportamento com todos os gamepads ou a experiência com TalkBack.
+- Pendências que permanecem: revisar possíveis redundâncias funcionais entre abas/categorias e submenus; validar navegação direcional real e retorno em aparelho; confirmar visualmente abas e densidade da biblioteca em diferentes jogos/tamanhos; validar acessibilidade com leitor de tela e escala de fonte.
+- Não foi feita alteração funcional nesta revisão. PR #65 segue aberta em Draft e sem merge.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD 54738b50b35578e95e54acadfdd8d1dccfe81b73)
+- A execução #46164026430 foi reexecutada e concluída com sucesso no HEAD exato da PR #65 (tentativa 2).
+- check-style / Spotless: sucesso.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato assembleLawnWithQuickstepGithubDebug, ID 15274560186, tamanho 46.716.495 bytes; SHA-256 d25c9c084c4db968b019d8b641d500eb9ea794e15f4515137842bd52176f7079; expira em 2027-02-26.
+- A execução não está mais bloqueada por action_required; os jobs de validação foram executados e passaram.
+- HEAD validado: 54738b50b35578e95e54acadfdd8d1dccfe81b73.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências funcionais/visuais: revisar redundâncias entre navegação principal, submenus e categorias; concluir revisão visual da biblioteca em telas menores; testar navegação direcional/gamepad, retorno, TalkBack, escala de fonte e as quatro abas dos detalhes no aparelho. A CI valida compilação, testes automatizados e estilo, mas não substitui esses testes físicos.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD 727165ffca72199ed688c8817f5b54fffb0b461a)
+- CI #46173199175 concluída com sucesso no HEAD exato 727165ffca72199ed688c8817f5b54fffb0b461a.
+- check-style / Spotless: sucesso, incluindo aplicação automática e verificação final da formatação.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato assembleLawnWithQuickstepGithubDebug, ID 15274254524, tamanho 46.716.607 bytes; SHA-256 74112ef3523f0ac2d85f3effb9824185b645d822f9cd3c3f4123242f9305a1d1; expira em 2027-02-26.
+- Alteração validada: entrada e controle do Scraper movidos para Mídia e metadados; Rich Presence permanece em RomM e serviços online.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: revisão de redundâncias da navegação; auditoria visual completa da Biblioteca e telas auxiliares; validação de foco direcional/gamepad, TalkBack, escala de fonte e layout no Motorola Edge 30 Fusion. A CI não substitui esses testes físicos.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD c910eb8ead447761278a42ff313168a2eca00579)
+- CI da PR #65 #46174673970 concluída com sucesso no HEAD exato c910eb8ead447761278a42ff313168a2eca00579.
+- check-style / Spotless: sucesso.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato ID 15275546591, tamanho 46.716.884 bytes; SHA-256 328255f85f230acdc9516b4c3906b2efd18d7018b16aadfd34b54a325a4e8e97; expira em 2027-02-26.
+- Correção validada: o atalho de gamepad Y agora calcula o índice da seção de plataformas considerando cabeçalho de pesquisa, destaque, recentes, coleções do RomM e filtros remotos opcionais. Isso evita rolagem/foco em seção incorreta quando a Biblioteca apresenta diferentes combinações dessas áreas.
+- A atualização documental anterior, commit ae673437037280637423c1dd0901fcb64e1609ed, também teve CI #46174588099 concluída com sucesso (estilo, testes unitários, build e final-status).
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: validar foco direcional real e comportamento do atalho Y com gamepad no aparelho; revisar redundâncias de navegação; concluir auditoria visual e funcional da Biblioteca; testar TalkBack, escala de fonte e detalhes em telas pequenas.
+
+
+
+ATUALIZAÇÃO DE CI E DIRETRIZ VISUAL — 2026-11-28 (HEAD 5dbd128c0bbbd382d3c8f360c22fb0855d54cc65)
+- CI #46187679537 concluída com sucesso no HEAD 5dbd128c0bbbd382d3c8f360c22fb0855d54cc65.
+- check-style / Spotless: sucesso, incluindo aplicação automática e verificação final.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato ID 15281025607, nome assembleLawnWithQuickstepGithubDebug, tamanho 46.716.610 bytes; expira em 2027-02-26. SHA-256 não foi disponibilizado pela consulta do artefato.
+- Correção validada: quando a pesquisa remota RomM falha, a Biblioteca não apresenta simultaneamente a mensagem de erro e o estado vazio “nenhum jogo encontrado”. O estado vazio só aparece quando não há erro remoto.
+- A atualização documental anterior, commit 23f1836640fa167d944f5afde085621cc6d2d170, teve CI #46187628876 concluída com sucesso: check-style / Spotless, testes unitários, build Debug APK e upload.
+- Artefato da CI documental: ID 15281070504, nome assembleLawnWithQuickstepGithubDebug, tamanho 46.716.826 bytes; expira em 2027-02-26. SHA-256 não foi disponibilizado pela consulta do artefato.
+- Nova diretriz visual aprovada pelo usuário em 2026-11-28: usar as duas capturas do RomM fornecidas na conversa como referência visual oficial para a página inicial e a Biblioteca. Referências: composição com estatísticas/seleção aleatória, continuar jogando e recomendações; seções horizontais para adicionados recentemente, plataformas e coleções; cartões de plataforma com ícone, nome e quantidade de jogos; capas em destaque e cabeçalho simples. Adaptar ao Android, toque, gamepad e telas menores, sem copiar literalmente a interface web e sem remover recursos próprios do Tandem/Libretro/RetroAchievements.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências mantidas: auditoria da composição da página inicial e Biblioteca segundo a referência aprovada; revisar filtros/ordenação/estados vazios/carregamento/erro e telas pequenas; eliminar redundâncias sem remover funções; validar gamepad, atalho Y, TalkBack, escala de fonte, quatro abas dos detalhes e notificações RA em aparelho.
+- A CI automatizada não substitui validação visual/funcional no Motorola Edge 30 Fusion.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD a24abb7aedbc8e6d9113c7453e740ed1934d3cff)
+- CI da PR #65 #46188814155 concluída com sucesso no HEAD exato a24abb7aedbc8e6d9113c7453e740ed1934d3cff.
+- CI adicional #46188875138 e CI #46188926489 também concluídas com sucesso no mesmo HEAD.
+- check-style / Spotless: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Testes unitários e final-status: sucesso.
+- Artefato Debug APK: ID 15281202058, nome assembleLawnWithQuickstepGithubDebug, tamanho 46.718.625 bytes, expira em 2027-02-26. SHA-256 não foi disponibilizado pela consulta do artefato.
+- Alteração validada: a seção Plataformas da Biblioteca usa cartões maiores com ícone de controle, nome, quantidade de jogos e estado selecionado. O filtro por plataforma e o filtro Android continuam associados aos respectivos cartões.
+- A atualização documental anterior, commit a46d428886cb2f3e39859361111857d9d07b2016, teve CI #46188736472 concluída com sucesso (estilo, build Debug APK e final-status). Artefato ID 15280468129, tamanho 46.716.600 bytes, expira em 2027-02-26.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: validar visualmente os cartões em aparelho e telas estreitas; avaliar ícones reais por plataforma em vez do ícone genérico; continuar composição da página inicial conforme referência RomM; validar foco direcional/gamepad, TalkBack e escala de fonte.
+- A CI automatizada não substitui testes físicos no Motorola Edge 30 Fusion.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (ETAPAS DA NOVA COMPOSIÇÃO DA BIBLIOTECA)
+- Commit 1737eb45ee24cc57f3b6a3be4c166fda86dc7200: CI #46189819153 concluída com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefato ID 15281243289, tamanho 46.718.509 bytes, expira em 2027-02-26.
+- Commit 44b13f91a339cc74afe3a62eab8383c65499a9b2: CI #46189884846 concluída com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefato ID 15281710519, tamanho 46.720.307 bytes, expira em 2027-02-26.
+- Commit a92d30ca41c374709c07103f3f961720b04d7339: CI #46189952482 concluída com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefato ID 15280728829, tamanho 46.728.573 bytes, expira em 2027-02-26.
+- Commit 6fba9cf09a078e72c661ea906dd57d9a1d540df2: CIs #46189963164 e #46189963594 concluídas com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefatos IDs 15281258819 (46.728.035 bytes) e 15280479461 (46.728.288 bytes), expiram em 2027-02-26.
+- Commit 565beb8297c274e2464f2253bf7bff71d9dff5fd: CIs #46189999179, #46190001266, #46190082147, #46190115132 e #46190126668 concluídas com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefato mais recente ID 15280564767, tamanho 46.732.336 bytes, expira em 2027-02-26.
+- Funcionalidades registradas nesta sequência: resumo da biblioteca com quantidade de jogos e plataformas; cartão de escolha aleatória com abertura dos detalhes do jogo selecionado; seção “Para descobrir”, ordenada priorizando jogos nunca ou há mais tempo não jogados; identificações abreviadas de plataformas nos cartões.
+- A seção “Para descobrir” usa o histórico local de partidas; não representa recomendação baseada em avaliação externa ou algoritmo de recomendação do RomM.
+- A correção do atalho Y para contabilizar o resumo e a seção “Para descobrir” foi feita separadamente no commit 6fcddd8760c77baca97bee2a319e72191b35332d; CI ainda em execução no momento deste registro.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: aguardar CI da correção do atalho Y; testar visualmente os novos cartões/seções e o gamepad em aparelho; revisar ícones/identidade visual real de plataformas, escala de fonte, TalkBack e telas estreitas.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (CORREÇÃO DE NAVEGAÇÃO E LOG)
+- Commit 6fcddd8760c77baca97bee2a319e72191b35332d: CI #46191092147 concluída com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefato ID 15282535245, nome assembleLawnWithQuickstepGithubDebug, tamanho 46.732.056 bytes, expira em 2027-02-26.
+- Correção validada: o índice de destino do atalho Y agora inclui a seção Resumo da biblioteca e a seção Para descobrir, além das seções condicionais já contabilizadas. Isso corrige o cálculo estático da posição do bloco de plataformas na LazyColumn.
+- Commit 4ff7a48737be941611c382ee64e4be7222f34b7b (atualização documental): CIs #46191182234, #46191223346 e #46191295577 concluídas com sucesso. check-style, testes unitários, build Debug APK e final-status aprovados. Artefatos IDs 15282515628 (46.731.822 bytes), 15282151987 (46.731.809 bytes) e 15281832484 (46.731.877 bytes), expiram em 2027-02-26.
+- Revisão estática das capas: EntryCard mantém proporção retrato 96x128 dp e usa CoverTile; CoverTile carrega arte rápida local e substitui pela capa RomM quando disponível, usando ContentScale.Crop. Não foi identificada necessidade segura de alterar o comportamento de recorte sem inspeção visual em aparelho.
+- Revisão estática da seção Para descobrir: ordena pelo último horário de partida, priorizando registros sem histórico/sem jogo local. Não representa recomendação externa.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: inspeção visual real de capas (recortes, miniaturas ausentes e carregamento), teste de gamepad/foco direcional no aparelho; revisar TalkBack, fonte ampliada e telas estreitas. A CI automatizada não substitui esses testes físicos.
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (HEAD a3262b25e2a608898c1f9a2c6f1496afe4f894fb)
+- CI da PR #65 #46192019993 concluída com sucesso no HEAD exato a3262b25e2a608898c1f9a2c6f1496afe4f894fb.
+- check-style / Spotless: sucesso, incluindo aplicação automática e verificação final.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato ID 15282407310, nome assembleLawnWithQuickstepGithubDebug, tamanho 46.731.856 bytes; SHA-256 f66cba57ee3f46e72e0d651b366991da80958942bffe86c6c8f5dd3590d05eab; expira em 2027-02-26.
+- final-status: sucesso. Jobs de release/notificação foram ignorados conforme esperado para esta execução.
+- Esta execução valida a atualização documental que registrou a correção do atalho Y e a revisão estática das capas.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências: revisão visual real das capas e estados de carregamento; auditoria de pesquisa, filtros, ordenação, densidade e estados vazios/erro da Biblioteca; revisar redundâncias de navegação; validar gamepad/foco direcional, TalkBack, escala de fonte e telas estreitas no aparelho. A CI automatizada não substitui esses testes físicos.
+
+REVISÃO ESTÁTICA DA BIBLIOTECA — 2026-11-28
+- Revisados os fluxos de pesquisa local/remota, ordenação, filtros por plataforma e coleção, filtros RomM, paginação e estados vazios/erro em GameScreens.kt.
+- Achado corrigido no commit 4b138f18a561628fefcd5830b1a360698c6178ae: a mensagem de falha ao carregar coleções do RomM estava condicionada à existência de pelo menos uma coleção. Se o endpoint falhasse e retornasse lista vazia, o erro ficava invisível. A seção agora também aparece quando existe erro, mostrando a mensagem mesmo sem coleções; a lista de chips só é exibida quando há itens.
+- Validação CI do commit 4b138f18a561628fefcd5830b1a360698c6178ae ainda não foi localizada no momento deste registro; não declarar a correção validada até a execução concluir.
+- Pontos examinados sem alteração: pesquisa remota é atrasada em 350 ms e usa chave de consulta para descartar páginas antigas; paginação usa offset retornado pelo servidor e evita duplicatas; filtros/ordenação remotos preservam a ordem dos IDs retornados; o estado vazio não é mostrado durante carregamento nem junto de erro remoto.
+- A revisão ainda não comprova visualmente a experiência em telas estreitas nem o foco real de gamepad. Também permanece necessária inspeção dos estados de carregamento, falha e lista vazia no aparelho.
+
+ATUALIZAÇÃO DE CI — 2026-11-28
+- Commit documental 3291ab86e5c22171ba8f648c8c00f2d069da683a: CI #46192876790 concluída com sucesso. check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status aprovados; etapas de release/notificação ignoradas conforme esperado. Artefato 15282028597, 46.732.022 bytes, SHA-256 08dbe2e5dde0e64eb324d59f4928585e305c9687ca12c2e0581fe1fa8ff0edb8.
+- Correção de exibição do erro de coleções RomM, commit 4b138f18a561628fefcd5830b1a360698c6178ae: CI #46192915384 concluída com sucesso. Testes unitários, build Debug APK, estilo/Spotless, upload e final-status aprovados. Artefato 15282666414, 46.732.540 bytes, SHA-256 a9a18b442dbbb287739b4a4b419c9f62256fbc5590700ae76480a5dc5dfb8091.
+- Atualização do log e revisão estática da Biblioteca, commit 8ef19008f7da49b426c5c1d797a1f30465df8dff: CI #46192936936 concluída com sucesso. Testes unitários, build Debug APK, estilo/Spotless, upload e final-status aprovados. Artefato 15281718989, 46.732.219 bytes, SHA-256 0d377f78ebccf902178880f894e6fddf024e2c2bf2c67260a71d0d515f272293.
+- Os três artefatos expiram em 2027-02-26.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Pendências físicas/visuais continuam: validar capas e placeholders, feedback de carregamento/falha/vazio, gamepad/foco direcional, TalkBack, fonte ampliada e telas estreitas.
+
+REVISÃO ADICIONAL — ÍNDICE DO ATALHO Y — 2026-11-28
+- Ao revisar o cálculo do índice de Plataformas na LazyColumn após a correção de visibilidade de erros de coleções, foi identificado um caso de índice desatualizado: a seção de Coleções do RomM agora também pode existir quando a consulta falha e retorna zero coleções.
+- O cálculo do atalho Y foi atualizado no commit 0271a3535073c4b0b99c7881056c295ff4eaa9c4 para contabilizar a seção quando remoteCollections não está vazia OU remoteCollectionError contém erro. Sem esse ajuste, o atalho poderia parar uma posição antes da seção Plataformas no cenário específico de falha de carregamento das coleções.
+- CI do commit 0271a3535073c4b0b99c7881056c295ff4eaa9c4 ainda não localizada; correção pendente de validação automatizada.
+- As CIs #46192876790 (commit 3291ab86e5c22171ba8f648c8c00f2d069da683a), #46192915384 (commit 4b138f18a561628fefcd5830b1a360698c6178ae) e #46192936936 (commit 8ef19008f7da49b426c5c1d797a1f30465df8dff) foram confirmadas como sucesso, com estilo/Spotless, testes unitários, build Debug APK e final-status aprovados. Artefatos e SHA-256 registrados na atualização anterior.
+- CI do commit documental 03948bc35da46c34dc3e2cc92abcae489ecf5198 estava em execução na última consulta (#46199908860); atualizar este registro após conclusão.
+- PR #65 permanece aberta em Draft, sem merge.
+
+REVISÃO RESPONSIVA DA BIBLIOTECA — 2026-11-28
+- Identificado risco de overflow horizontal no destaque da Biblioteca em telas estreitas: a composição anterior mantinha capa, texto e até três ações em uma única linha, mesmo quando a largura disponível não comportava os controles.
+- Ajustado no commit a1a46ca927a63842183b8246354dd49914ac0963: abaixo de 520 dp de largura disponível, a capa e as informações passam para uma primeira linha e as ações para uma segunda linha; em larguras maiores, preserva-se a composição horizontal existente.
+- A alteração ainda depende de CI e inspeção visual em aparelho; o breakpoint é uma solução responsiva estática e não substitui teste em resoluções reais.
+- Também corrigido o cálculo do índice do atalho Y no commit 0271a3535073c4b0b99c7881056c295ff4eaa9c4, contabilizando a seção de coleções quando há erro mesmo sem itens.
+- CI #46199908860 do commit documental 03948bc35da46c34dc3e2cc92abcae489ecf5198 foi consultada e estava em execução; CI #46199925070 da correção do atalho Y estava na fila. Consultar novamente antes de declarar conclusão.
+- PR #65 continua aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (QUATRO EXECUÇÕES CONCLUÍDAS)
+- Commit 03948bc35da46c34dc3e2cc92abcae489ecf5198: CI #46199908860 concluída com sucesso. check-style/Spotless (incluindo aplicação e verificação final), testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status aprovados. Artefato ID 15284783413, tamanho 46.732.248 bytes, SHA-256 fa8fcc0a0ee1ebd37be1b33ad2941c58e780b3d287c25194619609a9a71d1565, expira em 2027-02-26.
+- Commit 0271a3535073c4b0b99c7881056c295ff4eaa9c4: CI #46199925070 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15284989766, tamanho 46.731.955 bytes, SHA-256 32fbde328bfe568c2a16d77f029eb63bac79695a4b539b4e0631f3e2dad21dd8, expira em 2027-02-26.- Commit a1a46ca927a63842183b8246354dd49914ac0963: CI #46199959609 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15285517848, tamanho 46.732.792 bytes, SHA-256 d1d58547acaa41960b2eb581392f5768a6ca54a3bd24bf47bf5a50858a127bee, expira em 2027-02-26.
+- Commit documental a86caebd087b42afc3daf41b5e48ce338c851040: CI #46199967150 concluída com sucesso. check-style/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. Artefato ID 15285148983, tamanho 46.732.732 bytes, SHA-256 6b0b9f692c3c5f653fbfb4eaf245ebc17d029a33b42b51156d72f8fd3010c922, expira em 2027-02-26.
+- Em todas as quatro execuções, etapas de publicação/notificação foram ignoradas conforme esperado; não houve falha de estilo, testes ou build.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+- Próximas pendências: continuar revisão funcional/visual da Biblioteca e navegação; validar em aparelho o breakpoint de 520 dp, gamepad/foco direcional, TalkBack, escala de fonte, detalhes em quatro abas e notificações RA. CI automatizada não substitui esses testes físicos.
+
+
+REVISÃO DE FOCO INICIAL DOS MENUS — 2026-11-28
+- Inspeção de GameModeActivity.kt, SettingsScreen em GameScreens.kt e GameUi.kt identificou que os cabeçalhos padronizados exibiam o botão Voltar, mas não solicitavam foco inicial explicitamente ao entrar numa tela interna. Isso poderia deixar o ponto inicial da navegação por gamepad imprevisível em algumas transições.
+- Corrigido no commit 3ea128e601886fcbf47dfebfa916a3b955136a41: GameScreenHeader agora cria FocusRequester, solicita foco ao ser composto e associa o foco ao botão Voltar. A mudança aplica-se aos cabeçalhos padronizados de BIOS, Núcleos, Emuladores, Pastas, Scraper e RomM.
+- A correção depende de CI e teste físico com controle; não declarar navegação direcional validada apenas pela alteração estática.
+- A revisão das categorias de Configurações não identificou, nesta etapa, uma ação funcional claramente duplicada que pudesse ser removida sem risco. Os acessos de pastas/importação, BIOS/núcleos/emuladores, servidor/dispositivos/Rich Presence, scraper/soundbites, controles/interface e logs/saída estão distribuídos nas categorias correspondentes.
+- PR #65 continua aberta em Draft, sem merge.
+
+
+PADRONIZAÇÃO DOS CABEÇALHOS INTERNOS — 2026-11-28
+- A revisão mostrou que as subcategorias de Configurações e as opções de núcleo ainda tinham cabeçalhos próprios, diferentes do componente comum usado nas demais telas.
+- Atualizada a subcategoria de Configurações no commit 461203fcda7e417fb38f0bd60589f043204f6f5d para usar GameScreenHeader.
+- Atualizada a tela de opções de núcleo no commit 84713e9c2983b34cf02f7c1b33e5fb56d421a808 para usar o mesmo GameScreenHeader, mantendo o nome do núcleo como subtítulo e o retorno categoria > opções.
+- Com isso, o foco inicial solicitado no GameScreenHeader também cobre subcategorias de Configurações e opções de núcleo. As alterações dependem de CI e teste real de navegação por controle.
+- CIs dos commits documentais 5c5d20daa14293b7455203f985c5843adb7b9b70 e 59445ab759c0434d980ad4c7b3ebd8d1c288a359 ainda serão verificadas; a primeira estava em execução na última consulta e a segunda ainda não tinha run localizado.
+- PR #65 continua aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO DE VALIDAÇÃO — 2026-11-28 (CIs #2252–#2256)
+- Commit documental 5c5d20daa14293b7455203f985c5843adb7b9b70: CI #46201410127 (run 2252) aprovada. check-style, build-debug-apk (assembleLawnWithQuickstepGithubDebug) e final-status passaram. Artefato 15286555162, 46.732.826 bytes, SHA-256 36afb69a2d1eef5dd3ab857c21f42bdae3dbff6e1f14d195d4651a2d56e120a0.
+- Commit 3ea128e601886fcbf47dfebfa916a3b955136a41: CI #46201459277 (run 2253) aprovada. check-style, build-debug-apk e final-status passaram. Artefato 15286545177, 46.733.824 bytes, SHA-256 00caabebeaaed776830d83dac716b783c134174365a038e200cf609653dba01f.
+- Commit 59445ab759c0434d980ad4c7b3ebd8d1c288a359: CI #46201466681 (run 2254) aprovada. check-style, build-debug-apk e final-status passaram. Artefato 15286101548, 46.733.349 bytes, SHA-256 4f6987e81a682442784b770e6465bffc88c86d32c1055b5b790b808bd5e0d665.
+- Commit 84713e9c2983b34cf02f7c1b33e5fb56d421a808: CI #46201487512 (run 2255) aprovada. check-style, build-debug-apk e final-status passaram. Artefato 15286051961, 46.733.035 bytes, SHA-256 a1e8e3c6d209eed91aedcd9c00ae9423be875aa27534e55f3e7f8ff378c48cdf.
+- HEAD 3598c47ff38686f06d61535012901dae6c8e2bd3: CI #46201497550 (run 2256) aprovada. check-style, build-debug-apk e final-status passaram. Artefato 15286271203, 46.733.084 bytes, SHA-256 2b8f653369c42f8105246a5f4099e00b679de0835165a8bb5386f53117b11e5f.
+- Os cinco artefatos estão disponíveis e expiram em 2027-02-26. Etapas de publicação e notificações foram ignoradas conforme esperado.
+- As alterações de GameScreenHeader, foco inicial, subcategorias de Configurações e cabeçalho de opções dos núcleos estão cobertas pelo build aprovado no HEAD 3598c47.
+- O commit 461203fcda7e417fb38f0bd60589f043204f6f5d não teve run individual detectado; sua alteração foi incluída no histórico da branch e o HEAD subsequente 3598c47 foi validado pela CI #46201497550.
+- Pendência: a solicitação de foco no cabeçalho ainda precisa de teste com controle físico; a aprovação da CI confirma compilação e estilo, não comportamento real de foco.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
+
+
+REVISÃO DOS ESTADOS DE NOTAS ROMM — 2026-11-28
+- Na aba RomM dos detalhes, a consulta de notas usava getOrNull() e convertia falha de rede/API em null. A interface apresentava a mesma mensagem para erro de carregamento e ausência de notas, dificultando distinguir indisponibilidade do servidor de uma lista legitimamente vazia.
+- Corrigido no commit 82a2880bd9afa2571e6d418acbfe8896b34e96b9: o resultado da consulta agora preserva sucesso/falha; a tela diferencia carregamento, erro com mensagem técnica e lista vazia (“Nenhuma nota disponível para este jogo”). A falha continua registrada no GameLog.
+- Revisão estática das quatro abas dos detalhes: Visão geral concentra resumo, histórico local e RA; RomM concentra dados pessoais, mídia, metadados e notas; Arquivos e versões concentra IDs, nomes, arquivos associados e checksums; Saves e sincronização concentra estado e operações de save. Não foi identificada duplicação funcional clara que justifique remover conteúdo nesta etapa.
+- Observação: a aba RomM ainda combina vários blocos extensos numa coluna única; para jogos com muitos metadados, mídia e notas, a densidade vertical pode ser elevada. Próxima revisão deve avaliar subdivisões internas/recolhíveis sem fragmentar a navegação em mais abas.
+- A revisão da Biblioteca confirmou que pesquisa remota tem estado de carregamento e erro separado, e que a mensagem de “nenhum jogo encontrado” é suprimida enquanto pesquisa carrega ou quando há erro. O erro de coleções RomM é exibido mesmo com lista vazia.
+- CIs #46201410127, #46201459277, #46201466681, #46201487512 e #46201497550 foram verificadas em jobs e artefatos e passaram integralmente em estilo, build Debug APK e final-status; detalhes registrados acima.
+- Commit documental 5d00958309794a7a7b37d577eca6aac5d3330da2 não teve execução de PR CI retornada pela consulta de workflows; a próxima CI de código/HEAD poderá validar o conteúdo acumulado. Não marcar como CI aprovada.
+- Commit 82a2880bd9afa2571e6d418acbfe8896b34e96b9 depende de CI.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (CIs #2262–#2264)
+- Commit 5d00958309794a7a7b37d577eca6aac5d3330da2: CI #46202736037 (run 2262) concluída com sucesso. O job build-debug-apk executou testes unitários, compilou assembleLawnWithQuickstepGithubDebug e publicou o APK; check-style aplicou/verificou Spotless; final-status aprovado. Artefato 15286816164, 46.733.096 bytes, SHA-256 95e656f00dbb97454bf57f874e3efec4abd8c700382821f9c40261d1494596d5.
+- Commit 82a2880bd9afa2571e6d418acbfe8896b34e96b9: CI #46202778923 (run 2263) concluída com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, Spotless/check-style e final-status aprovados. Artefato 15287015677, 46.733.126 bytes, SHA-256 1e08ce6266dac197f5ddf86ace0d8defd0201e4967adb5c0ab42b032f41ae3c1.
+- HEAD atual be527f6f89cb51ad3ee179cf1da0901479d2bbc9: CI #46202789525 (run 2264) concluída com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, Spotless/check-style e final-status aprovados. Artefato 15286332094, 46.732.980 bytes, SHA-256 9828d3c069c26c15300ddf72354de0e51507e3aa3974452ec52a6a7e4e785a05.
+- Em todas as execuções, os jobs de estilo, build e final-status passaram; publicação/notificações foram ignoradas conforme esperado. Os três artefatos estão disponíveis e expiram em 2027-02-26.
+- A execução #2262 também confirmou a conclusão do commit automático de formatação Spotless, com verificação final aprovada. Não foi identificada pendência de formatação nessas execuções.
+- A correção dos estados de notas RomM (commit 82a2880...) e o conteúdo acumulado no HEAD be527f... estão cobertos por builds aprovados.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge. Testes físicos, acessibilidade e revisão visual continuam pendentes; CI não substitui validação no aparelho.
+
+
+REVISÃO RESPONSIVA DOS DETALHES — 2026-11-28
+- A inspeção da aba Visão geral encontrou três indicadores de resumo (tempo jogado, última sessão e origem) organizados em uma Row sem quebra. Em telas estreitas, valores localizados ou textos maiores poderiam ultrapassar a largura disponível e ficar cortados.
+- Corrigido no commit 1cc9c33cc549469d9a14d7fc903470c5ea455a80: os indicadores passaram para FlowRow, com espaçamento horizontal/vertical e preenchimento da largura disponível. Em telas largas permanecem na mesma linha; em telas menores podem quebrar em linhas sem overflow.
+- A correção é estática e precisa de validação por build e inspeção visual em aparelho, incluindo escala de fonte ampliada.
+- No momento do registro, ainda não havia execução de CI retornada para o commit 1cc9c33cc549469d9a14d7fc903470c5ea455a80. Não marcar como validado até a conclusão.
+- CI #46206588348 (run 2268) do commit documental anterior e366b5c966a2d31a631edde999a0a19e1ba4e4ee estava em andamento na última consulta; verificar resultado e artefatos.
+- PR #65 permanece aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO E RETIFICAÇÃO DE CI — 2026-11-28
+- CI #46206588348 (run 2268), commit documental e366b5c966a2d31a631edde999a0a19e1ba4e4ee: concluída com sucesso. Build Debug, testes unitários, Spotless/check-style e final-status aprovados. Artefato 15288277398, 46.733.267 bytes, SHA-256 4867904d30a223dca6b8b9b2288842dc7fc8bfb6590662c57c6d45645ee4163b.
+- CI #46206629215 (run 2269), correção responsiva 1cc9c33cc549469d9a14d7fc903470c5ea455a80: concluída com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, check-style e final-status aprovados. Artefato 15287353987, 46.733.081 bytes, SHA-256 fa0e34aed43098175d5129f06178fcb2b66df21b2002822fe978f6fbe8a503f3.
+- CI #46206643298 (run 2270), commit documental 0c319eea55da0ecf06677de8d1af74c870ff3fa2: build e testes passaram, mas check-style falhou somente na etapa de push do commit automático Spotless. Log do job confirma rejeição non-fast-forward porque a branch remota recebeu outro commit enquanto a execução tentava publicar a formatação. Não foi falha de compilação nem erro de estilo persistente.
+- Reteste CI #46206758151 (run 2273), HEAD ed343c1cd01f80c66a12ffb95c55a2c3b31e0638: todos os jobs passaram, incluindo Spotless automático, commit da formatação e verificação final. Testes unitários, build Debug e final-status aprovados. Artefato 15289525475, 46.733.068 bytes, SHA-256 7dbf9a5dff62c656a3158c847b3351ea6f0ff66bce317a679e618f443b6dcb62.
+- A falha #2270 foi resolvida pela execução posterior #2273; a formatação foi aplicada e validada. HEAD passou a ed343c1cd01f80c66a12ffb95c55a2c3b31e0638.
+- Nova revisão da aba RomM: encontrados três grupos rígidos no painel de dados pessoais (toggles, opções de status e campos numéricos) que poderiam exceder a largura de aparelhos estreitos. Alterados para FlowRow com quebra automática; removido import não utilizado. Commits 50aaba99925d5625ce32c4d4c69070c4201658dc e d1b60c28c5dfef354afcdc54f76bc29135c0c042. CI ainda pendente no momento deste registro.
+- A correção da Visão geral (FlowRow dos indicadores) está coberta pela CI #2269. A organização responsiva dos dados pessoais RomM ainda precisa de CI e inspeção visual no aparelho.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-28 (runs 2275–2276)
+- CI #46212255116 (run 2275), commit de código d1b60c28c5dfef354afcdc54f76bc29135c0c042: concluída com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, Spotless/check-style (incluindo commit automático de formatação e verificação final) e final-status aprovados.
+- APK Debug publicado: artefato 15290307902, 46.731.740 bytes, SHA-256 ced208c46bd02004d16510bba1fc101bb3de121e2864c21ba5054292d7c70132. Expiração informada: 2027-02-27.
+- CI #46212267258 (run 2276), execução documental: check-style/Spotless passou, mas o job de build/testes falhou antes de executar os testes ou compilar o app. A causa registrada no log foi indisponibilidade/resolução do plugin Gradle com.google.devtools.ksp versão 2.3.13 nos repositórios Google, Gradle Plugin Portal e Maven Central. Não há indicação de falha causada por código ou pelos testes da auditoria; entretanto, esta execução não valida o commit documental e não produziu APK.
+- A CI de código #2275 valida as alterações de FlowRow no painel de dados pessoais RomM. A falha da #2276 é classificada como falha de resolução de dependência externa do ambiente de build; requer nova execução para confirmação.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. A validação visual e funcional no aparelho continua pendente.
+
+
+
+REVISÃO DE ACESSIBILIDADE DOS CONTROLES — 2026-11-28
+- A inspeção do componente reutilizável GameIconButton identificou que o alvo clicável tinha 42dp, abaixo da referência recomendada de 48dp para interação por toque.
+- Ajustado para 48dp no commit 2f6eb9ee83748eac05f7ad58b60e4e1b0b32658e. A descrição semântica do botão foi preservada; o tamanho visual e a área interativa passam a ter 48dp.
+- A mudança é pequena e localizada, mas depende de CI e de verificação visual para confirmar que a navegação principal e cabeçalhos continuam proporcionais em telas compactas.
+- Revisão da Biblioteca: a grade usa largura de capa de 96dp e calcula no mínimo duas colunas; esse mínimo ainda cabe em larguras compactas usuais com padding lateral de 24dp. Busca, ordenação e filtros remotos usam listas horizontais roláveis; não foi encontrada evidência estática de corte nesses controles.
+- Revisão dos detalhes: o conteúdo principal possui rolagem vertical, ações principais rolagem horizontal e indicadores de resumo usam FlowRow; a aba RomM permanece extensa para jogos com muitos metadados, mídias e notas. Manter como pendência avaliar seções internas recolhíveis após inspeção visual com registros densos.
+- PR #65 permanece aberta em Draft, sem merge. Testes de toque, TalkBack, escala de fonte e gamepad no aparelho continuam pendentes.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-11-29 (runs 2276 e 2280)
+- CI #46212267258 (run 2276), commit documental 3b49e567efb72fc01a744f598de7317a029dcaa9: a reexecução dos jobs falhos concluiu com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, check-style/Spotless e final-status aprovados. Artefato 15292215691, 46.731.683 bytes, SHA-256 902c5ab8ae842d69678a4e3a0c066a7008b919e0b735f8d09cbef8309b636113, expira em 2027-02-27. A falha anterior de resolução do KSP não se reproduziu no reteste e fica encerrada como falha transitória de dependência/ambiente.
+- CI #46215643229 (run 2280), commit de código 2f6eb9ee83748eac05f7ad58b60e4e1b0b32658e: concluída com sucesso. Testes unitários, build assembleLawnWithQuickstepGithubDebug, check-style/Spotless (incluindo aplicação e verificação final) e final-status aprovados.
+- APK Debug da correção de alvos de toque 48dp: artefato 15292235324, 46.731.388 bytes, SHA-256 166e754c96ac8ab1ad5c43f58650e0c917e556640bb22657cd10e39aefd0797d, expira em 2027-02-27.
+- Nenhum commit adicional de formatação alterou o HEAD da PR após essas execuções; HEAD consultado: 47703515d471206586bbcc84a5e3e89272919117.
+- As duas execuções passaram integralmente nos jobs obrigatórios; etapas de publicação/notificação foram ignoradas conforme configuração.
+- A alteração de GameIconButton para 48dp está validada por build/testes automatizados. Continua pendente confirmação visual e de usabilidade no aparelho, especialmente com gamepad e escala de fonte ampliada.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge.
+
+
+
+REVISÃO DO FOCO INICIAL NOS DETALHES — 2026-11-29
+- A inspeção do GameDetailScreen identificou que o foco inicial era solicitado exclusivamente ao botão principal de jogar ou baixar.
+- Para jogos remotos com múltiplas versões, não há botão de download direto no cabeçalho; nesses casos, o FocusRequester ficava sem alvo associado e a solicitação de foco falhava silenciosamente. Isso poderia deixar a navegação por controle sem um ponto inicial previsível.
+- Corrigido no commit 2e23d9f3d75a00a27058407f93c2f1e06d493cb5: quando não existe ação principal de jogar/baixar, o foco inicial passa para a aba “Visão geral”. Nos demais casos, o comportamento anterior é preservado.
+- A alteração depende de CI e teste com gamepad. Validar também o fluxo de jogos remotos com múltiplas versões.
+- ACI #46215643229 (run 2280) do ajuste anterior de alvos 48dp e a reexecução #46212267258 (run 2276) foram aprovadas; os artefatos e hashes estão registrados acima.
+- PR #65 permanece aberta em Draft, sem merge.
+
+
+
+REVISÃO DOS ALVOS DE TOQUE DOS FILTROS — 2026-11-29
+- A revisão do componente PlatformChip identificou que o conteúdo tinha apenas 7dp de padding vertical, resultando em área clicável inferior à referência de 48dp.
+- Aplicado tamanho mínimo de 48dp no modificador do componente, preservando a aparência horizontal e a navegação por foco. Commit 52f06c9c09b23f57488da5b4903f8d067eeed4c1.
+- A correção cobre chips de filtro de plataforma que reutilizam PlatformChip. A mudança depende de CI e inspeção visual para confirmar espaçamento e quebra em telas compactas.
+- A correção anterior do foco inicial dos detalhes, commit 2e23d9f3d75a00a27058407f93c2f1e06d493cb5, também está aguardando CI.
+- PR #65 permanece aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-29 (runs 2286 e 2288)
+- CI #46268795025 (run 2286), commit de código 2e23d9f3d75a00a27058407f93c2f1e06d493cb5: concluída com sucesso. check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status aprovados. Artefato 15313327730, 46.732.106 bytes, SHA-256 674182e58bf82c26fbd6f2010dbcd94ded40fba53c788daa2e12e3ac7ed7e73a, expira em 2027-02-27.
+- CI #46268874834 (run 2288), commit de código 52f06c9c09b23f57488da5b4903f8d067eeed4c1: testes unitários e build assembleLawnWithQuickstepGithubDebug passaram e o APK foi publicado. Artefato 15313236983, 46.732.273 bytes, SHA-256 8f24b9313153da2a9a3749bbc937187fb64df98d7bc85799c2353cc196761f7a, expira em 2027-02-27.
+- Na CI #2288, check-style falhou durante a configuração Gradle/execução de spotlessApply, antes de aplicar ou verificar formatação. O log registra que o plugin com.google.devtools.ksp:2.3.13 não pôde ser resolvido nos repositórios Google, Gradle Plugin Portal e Maven Central. O build principal, testes e geração do APK passaram; não há evidência nesta execução de falha de estilo causada pelo código.
+- Foi solicitada reexecução somente dos jobs falhos da CI #2288. Resultado da reexecução será registrado após consulta; até lá, check-style permanece pendente e a CI não deve ser considerada integralmente aprovada.
+- A correção de foco inicial nos detalhes (2e23d9f...) está validada pela CI #2286. A altura mínima de 48dp dos filtros PlatformChip (52f06c9...) está validada em testes/build, mas aguarda aprovação da etapa check-style e inspeção visual no aparelho.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. Testes físicos de foco/gamepad, toque, TalkBack e escala de fonte continuam pendentes.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-29 (reexecução #2288 e HEAD #2294)
+- Reexecução da CI #46268874834 (run 2288), commit original 52f06c9c09b23f57488da5b4903f8d067eeed4c1: concluída com sucesso. O job check-style aplicou Spotless, publicou o commit de formatação e confirmou a verificação final; build assembleLawnWithQuickstepGithubDebug, testes unitários e final-status também aprovados.
+- APK da execução #2288: artefato 15313236983, 46.732.273 bytes, SHA-256 8f24b9313153da2a9a3749bbc937187fb64df98d7bc85799c2353cc196761f7a, expira em 2027-02-27. A falha transitória anterior de resolução do KSP 2.3.13 fica encerrada.
+- O Spotless criou o commit documental/de formatação 173b0c1466c6abfe9379e244d65c325a82190a93 e a PR #65 passou a apontar para esse HEAD.
+- CI #46276622329 (run 2294), HEAD 173b0c1466c6abfe9379e244d65c325a82190a93: concluída com sucesso. check-style, testes unitários, build assembleLawnWithQuickstepGithubDebug e final-status aprovados. Jobs de release/notificação ignorados conforme configuração.
+- APK do HEAD atual: artefato 15316991253, 46.732.192 bytes, SHA-256 17c21e238cb69131e4994adc534a2591ef5e2fe70c06d0b9b7cedc9f4829a325, disponível e não expirado na consulta de 2026-11-29.
+- As alterações de foco inicial (2e23d9f...) e de alvo mínimo de toque 48dp nos PlatformChip (52f06c9...) estão cobertas por CIs aprovadas. A correção de foco está validada por compilação/testes; comportamento físico com gamepad ainda requer teste no aparelho.
+- PR #65 permanece aberta, em Draft, base game-mode-m2-dev, HEAD 173b0c1466c6abfe9379e244d65c325a82190a93, sem merge.
+- Pendências de validação física/visual permanecem: Motorola Edge 30 Fusion, navegação por gamepad (incluindo jogos remotos com várias versões), toque, TalkBack, escala de fonte e telas compactas.
+
+
+ATUALIZAÇÃO DE CI E REVISÃO DA ABA ROMM — 2026-11-29
+- CI #46312853938 (execução #2297), commit documental 947db15ba66d464543c864762527aac191b2fca0: concluída com sucesso. check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status aprovados. O passo de formatação automática/commit foi concluído e a verificação final passou.
+- APK Debug: artefato 15330599095, 46.732.348 bytes, SHA-256 b644bdbd5f21541a6b7e5150ef9336f39ac075838e99c04ad01d6569fa424df5. Artefato disponível; expira em 2027-02-27.
+- Revisão da densidade vertical na aba RomM: os blocos secundários “Informações somente de leitura” e “Atividade atual no RomM” agora são recolhíveis, mantendo-se fechados inicialmente. Os dados pessoais editáveis e a ação de salvar permanecem sempre visíveis. Os conteúdos originais de leitura/atividade foram preservados; quando não há dados pessoais, a seção informa explicitamente essa condição.
+- Implementação no commit 494fdf226402c0c3da04747a91f65664ad287ed5, arquivo lawnchair/src/app/lawnchair/gamemode/RomMGameData.kt. CI #46319074819 (execução #2299) concluída com sucesso: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status aprovados. Spotless aplicou formatação e criou o commit automático; verificação final passou.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. Testes visuais e funcionais em aparelho continuam pendentes.
+- APK da CI #2299: artefato 15333308689, 46.733.272 bytes, SHA-256 c1b7f30c5e875e421bc86f25db5a06f5f8d01124a9a14a77ad3fd02fe44ed2dc; expira em 2027-02-27. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46319074819.
+
+
+CONTINUAÇÃO DA AUDITORIA — 2026-11-29
+- CI #46319074819 (execução #2299), commit de código 494fdf226402c0c3da04747a91f65664ad287ed5: concluída com sucesso. check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status aprovados. O Spotless executou a formatação automática e a verificação final passou.
+- APK Debug da CI #2299: artefato 15333308689, 46.733.272 bytes, SHA-256 c1b7f30c5e875e421bc86f25db5a06f5f8d01124a9a14a77ad3fd02fe44ed2dc. Expira em 2027-02-27. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46319074819.
+- Nova melhoria: a seção de metadados extensos da aba RomM agora pode ser expandida/recolhida e começa recolhida. O conteúdo só aparece quando o usuário solicita; a seção só é apresentada quando existem metadados. Implementação no arquivo lawnchair/src/app/lawnchair/gamemode/GameScreens.kt, commit 4945acf9ad7581cf7a9c993ead53829f52ad5863.
+- CI desta última alteração ainda não foi localizada/iniciada na consulta inicial. Não considerar validada até aprovação de estilo, testes unitários e build.
+- A consulta de execução para o commit documental 66af82be4297578664a71847297d7fd12168f435 não retornou workflow PR; alteração documental registrada na branch.
+- PR #65 segue aberta em Draft, sem merge. Validação visual/física permanece pendente.
+
+ATUALIZAÇÃO DE CI — 2026-11-29 (CI #2304)
+- CI #46333462287, commit de código 4945acf9ad7581cf7a9c993ead53829f52ad5863: concluída com sucesso.
+- check-style/Spotless: sucesso; aplicação automática e verificação final concluídas.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15339835772, 46.733.365 bytes, SHA-256 2592defe67e18e3c1da71fe614160d4b2e3ae3b4458cb95446bd8d3a323d345c; expira em 2027-02-28.
+- final-status: sucesso. Etapas de release/notificação foram ignoradas conforme esperado.
+- Alteração validada: metadados extensos da aba RomM agora ficam em seção recolhível, fechada inicialmente; conteúdo renderizado somente quando expandido e seção omitida quando não há metadados.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46333462287.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, sem merge. HEAD consultado após a CI: 7886e60ca669782e9e2cb8c43cdc17d066c7282a.
+- A CI valida estilo, testes unitários e compilação; inspeção visual e teste físico no Motorola Edge 30 Fusion continuam pendentes.
+
+REVISÃO ESTÁTICA CONTINUADA DA BIBLIOTECA — 2026-11-29
+- Reexaminados os estados de pesquisa remota, filtros, ordenação, paginação, seções da página inicial e cálculo do destino do atalho Y em GameScreens.kt.
+- O cálculo do índice da seção Plataformas contabiliza corretamente a busca, resumo, destaque, recentes, descoberta, coleções (inclusive erro sem itens) e filtros RomM quando conectados.
+- Achado de experiência visual: a seção “Para descobrir” pode incluir jogos que já aparecem na faixa “Adicionados recentemente” quando há menos de dez jogos sem histórico. Isso pode duplicar capas na mesma página e reduzir a utilidade da seção de descoberta.
+- Correção proposta: excluir da seleção “Para descobrir” os caminhos já presentes em “Adicionados recentemente”, mantendo a prioridade para jogos nunca jogados e, depois, os mais antigos. Alteração de código ainda não aplicada; depende de revisão e CI.
+- Nenhuma função foi removida. PR #65 permanece aberta em Draft, sem merge.
+
+
+CORREÇÃO DA SEÇÃO “PARA DESCOBRIR” — 2026-11-29
+- Implementada no commit 60d5e66f88bb592e434051913d9b52e49e522073 a exclusão dos jogos locais que já aparecem na faixa “Adicionados recentemente”.
+- A seleção continua priorizando jogos sem histórico de partidas e, em seguida, os jogos há mais tempo não jogados; jogos somente remotos continuam elegíveis.
+- A lista de caminhos recentes passa a ser uma dependência explícita do cálculo memorizado da seção, evitando manter uma seleção desatualizada quando o histórico recente muda.
+- CI de estilo, testes unitários e build Debug APK ainda pendentes. Não considerar a correção validada até conclusão da CI.
+- PR #65 permanece aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-29 (CI #2310)
+- CI #46335086366, commit de código 60d5e66f88bb592e434051913d9b52e49e522073: concluída com sucesso.
+- check-style/Spotless: sucesso; formatação automática e verificação final concluídas.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15339688256, 46.732.919 bytes, SHA-256 d6f703d87893e30e09e8ea9e15b51ad15ab61a4685df3806550f374c9c2ef7b4; expira em 2027-02-28.
+- final-status: sucesso; etapas de publicação/notificação ignoradas conforme esperado.
+- Correção validada: seção “Para descobrir” exclui jogos locais já exibidos em “Adicionados recentemente”, preservando a prioridade de jogos sem histórico e os mais antigos; jogos exclusivamente remotos permanecem elegíveis.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46335086366.
+- PR #65 segue aberta em Draft, sem merge. A validação visual/física continua pendente.
+
+
+OTIMIZAÇÃO DO PAINEL DE ATIVIDADE ROMM — 2026-11-29
+- Identificado que a consulta de atividade atual do RomM era executada ao abrir os detalhes, mesmo com a seção “Atividade atual no RomM” recolhida.
+- Corrigido em RomMGameData.kt no commit 699e2b2b6aaa492389cd64dc12283e15bfeaa220: a consulta agora só começa quando o usuário expande a seção.
+- A mudança mantém o indicador de carregamento, a mensagem de erro e o estado vazio já existentes. Ao abrir novamente, a consulta é renovada.
+- Benefício esperado: evitar requisições de rede desnecessárias ao navegar pelos detalhes e reduzir trabalho quando a atividade não é consultada.
+- CI de estilo, testes unitários e build Debug APK pendentes; não considerar validado até conclusão da CI.
+- PR #65 permanece aberta em Draft, sem merge.
+
+
+REVISÃO ESTÁTICA DA NAVEGAÇÃO PRINCIPAL — 2026-11-29
+- Conferidos TopBar, seleção de abas, ciclo L1/R1, abertura de sub-telas de Configurações e retorno pelo BackHandler em GameModeActivity.kt.
+- As quatro áreas principais continuam acessíveis (Biblioteca, Música, Conquistas e Configurações); L1/R1 percorre GameTab.entries quando não há detalhes abertos.
+- As sub-telas BIOS, Emuladores, Pastas, Núcleos, Scraper e RomM ficam subordinadas a Configurações; seleção de outra aba fecha os estados dessas sub-telas.
+- O botão B/voltar fecha primeiro a sub-tela ativa ou os detalhes, sem encerrar o modo de jogos. Nenhuma duplicidade funcional ou rota sem retorno foi confirmada nesta leitura estática.
+- Pendência: validar ordem de foco e navegação direcional com controle físico, além de conferir a disposição em telas estreitas; a leitura de código não substitui o teste real.
+- Nenhuma alteração de navegação aplicada nesta etapa.
+
+
+ATUALIZAÇÃO DE CI — 2026-11-30 (CI #2316)
+- CI #46341971149, commit de código 699e2b2b6aaa492389cd64dc12283e15bfeaa220: concluída com sucesso.
+- check-style/Spotless: sucesso; formatação automática, commit e verificação final concluídos.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15341554946, 46.732.901 bytes, SHA-256 eacc239a65fec86f9b0b8b8d28975978356633b0b0c3bc4eb626bba43e552859; expira em 2027-02-28.
+- final-status: sucesso; etapas de release/notificação ignoradas conforme esperado.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46341971149.
+- Otimização validada: a consulta de atividade atual do RomM só é executada quando o bloco é expandido; estados de carregamento, erro e vazio foram preservados.
+- Revisão estática da aba RomM encontrou outra consulta prematura: as notas do RomM eram carregadas ao abrir os detalhes, mesmo quando a aba RomM não estava selecionada. Corrigido no commit 1f33100cb3b51b9d263387a9d511ad4a8f86f9f3 para iniciar a consulta somente quando a aba RomM for aberta. A mudança ainda aguarda CI.
+- PR #65 continua aberta em Draft, base game-mode-m2-dev, sem merge. Validação visual/física permanece pendente.
+
+REVISÃO DE DENSIDADE — DETALHES DO JOGO — 2026-11-30
+- Aba RomM: dados pessoais editáveis continuam visíveis; informações somente de leitura e atividade atual são recolhíveis; metadados extensos são recolhíveis; mídia e notas aparecem em blocos separados. A consulta de atividade já é sob demanda e a consulta de notas foi ajustada para carregar apenas ao entrar na aba RomM.
+- Aba Arquivos e versões: identificadores e checksums são exibidos em texto corrido por arquivo. Com muitos arquivos ou hashes longos, a linha pode ficar excessivamente densa; avaliar cartões compactos por arquivo e quebra de linha sem ocultar identificadores.
+- Aba Saves e sincronização: o histórico remoto de SRAM pode renderizar uma ação de restauração para cada versão; com histórico longo, a tela cresce bastante. A consulta é acionada pelo usuário e a restauração mantém confirmação, backup e histórico. Avaliar agrupamento/expansão do histórico e hierarquia entre inspeção e restauração, sem reduzir segurança nem esconder versões.
+- A tela limita conteúdo a 520dp, mas precisa de teste real em paisagem, telas menores e escala de fonte. Nenhuma mudança visual adicional foi aplicada nesta revisão.
+
+- Ajuste de compilação preventiva: o estado da aba selecionada foi movido para antes do produtor de estado das notas, para que a consulta sob demanda possa usar a seleção sem referência anterior à declaração. Correção no commit 5f96230a2b3324d2d7e6491c4f7233fe89ba6d02; aguarda CI própria.
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2325 e #2326)
+- CI #46965260134, validação do commit de código 5f96230a2b3324d2d7e6491c4f7233fe89ba6d02: concluída com sucesso.
+- check-style/Spotless: sucesso; formatação automática e verificação final concluídas.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15654005352, 46.733.081 bytes, SHA-256 765f91a00bd66431eecfb0abb5e1f083a975f937c2bb6e06e5432909dc19488c; expira em 2027-03-02.
+- final-status: sucesso. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46965260134.
+- Correção validada: a consulta das notas do RomM só é executada quando a aba RomM é selecionada; estado da aba declarado antes do produtor de estado.
+- CI #46965284279, acionada pelo commit documental 15faa3be6fe774536ef1b08f7f56956210c252af: também concluída com sucesso em check-style/Spotless, testes unitários, build, upload e final-status.
+- APK da CI documental: artefato 15651797051, 46.732.785 bytes, SHA-256 d06c4dbb1c9aeba5a851cbaaadefc03c84c84927e943043e00444caf0d02fb35; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46965284279.
+- Os dois workflows eram execuções distintas e ambas foram concluídas; não há build pendente dessas alterações.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 15faa3be6fe774536ef1b08f7f56956210c252af, sem merge. Validação visual/física continua pendente.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2332)
+- CI #46967157107, HEAD 96573236bd65bc3406f1591845f9b1da9a17597e: concluída com sucesso após reexecução dos jobs inicialmente falhos.
+- check-style/Spotless: sucesso; aplicação automática, commit da formatação e verificação final concluídos.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15655085655, 46.733.906 bytes, SHA-256 62e6b78db989f657f7803805a311a5497bed9602594c04f8b91b216473fa65d8; expira em 2027-03-02.
+- final-status: sucesso. Jobs de publicação, notificações e release foram ignorados conforme esperado.
+- A primeira tentativa apresentou falha de resolução do plugin Gradle KSP 2.3.13 antes da compilação; a falha não se reproduziu na reexecução. A nova execução concluiu testes, build e upload sem erros.
+- Alterações validadas neste HEAD: arquivos associados apresentados em blocos compactos na aba Arquivos e versões; histórico remoto de SRAM recolhível, mantendo consulta sob demanda, filtro por slot, ordenação, versões completas e ação segura de restauração.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46967157107.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 96573236bd65bc3406f1591845f9b1da9a17597e, sem merge. A validação visual/física e acessibilidade no aparelho continuam pendentes.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2335–#2338)
+- CI #46973523190 (#2335), commit bb17bb5011604ae1059b98ee97ea3a3eded67361: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato 15657606881, 46.733.862 bytes, SHA-256 cbff25a248fb9ca3afa06c24addb1fe90e762924aa18c01bc40693918fcfed7a.
+- CI #46973710029 (#2336), commit d84a31ff455949c9fcad03c2bff995bb68b7e7fe: check-style/Spotless, testes unitários, build, upload e final-status concluídos com sucesso. Artefato 15657966068, 46.735.044 bytes, SHA-256 e58aa9a2e1ca5ffcf729885d48fe13b22582dcf89785a48ade3d9bc612c15ff8.
+- Reexecução manual #46973794182 (#2337), mesmo commit d84a31ff455949c9fcad03c2bff995bb68b7e7fe: todos os jobs essenciais passaram. Artefato 15655757730, 46.735.443 bytes, SHA-256 b9a6aaab5a2ffc06e531cd5e42268c8685aa1f0923dfbfee60921614d962233b.
+- Após as execuções de Spotless, a branch recebeu o commit formatado e HEAD passou a 4318000e55a711e7756fb95682b2c46e107c7d45. CI manual #46973977367 (#2338) executada sobre esse HEAD: Spotless/check-style, testes unitários, build, upload e final-status concluídos com sucesso. Artefato 15656667176, 46.735.187 bytes, SHA-256 a3db0a57433492eb7d9f9b34deec73f5ed88ebe215738d66ca0f86f39148ed4b. Este é o APK de referência mais recente para a alteração.
+- Todos os artefatos acima expiram em 2027-03-02. Os workflows de release/publicação foram ignorados conforme esperado.
+- Alteração adicional validada: a lista de arquivos associados na aba Arquivos e versões inicia recolhida; botão indica quantidade de arquivos e mantém acesso aos metadados, IDs e checksums completos ao expandir.
+- Execuções: https://github.com/izzyn0okami/Tandem/actions/runs/46973523190 ; https://github.com/izzyn0okami/Tandem/actions/runs/46973710029 ; https://github.com/izzyn0okami/Tandem/actions/runs/46973794182 ; https://github.com/izzyn0okami/Tandem/actions/runs/46973977367.
+- O evento de PR #46973990659 terminou como action_required sem jobs executados; não substitui a CI manual aprovada #2338.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 4318000e55a711e7756fb95682b2c46e107c7d45, sem merge. Testes visuais/físicos e acessibilidade continuam pendentes.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2343)
+- CI #46976199234, HEAD de código 2bc421d09e8b43dbf8abe6fcff5c67b021cbdc66: concluída com sucesso.
+- check-style/Spotless: sucesso; formatação automática, commit da formatação e verificação final concluídos.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15657854426, 46.735.559 bytes, SHA-256 a228c4aa9905eb3bd2e064c0f674aa196fe3b0f735e58d528a0bdcbc7f2c64e6; expira em 2027-03-02.
+- final-status: sucesso; publicação/notificações/release foram ignoradas conforme esperado.
+- Alteração validada: resumo da inspeção de saves permanece visível e a contagem/detalhes das operações ficam em seção expansível, sem alterar as ações de sincronização.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46976199234.
+
+MELHORIA VISUAL — STATUS PESSOAL ROMM — 2026-12-02
+- Identificado que os botões de status pessoal na aba RomM não indicavam visualmente qual opção estava selecionada.
+- Alterado RomMGameData.kt: o status atual agora usa o destaque primário do componente GameButton; ao selecionar outro status, o destaque acompanha imediatamente a nova opção. O estado “Não definido” também é destacado quando status está vazio.
+- Alteração enviada no commit e1f96e3664f8f92a0c83b7feaddad185f8d3627a.
+- Validação concluída pela CI #2346 (run 46979114789): estilo/Spotless, testes unitários, build Debug APK, upload e final-status aprovados. A seleção visual do status pessoal está validada.
+- PR #65 permanece aberta em Draft, sem merge.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2346)
+- CI #46979114789, commit de código e HEAD validado e1f96e3664f8f92a0c83b7feaddad185f8d3627a: concluída com sucesso.
+- check-style/Spotless: sucesso; aplicação automática, commit da formatação (quando necessário) e verificação final concluídos.
+- Testes unitários: sucesso.
+- Build assembleLawnWithQuickstepGithubDebug: sucesso.
+- Upload do APK: sucesso. Artefato 15660482252, 46.735.515 bytes, SHA-256 e58de2df2d148121b79405c3a78b8415e1022aa6d5e8e2105f2755b3e95a0d4d; expira em 2027-03-02.
+- final-status: sucesso. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46979114789.
+- Alteração validada: os botões de status pessoal na aba RomM destacam a opção selecionada, inclusive “Não definido”; o destaque acompanha o estado local escolhido.
+- PR #65 permanece aberta em Draft, sem merge. Revisão visual/física e acessibilidade no aparelho continuam pendentes.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2350 e #2351)
+- CI #46980977981 (#2350), commit documental 9ee9036f12ab37d5ef3db737af3173dfa00c1495: check-style/Spotless, build Debug APK, upload e final-status concluídos com sucesso. Artefato 15661360176, 46.735.567 bytes, SHA-256 c585759accfe10eef3f8f643bb209b2a50abf9b5218243434006f49c2e552659; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46980977981.
+- CI #46981004628 (#2351), HEAD de código 280ead5ed69b1f2f046a3a50d09fb752dffdb075: a primeira tentativa falhou antes dos testes por indisponibilidade/resolução do plugin Gradle KSP 2.3.13. Após reexecução somente dos jobs falhos, check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluíram com sucesso.
+- APK validado na reexecução: artefato 15660709250, 46.735.438 bytes, SHA-256 7b76d9bb7e62a781a14764b1a1e0e7c5baef1bebb84b7cf28065ca7d6c7002bf; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46981004628.
+- Alteração validada no HEAD 280ead5ed69b1f2f046a3a50d09fb752dffdb075: botões de status pessoal RomM usam apresentação compacta, permitindo opções lado a lado e quebra de linha conforme a largura disponível, mantendo o destaque da opção selecionada.
+- A falha inicial KSP foi transitória e não se reproduziu na reexecução; não houve falha de teste ou erro de compilação de código.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 280ead5ed69b1f2f046a3a50d09fb752dffdb075, sem merge. Revisão visual/física, acessibilidade e testes no aparelho continuam pendentes.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2354 e #2355)
+- CI #46985190808 (#2354), commit documental 152a3efdf50faafd41d6c1b7bd000d2a3b546d48: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato 15663460458, 46.735.521 bytes, digest informado pelo GitHub: 0f3bce9b462aeaab4cae09d1e419e7aa93e73a8da; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46985190808.
+- CI #46985440043 (#2355), HEAD de código d1a7f85d83f696b12ef89d1e419e7aa93e73a8da: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato 15663765349, 46.738.135 bytes, SHA-256 4409e8c67b216ae31e30aa02902a1f6959d151d3b65e4d6d3996fab8065d3446; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46985440043.
+- Alteração validada no HEAD d1a7f85: notas do RomM são consultadas somente quando o usuário expande a seção na aba RomM; os estados de carregamento, erro e vazio permanecem preservados.
+- CI #2354 validou a atualização documental anterior e concluiu todos os jobs essenciais. CI #2355 validou a implementação de notas sob demanda. Nenhuma das duas execuções apresentou falha.
+- PR #65 permanece aberta em Draft, sem merge. HEAD posterior: cce3ab35f6f1ab1ef8b3c87efb56177d70344329, com nova alteração de mídias RomM sob demanda aguardando CI.
+
+MELHORIA DE DESEMPENHO — MÍDIAS E DOCUMENTOS ROMM SOB DEMANDA — 2026-12-02
+- Na aba RomM dos detalhes, RomMMediaPanel era composto imediatamente ao abrir a aba. Isso iniciava a consulta de trilhas sonoras e o carregamento de miniaturas de screenshots mesmo quando o usuário não pretendia consultar mídias.
+- Alterado GameScreens.kt para agrupar mídias, documentos e ferramentas de patch sob um controle expansível. RomMMediaPanel só é composto depois que o usuário escolhe explicitamente mostrar a seção.
+- Ao manter a seção recolhida, as consultas e os downloads/decodificações associados ao painel não são iniciados. Ao expandir, galeria, manuais, walkthroughs, trilhas, previews de arquivos e ferramentas de patch permanecem disponíveis.
+- Implementação enviada no commit cce3ab35f6f1ab1ef8b3c87efb56177d70344329; CI própria ainda pendente.
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2358)
+- CI #46989837392, commit de código cce3ab35f6f1ab1ef8b3c87efb56177d70344329: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso.
+- Artefato 15663719672, 46.741.048 bytes, SHA-256 8112183541cf3431e4f113b40a12cb0c43a52b78aac2337d80bec42f486febe3; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46989837392.
+- Alteração validada: a seção de mídias, documentos e ferramentas de patch RomM inicia recolhida e só compõe RomMMediaPanel após expansão explícita. Isso evita consultas de trilhas e processamento/carregamento de miniaturas antes de o usuário solicitar a seção, preservando os recursos existentes quando expandida.
+- PR #65 permanece aberta em Draft, sem merge. HEAD atual da branch deve ser confirmado após a atualização documental.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2359, #2362 e #2363)
+- CI #46989916749 (#2359), HEAD cb14731064d8db6e15213bb17b0574799e90cc24: build Debug APK, check-style/Spotless e final-status concluídos com sucesso. Artefato 15664626814, 46.740.806 bytes, SHA-256 817915efe42bc1b7a10c5dc1bdadc15df1168103900ee0b740ea097118bc7088; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46989916749.
+- CI #46992676760 (#2362), commit documental 51dd41f19acd54ace159895674ca28881c19b906: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato 15665476865, 46.741.144 bytes, SHA-256 7b61bd697731a056971d10ec4e75f7fb0200e9118c1346b25866f673b3652f3c; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46992676760.
+- CI #46992732535 (#2363), HEAD de código 792d402f6e14fb3f2bd67a1b291819e6d5e8cec4: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato 15666201512, 46.742.192 bytes, SHA-256 58ca3427189e5538156da78917f89035e7ea110e6ad96f5d19db9d7bb98116a2; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46992732535.
+- Alteração validada na CI #2363: a identificação técnica e as versões RomM na aba Arquivos e versões começam recolhidas; permanecem acessíveis por expansão, sem remover IDs, nomes ou vínculos técnicos.
+- Nas três execuções, todos os jobs essenciais passaram. Os jobs de publicação, notificações e release foram ignorados conforme esperado.
+- PR #65 permanece aberta em Draft, base game-mode-m2-dev, HEAD 792d402f6e14fb3f2bd67a1b291819e6d5e8cec4, sem merge.
+
+REVISÃO DE DENSIDADE — ABA SAVES E SINCRONIZAÇÃO — 2026-12-02
+- Inspeção estática de GameScreens.kt: o histórico remoto de SRAM é carregado somente após solicitação e ordenado do mais recente para o mais antigo. Cada versão preserva data, núcleo, tamanho, hash parcial e ação individual de restauração.
+- O resumo da inspeção de sincronização permanece visível, enquanto detalhes técnicos ficam em seção expansível. A sincronização informa uploads, downloads, conflitos preservados, exclusões/ações desconhecidas recusadas e falhas.
+- Ponto de atenção identificado: quando o servidor retorna muitas versões SRAM, a lista expandida cria uma sequência longa de metadados e botões de restauração individuais. Não há perda funcional, mas a densidade vertical pode ficar excessiva em telas de telefone.
+- Próxima melhoria proposta: manter o histórico integral e ordenado, mostrar inicialmente um pequeno conjunto das versões mais recentes e oferecer “Mostrar todas as versões”/“Mostrar menos”. Cada versão continuará com restauração individual e os dados completos serão preservados. Não limitar nem excluir versões do servidor.
+- Também revisar a apresentação dos resultados de inspeção/sincronização para manter detalhes técnicos recolhíveis e ações críticas sempre explícitas.
+
+
+
+ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2366 e #2367)
+- CI #46995713189 (#2367), alteração do histórico de SRAM: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso. Artefato 15668605269, 46.743.201 bytes, SHA-256 486a0921354d9eccb28402cdfc706779a1f9da4cfaf11f4d0a37f8a4221d6e9e; expira em 2027-03-02. Execução: https://github.com/izzyn0okami/Tandem/actions/runs/46995713189.
+- Alteração validada: histórico remoto SRAM apresenta três versões mais recentes inicialmente e permite expandir para todas as versões. Cada item mantém seus metadados e ação individual de restauração; nenhuma versão é removida ou alterada no servidor.
+- CI #46995661079 (#2366), execução de validação documental: check-style/Spotless passou, mas o build falhou durante a instalação do Android NDK 28.2.13676358, com erro de arquivo ZIP inválido (Archive is not a ZIP archive). A falha ocorreu antes dos testes e da compilação do projeto, indicando problema de download/ambiente do SDK, não erro Kotlin identificado.
+- Foi solicitada a reexecução somente dos jobs falhos da CI #2366. Resultado da nova tentativa ainda pendente; não considerar a execução documental validada até a reexecução concluir.
+- PR #65 permanece aberta em Draft, sem merge.
+
+
+MELHORIA DE DENSIDADE — ARQUIVOS ASSOCIADOS ROMM — 2026-12-02
+- Na aba Arquivos e versões, a seção de arquivos associados permanecia recolhida por padrão, mas ao expandir apresentava todos os itens em sequência. Bibliotecas com muitos arquivos auxiliares podiam gerar rolagem excessiva.
+- Alterado GameScreens.kt: a seção expandida mostra inicialmente os quatro primeiros arquivos e oferece “Mostrar todos os arquivos (N)”/“Mostrar menos arquivos” quando houver mais de quatro.
+- Cada arquivo continua exibindo nome, categoria, tamanho, indicação de arquivo principal, ID e hashes CRC/MD5/SHA-1 disponíveis. Nenhum registro ou checksum foi removido; a lista completa continua acessível.
+- Commit de implementação: b956a43b11026714d17c14b99e3e6cf3ef259f63. CI #2371 (run 47000219758) foi iniciada para validar a alteração; resultado pendente no momento desta atualização.
+
+REVISÃO DA BIBLIOTECA — 2026-12-02
+- Revisão estática de LibraryScreen: pesquisa remota com debounce de 350 ms, paginação por IDs, carregamento adicional com prevenção de duplicatas, filtros de plataforma/coleção e filtros RomM (favoritos, duplicados, já jogados, RetroAchievements, saves, save states, verificados e trilhas sonoras).
+- Ordenação disponível por relevância, nome, tamanho, lançamento, data de adição e avaliação, com direção crescente/decrescente. Filtros e ordenação permanecem em listas horizontais roláveis.
+- Estados de pesquisa remota, carregamento, erro e vazio estão separados; falhas remotas não são apresentadas como resultado vazio.
+- “Para descobrir” exclui jogos presentes na faixa de recentes, evitando duplicação conhecida. Grade calcula colunas responsivas com mínimo de duas colunas e limite de exibição inicial de 100 entradas, com controle para mostrar mais.
+- Não foi identificada regressão funcional evidente na inspeção estática. Testes de foco físico/gamepad e inspeção visual em aparelho continuam pendentes.
+
+
+VALIDAÇÃO DAS CIs #2370–#2373 — 2026-12-03
+- PR #65 permanece aberta em Draft, sem merge. HEAD consultado: 9a61768b98e752695f6c86c9cfdc03d842124d15.
+- CI #2370 (run 47000154186), commit dde28c6d6d333ad05373519eb93562d7e0a05ae8: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso. Artefato 15670380196, 46.743.171 bytes, SHA-256 db16b934b130d69d67183ea9ebb56b9f24d3ff05ef46ea0b78fb1ed60e70f32c, expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47000154186
+- CI #2371 (run 47000219758), commit b956a43b11026714d17c14b99e3e6cf3ef259f63: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso. Artefato 15670265749, 46.743.935 bytes, SHA-256 4d944af0718b338a3b8f9797f1036634682fd9d4ef97581327a58621bad0cdce, expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47000219758
+- CI #2372 (run 47000394370), commit 9a61768b98e752695f6c86c9cfdc03d842124d15: check-style/Spotless, testes unitários, build, upload e final-status concluídos com sucesso. Artefato 15669127518, 46.743.955 bytes, SHA-256 bb43f4cc02933a86153bec2d0862d49589cf04cdd7b310ce324913b6bbb7ff76, expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47000394370
+- CI #2373 (run 47000397183), commit 9a61768b98e752695f6c86c9cfdc03d842124d15: check-style/Spotless, testes unitários, build, upload e final-status concluídos com sucesso. Artefato 15669707066, 46.743.986 bytes, SHA-256 cb6e997e4bae0e8269b5976513ac83301378d2a48d9566b579aa52a0440fefe6, expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47000397183
+- A CI #2371 executou o fluxo de formatação automática e a validação final passou. O HEAD da PR permanece 9a61768b98e752695f6c86c9cfdc03d842124d15, portanto não foi observada mudança de HEAD na PR após as execuções.
+- As quatro execuções validam os commits indicados, mas não substituem teste manual em aparelho, controle físico ou TalkBack.
+- Próxima etapa: revisão estática de foco/semântica acessível e navegação por controle em GameModeActivity.kt e GameScreens.kt; validação física continua pendente.
+
+
+AUDITORIA DE FOCO E SEMÂNTICA ACESSÍVEL — 2026-12-03
+- Inspecionados GameModeActivity.kt, GameScreens.kt e GameUi.kt na branch feat/ui-romm-inspired-overhaul.
+- A navegação principal utiliza superfícies clicáveis para Biblioteca, Música, Conquistas e Configurações; botões de ícone recebem contentDescription com o rótulo da ação.
+- FocusSurface já mantinha realce visual de foco e acionamento por clique/controle. O modificador clickable não declarava explicitamente o papel semântico; foi ajustado para clickable(role = Role.Button), de modo que as superfícies interativas sejam anunciadas como botões por tecnologias assistivas.
+- GameScreenHeader solicita foco no botão Voltar; detalhes de jogo solicitam foco na ação primária disponível ou na aba Visão geral; Configurações solicita foco na primeira categoria; Biblioteca solicita foco na área de destaque quando há jogo em destaque. Atalhos L1/R1, L2/R2, X, Y e B estão tratados nos respectivos escopos.
+- Os botões de ícone têm alvo de 48dp e descrição semântica; os campos de texto, controles deslizantes e switches utilizam componentes Compose/Material com semântica própria.
+- Ponto de atenção mantido como pendência: confirmar foco inicial e recuperação de foco em telas sem conteúdo principal (biblioteca vazia, listas sem resultados, música/conquistas), transições AnimatedContent, teclado virtual e retorno de diálogos. A inspeção estática não permite provar comportamento de D-pad/gamepad nem TalkBack.
+- Alteração aplicada em GameUi.kt: import de Role e declaração explícita de Role.Button em FocusSurface. Commit: 7cab7edbe9a20d2d28611349d7986719c96261b7. CI ainda pendente nesta atualização.
+- Não foram alterados atalhos físicos nem a lógica de navegação nesta etapa para evitar mudança de comportamento sem teste em aparelho.
+
+
+VALIDAÇÃO DE ACESSIBILIDADE E CI — 2026-12-03 (CI #2377 e #2378)
+- CI #2377 (run 47002842638), commit de código 7cab7edbe9a20d2d28611349d7986719c96261b7: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso. Artefato 15671401157, 46.743.975 bytes, SHA-256 3122c30bf14c105bb20eaf9098b1fc728d82207764dd318b0f9e322633a54f8f; expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47002842638
+- CI #2378 (run 47002879915), commit documental 175023270ebb01ea35d3dbab08063d76fc187592: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso. Artefato 15671361731, 46.743.741 bytes, SHA-256 315540a37f42492d39bef1794584f9383ade524235ecb6a30b386270c2e26e71; expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47002879915
+- Alteração validada: FocusSurface declara explicitamente Role.Button em clickable, preservando ação, destaque de foco e navegação atual. O papel semântico explícito melhora a identificação das superfícies interativas por tecnologias assistivas.
+- As CIs validam formatação, testes unitários e compilação do APK; não substituem teste manual de TalkBack, navegação D-pad/gamepad ou inspeção visual no aparelho.
+- PR #65 permanece aberta em Draft, sem merge. HEAD confirmado após ambas as execuções: 175023270ebb01ea35d3dbab08063d76fc187592.
+
+
+ACESSIBILIDADE DA BIBLIOTECA — ESTADO VAZIO — 2026-12-03
+- A revisão de navegação identificou que, quando a biblioteca local e Android estavam vazias, a tela apresentava somente uma mensagem estática sem ação ou foco inicial definido.
+- Alterado GameScreens.kt: o estado vazio agora apresenta uma superfície de foco com ação de atualizar a biblioteca, informa o uso por toque ou botão A e solicita foco inicial ao ser exibido. A ação reutiliza o callback de atualização já existente; não introduz novo fluxo de rede ou permissão.
+- A mudança preserva a mensagem de biblioteca vazia e oferece um ponto de entrada utilizável por controle físico. A validação de D-pad/gamepad e TalkBack continua necessária em aparelho.
+- Commit de implementação: 2d697c1f139add2193315460e68a74065a1a0ccf. CI ainda pendente.
+
+
+VALIDAÇÃO DA BIBLIOTECA VAZIA — CI #2383 — 2026-12-03
+- Commit de código validado: 2d697c1f139add2193315460e68a74065a1a0ccf.
+- CI #2383 (run 47005648963): check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso.
+- Artefato 15673005971, 46.745.205 bytes, SHA-256 46163ee956def620a05a48ce7312bbab29a64b0c5c93548af1d3bba87da927f7; expira em 2027-03-03.
+- Execução: https://github.com/izzyn0okami/Tandem/actions/runs/47005648963.
+- A biblioteca vazia agora apresenta uma superfície focável com ação de atualização, acessível por toque e botão A. A CI confirma formatação, testes e compilação; o comportamento físico com D-pad/gamepad e TalkBack continua pendente.
+- PR #65 permanece aberta em Draft, sem merge.
+
+
+REVISÃO DE FOCO — CONFIRMAÇÃO DE RESTAURAÇÃO SRAM — 2026-12-03
+- A inspeção do diálogo de restauração de uma versão remota de SRAM identificou que os botões não tinham FocusRequester próprio. Em navegação por controle, o foco inicial podia permanecer associado ao conteúdo por trás do diálogo, sem destino explícito dentro da confirmação.
+- Corrigido em GameScreens.kt: o diálogo agora solicita foco inicial no botão “Cancelar”, opção não destrutiva, e mantém “Confirmar restauração” como ação explícita. O fluxo de restauração, backup e histórico não foi alterado.
+- Commit de implementação: 6a429aa6b6cd9716dcc89f259b6d4b50021b7c41. CI pendente; não considerar a correção validada até a conclusão do workflow.
+- A inspeção confirmou FocusRequester inicial nos diálogos de falha de sincronização, reivindicação de saves legados, conflito de saves e desconexão do controle. O diálogo de restauração era a exceção encontrada nesta rodada.
+- Nas abas dos detalhes, o foco inicial está definido para a ação principal ou Visão geral. As quatro abas são botões focáveis dentro de uma faixa horizontal rolável; falta teste físico para confirmar rolagem automática/visibilidade do item focado e recuperação do foco ao alternar abas.
+- A lista de conquistas aberta a partir dos detalhes fecha com B/Voltar; a restauração do foco ao retornar à tela de detalhes ainda requer teste físico.
+- PR #65 continua Draft e sem merge.
+
+
+REVISÃO ESTÁTICA — MÚSICA E CONQUISTAS — 2026-12-03
+- RaScreen.kt: a tela de autenticação/configuração do RetroAchievements não define FocusRequester nem foco inicial explícito. Há campos de usuário/senha, chave Web API, botão de login/salvar, alternância Hardcore e saída da conta; a ordem estrutural existe, mas o ponto de entrada por controle/teclado e a recuperação após alternar o estado conectado não estão definidos no código.
+- RomMMusic.kt: a tela de música não define FocusRequester nem foco inicial explícito. A navegação começa por chips de seção e pesquisa; listas de faixas, artistas, álbuns e playlists são LazyColumn. O estado desconectado/erro é textual e não oferece ação de foco/recuperação no próprio bloco. A confirmação de exclusão de playlist usa AlertDialog sem FocusRequester dedicado; requer validação com controle físico para confirmar foco seguro e retorno.
+- A tela de música preserva controles funcionais para reprodução, pausa, faixa anterior/próxima, busca, favoritos, paginação, playlists e navegação de volta da playlist. Não foi observada remoção de ação nesta revisão.
+- Pendências adicionadas: definir foco inicial coerente em Música e Conquistas; conferir foco quando alterna entre conectado/desconectado e seções; oferecer estado vazio/erro acionável quando apropriado; validar foco inicial seguro na exclusão de playlist e restauração após fechar diálogo; testar TalkBack, D-pad e gamepad físico.
+- Nenhuma alteração de código foi feita em RaScreen.kt ou RomMMusic.kt nesta rodada; são achados de auditoria, não correções concluídas.
+
+
+MELHORIAS DE FOCO — MÚSICA E RETROACHIEVEMENTS — 2026-12-03
+- RaScreen.kt: adicionados FocusRequester e foco inicial no primeiro campo da tela, conforme o estado da conta. Sem sessão conectada, o foco vai ao campo de usuário; com sessão conectada, vai à chave Web API. Ao concluir login/logout, o foco é reposicionado para o primeiro controle do novo estado.
+- RomMMusic.kt: foco inicial e após troca de seção é direcionado ao chip da seção atualmente selecionada, evitando que o controle comece em um elemento fora da área visível. A faixa selecionada continua navegável pelos demais chips e listas.
+- Diálogo de exclusão de playlist: foco inicial solicitado em “Cancelar”, opção não destrutiva. A ação “Excluir” e o texto de confirmação permanecem intactos.
+- Commits: RaScreen.kt aea7c0a0bd6e4f5a310a65f0b5607a35e09db3b7; RomMMusic.kt 54be8cfe97bcfd0ad88b169ff5af1659a5e87123.
+- CI pendente para ambas as alterações; não considerar validadas até a conclusão de formatação, testes e compilação.
+- O comportamento de foco após fechar diálogo, alternar seção, usar D-pad/gamepad e TalkBack ainda precisa ser verificado em aparelho físico.
+
+
+ESTADOS VAZIOS DA MÚSICA — 2026-12-03
+- RomMMusic.kt: listas vazias de faixas, favoritas, artistas, álbuns, playlists e faixas de playlist agora apresentam mensagens contextuais dentro da área rolável e uma ação de atualização.
+- As mensagens não substituem nem ocultam os estados de carregamento e erro já existentes. A paginação e os controles de reprodução permanecem inalterados.
+- Commit: fb91fe81b92b77c47a5cfa8aaa44b1005b9ba3a3.
+- CI pendente; a alteração só será considerada validada após Spotless, testes e build Debug.
+
+
+REFINAMENTO DOS ESTADOS VAZIOS DA MÚSICA — 2026-12-03
+- Os estados vazios só aparecem quando não há carregamento nem erro ativo, evitando que uma falha de rede seja apresentada simultaneamente como biblioteca vazia.
+- Quando uma pesquisa não retorna resultados, a ação permite limpar a pesquisa; quando não há filtro, a ação atualiza a lista.
+- Commit: dded7e2d649c31f1b0616e2e6dc04780077292b6.
+- CI pendente.
+
+
+RECUPERAÇÃO DE FOCO — NAVEGAÇÃO DE PLAYLISTS — 2026-12-03
+- Ao abrir uma playlist, o foco passa ao botão de retorno “Playlists”, que permanece visível na tela de detalhes da playlist.
+- Ao sair da playlist, o foco retorna ao chip “Playlists”. Ao fechar a confirmação de exclusão, o foco volta a um destino seguro e visível: botão de retorno se ainda estiver dentro de uma playlist, ou chip da seção na lista geral.
+- A confirmação mantém “Cancelar” como foco inicial.
+- Commit: 250a825a51feaa6dce1c40372bcfeac7ef935ab3.
+- CI pendente; teste de navegação física ainda necessário.
+
+CORREÇÃO DE COMPILAÇÃO — FOCO INICIAL DO RETROACHIEVEMENTS — 2026-12-03
+- A CI das alterações de foco em Música/RetroAchievements falhou na compilação Kotlin, não nos testes unitários: RaScreen.kt utilizava LaunchedEffect para reposicionar o foco quando o estado da conta mudava, mas faltava importar androidx.compose.runtime.LaunchedEffect.
+- O mesmo erro de compilação foi confirmado nas execuções #2395, #2398, #2400, #2404 e #2411; Spotless/check-style passou, mas o build não gerou APK.
+- Correção aplicada em RaScreen.kt: incluído o import explícito de LaunchedEffect. Nenhuma lógica de autenticação, foco ou navegação foi alterada.
+- Commit da correção: d0e093d27fd41fde4324ef6d1a7d54a318280831.
+- Nova CI obrigatória: confirmar Spotless, testes unitários, compilação APK e artefato antes de considerar as mudanças de foco da tela RA validadas.
+- PR #65 continua aberta em Draft e sem merge. Testes físicos com D-pad/gamepad e TalkBack continuam pendentes.
+
+VALIDAÇÃO CONCLUÍDA — FOCO INICIAL RETROACHIEVEMENTS E HEAD ATUAL — 2026-12-03
+- Correção do import LaunchedEffect validada na CI #2412, run 47024434859, commit de código d0e093d27fd41fde4324ef6d1a7d54a318280831.
+- Spotless/check-style, testes unitários, build Debug APK, upload do artefato e final-status passaram.
+- Artefato #15680868416, 46.752.362 bytes; SHA-256 f2b8fe5466fa8d298f3e10ae64f13b2e06dd4c6b556ff5001a85be29997466af; expira em 2027-03-03T03:01:49Z.
+- Head atual da PR: 750f54d0990e7821e83c36a173be2559fc97d48e. As validações #2413 (run 47024455768), #2414 (run 47024637378) e #2415 (run 47024661118) também passaram em Spotless/check-style, testes unitários, build Debug APK, upload e final-status.
+- Artefato da CI #2415: #15681736268, 46.752.265 bytes; SHA-256 e51f03535e238fa216e002b73dd7f4a279a425ef9d7f6c6f156705217424c032; expira em 2027-03-03T03:03:32Z.
+- A falha de compilação por import ausente está corrigida e o estado atual da branch está compilando. Isso não substitui testes físicos de navegação, D-pad/gamepad, TalkBack e layouts em diferentes escalas.
+- PR #65 permanece Draft e sem merge.
+
+ACESSIBILIDADE — ESTADO SELECIONADO DOS CHIPS — 2026-12-03
+- Revisão estática identificou que os chips de plataforma, seção e filtros eram acionáveis e expunham o papel de botão pelo FocusSurface, mas não anunciavam explicitamente seu estado selecionado aos serviços de acessibilidade.
+- PlatformChip agora publica selected=true/false na árvore de semântica do Compose. A aparência, o foco visual, o clique e a navegação existentes não foram alterados.
+- Arquivo: lawnchair/src/app/lawnchair/gamemode/GameScreens.kt.
+- Commit: c70668ad39de4a2196109e343a9c6469d9dcb488.
+- CI obrigatória pendente; confirmar Spotless, testes e build antes de validar.
+- TalkBack ainda requer teste em aparelho físico para confirmar a verbalização do estado selecionado.
+
+ACESSIBILIDADE — ESTADO DAS ABAS PRINCIPAIS — 2026-12-03
+- A mesma revisão foi aplicada aos quatro botões principais da barra superior (Biblioteca, Música, Conquistas e Configurações).
+- GameIconButton agora anuncia o rótulo acessível e o estado selected=true/false, permitindo que leitores de tela diferenciem a área ativa sem depender apenas da cor/realce visual.
+- Arquivo: lawnchair/src/app/lawnchair/gamemode/GameUi.kt.
+- Commit: 87bb8f8b5733bf9c5e073e23b0931eaa0d497e99.
+- A CI do commit ainda está pendente. Teste TalkBack e confirmação da verbalização do estado ativo continuam pendentes em aparelho físico.
+
+
+VALIDAÇÃO DE ACESSIBILIDADE — CHIPS E ABAS PRINCIPAIS — 2026-12-03
+- CI #2417 (run 47083863392), commit c70668ad39de4a2196109e343a9c6469d9dcb488: testes unitários e build Debug APK passaram; o job check-style falhou apenas ao tentar enviar o commit automático de formatação, pois a branch remota já havia avançado (push rejeitado: fetch first). Artefato gerado #15707542948, 46.752.433 bytes, SHA-256 07bcc985e41db720d691d69ba90be16679cf955701f5c8ce8433120517af67bc.
+- CI #2418 (run 47083890468), commit 445f0e4a6d8d21734a6c8fd4c57f3169abac57b5: testes unitários e build Debug APK passaram; check-style falhou pelo mesmo conflito de atualização automática da branch. Artefato #15707338437, 46.752.733 bytes, SHA-256 6e3d4d898be281114356f415b411731b828de1c32677721cd4a384f31a2a0eff.
+- CI #2419 (run 47083945753), commit 87bb8f8b5733bf9c5e073e23b0931eaa0d497e99: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram. Artefato #15706914614, 46.753.220 bytes, SHA-256 258d722782b61441536a69761e219a51c43240506b8e83bfb3359ca7eb0ae17e, expira em 2027-03-03T10:13:52Z. https://github.com/izzyn0okami/Tandem/actions/runs/47083945753
+- CI #2420 (run 47083973560), commit documental dd0c5dd3652f56c8d09517e174e0c7d0bb68ca1c: testes e build Debug APK passaram; check-style falhou ao tentar enviar formatação automática porque a branch já continha commits posteriores (push rejeitado: fetch first). Artefato #15707104242, 46.753.338 bytes, SHA-256 81927530d82fd9b6e2411a045d05248bd54c4990a28e401374c4fcb68071a9a1.
+- As falhas #2417, #2418 e #2420 são conflitos de push do passo automático do Spotless, não erros de Kotlin/testes/build. Não são consideradas CIs totalmente aprovadas. A #2419 é a validação completa aprovada para o código das abas principais.
+- A execução #2423 (run 47084230185) para o HEAD bb03a397fedc399c9713723a4d64bf22144959a3 está em action_required, sem jobs iniciados; depende de aprovação/liberação do workflow no GitHub. Não há resultado de build para esse HEAD ainda.
+- PR #65 permanece aberta em Draft e sem merge. Teste físico de TalkBack, D-pad/gamepad e layouts continua pendente.
+
+
+VALIDAÇÃO DOCUMENTAL — CI #2424 — 2026-12-03
+- Commit validado: 8e90b5cde5c8d3f69445abe2209b17a6c62fc64a.
+- CI #2424, run 47093918051: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status passaram integralmente.
+- Artefato #15712709458, 46.753.187 bytes, SHA-256 d4bc1c96beaf2a8ddfa20a130131ca95c2df79847564ca79d40ea2e741740c4f, expira em 2027-03-03T11:14:06Z.
+- Link: https://github.com/izzyn0okami/Tandem/actions/runs/47093918051
+- O sucesso desta CI valida o HEAD documental 8e90b5cde5c8d3f69445abe2209b17a6c62fc64a e o conteúdo de código nele incluído; não substitui teste físico de TalkBack/gamepad.
+- PR #65 segue aberta em Draft e sem merge.
+
+
+VALIDAÇÃO E NOVAS CORREÇÕES — 2026-12-03
+- CI #2425 (run 47094158078), commit 8e90b5cde5c8d3f69445abe2209b17a6c62fc64a: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram. Artefato #15711669320, 46.753.505 bytes, SHA-256 e0c0bf00b9f1a07ea621f45ab51dff111c1de22efda897e4873aaa41bb2a70cb, expira em 2027-03-03T11:15:33Z. https://github.com/izzyn0okami/Tandem/actions/runs/47094158078
+- RomMMusic.kt: o estado vazio da lista geral de faixas/favoritas agora também exige error.isBlank(), alinhando-o às proteções já presentes nas listas de playlists, faixas de playlist e artistas/álbuns. Erro ativo não deve ser mascarado por mensagem de lista vazia. Commit 4b100eb8c13e1aa001f2550a6369ba060a3207e2.
+- GameUi.kt: GameButton aceita estado selected opcional e publica a semântica de seleção somente quando o chamador fornece esse estado. Os demais botões não recebem um estado selecionado artificial. Commit 6f78c74075559906af950234739f5d1d5a0197f7.
+- GameScreens.kt: as quatro abas dos detalhes (Visão geral, RomM, Arquivos e versões, Saves e sincronização) informam explicitamente sua seleção aos leitores de tela. Commit 94f5c29e6730c3aca828396891779b8fa8e7bf8f.
+- Revisão estática confirmou que a mensagem de erro da Música permanece exibida separadamente e que as condições de estado vazio das demais seções já verificavam error.isBlank().
+- Validações de código ainda pendentes: CI #2426 (run 47105353865), #2427 (47105374108), #2428 (47105395852) e #2429 (47105430227). Nos três primeiros, check-style passou e os testes/build ainda estavam em andamento na última consulta. Na #2429, o job de build falhou ao resolver o plugin Gradle KSP 2.3.13 nos repositórios Google/Gradle Plugin Portal/Maven Central; não houve erro Kotlin nem teste de código executado. O job check-style ainda estava em andamento. A falha aparenta ser de resolução de dependência externa e requer nova execução após o término do workflow.
+- Execuções workflow_dispatch #2430, #2431 e #2432 para o mesmo HEAD 94f5c29e6730c3aca828396891779b8fa8e7bf8f estavam em andamento; resultados pendentes.
+- Os testes físicos de TalkBack, navegação D-pad/gamepad, rolagem das abas e layouts em telas estreitas continuam pendentes.
+- PR #65 permanece aberta em Draft e sem merge.
+
+
+VALIDAÇÃO FINAL DAS CORREÇÕES RECENTES — 2026-12-03 (HEAD 8c6b7c2c0b501a56703d34274d6fc3059ea4cf76)
+- CI #2426 (run 47105353865), commit 33a7feff91493e2675904231fa255e4d004ecf88: check-style, testes unitários, build Debug APK, upload e final-status concluídos com sucesso.
+- CI #2427 (run 47105374108), commit 4b100eb8c13e1aa001f2550a6369ba060a3207e2: check-style, testes unitários, build Debug APK, upload e final-status concluídos com sucesso.
+- CI #2428 (run 47105395852), commit 6f78c74075559906af950234739f5d1d5a0197f7: check-style, testes unitários, build Debug APK, upload e final-status concluídos com sucesso.
+- CI #2429 (run 47105430227), commit 94f5c29e6730c3aca828396891779b8fa8e7bf8f: a primeira tentativa falhou ao resolver o plugin Gradle KSP; a repetição concluiu com sucesso em check-style, testes, build Debug APK, upload e final-status.
+- Execuções adicionais #2430 (run 47105599081), #2432 (run 47105630142) e #2433 (run 47105813751), no commit 94f5c29e6730c3aca828396891779b8fa8e7bf8f: concluídas com sucesso.
+- A execução adicional #2431 (run 47105624541) falhou no job de testes unitários; check-style passou e o build foi pulado. A execução #2432 no mesmo commit e as validações posteriores do HEAD atualizado passaram integralmente; não há falha persistente confirmada.
+- CI #2434 (run 47105858967), HEAD 8c6b7c2c0b501a56703d34274d6fc3059ea4cf76: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato #15720626746, 46.754.389 bytes, SHA-256 12fb01233793f634cab7165b689d52be21399ce3debb9fc861c3f6b9ca38a1cd; expira em 2027-03-03T12:27:52Z. https://github.com/izzyn0okami/Tandem/actions/runs/47105858967
+- CI #2435 (run 47106064263), mesmo HEAD 8c6b7c2c0b501a56703d34274d6fc3059ea4cf76, execução workflow_dispatch independente: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status concluídos com sucesso. Artefato #15720581445, 46.754.325 bytes, SHA-256 0528ce92f42049f929f47c5ce162518d307bbea73f81c14aeb54ff7d101f15f7; expira em 2027-03-03T12:29:12Z. https://github.com/izzyn0okami/Tandem/actions/runs/47106064263
+- As correções de estado vazio da Música, semântica selected dos botões/abas e refinamentos recentes foram compiladas e testadas no HEAD atual. A CI confirma validação automatizada; não substitui TalkBack, D-pad/gamepad e inspeção visual física.
+- HEAD da PR confirmado: 8c6b7c2c0b501a56703d34274d6fc3059ea4cf76. PR #65 aberta em Draft, mergeable, sem merge.
+- Pendências físicas e visuais permanecem: TalkBack, navegação D-pad/gamepad, foco/retorno após diálogos e troca de abas, rolagem horizontal das abas, telas estreitas, escala de fonte e landscape. A auditoria não deve ser declarada encerrada até a validação desses fluxos.
+
+
+VALIDAÇÃO DE RESPONSIVIDADE E CONTROLES — 2026-12-03
+- RomMMusic.kt: seletores de seção agora permitem rolagem horizontal; o campo de pesquisa usa largura disponível com limite máximo, em vez de largura fixa. Commit incluído no HEAD 02df9f555dfe15cc804d7e81ea806d6a06eaa3ef.
+- RaScreen.kt: controles que usavam larguras fixas foram ajustados para ocupar a largura disponível até seus limites máximos, melhorando a adaptação a telas estreitas. Commit incluído no HEAD 02df9f555dfe15cc804d7e81ea806d6a06eaa3ef.
+- CI #2436 (run 47110514178), commit 1966634ba6ea3b931cbd0e6b5e0ef6fb9351cc44: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram integralmente. Artefato #15722371286, 46.754.101 bytes, SHA-256 e8581cbb03a575d4677ef84137dcbc6362e5b625c2a8f013396b0aa9a9580bd3; expira em 2027-03-03T12:56:06Z. https://github.com/izzyn0okami/Tandem/actions/runs/47110514178
+- CI #2437 (run 47110640831), HEAD 02df9f555dfe15cc804d7e81ea806d6a06eaa3ef: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status passaram integralmente. Artefato #15722396653, 46.753.742 bytes, SHA-256 f4590de1558430b687207fb09e79de4113d2036cffcde1a1fd4fb3e3516c0ffc; expira em 2027-03-03T12:56:52Z. https://github.com/izzyn0okami/Tandem/actions/runs/47110640831
+- CI #2438 (run 47110802666), mesmo HEAD: check-style/Spotless, testes unitários, build, upload e final-status passaram integralmente. Artefato #15721537063, 46.753.586 bytes, SHA-256 dab42c7a5f52fda6203b6ecc36730004c0670862ea2ebc8e06128fe87c0f2778; expira em 2027-03-03T12:57:54Z. https://github.com/izzyn0okami/Tandem/actions/runs/47110802666
+- CI #2439 (run 47110839779), mesmo HEAD: check-style/Spotless, testes unitários, build, upload e final-status passaram integralmente. Artefato #15721681964, 46.753.563 bytes, SHA-256 fa5a96d2035b62bc3edeccdbb6020e4b8adf32264ee9b7d9903203eb2b7e6e8d; expira em 2027-03-03T12:58:07Z. https://github.com/izzyn0okami/Tandem/actions/runs/47110839779
+- As três CIs #2437–#2439 validam automaticamente os ajustes de responsividade, mas ainda não substituem inspeção em aparelhos de larguras e escalas de fonte diferentes.
+- HEAD confirmado da PR #65: 02df9f555dfe15cc804d7e81ea806d6a06eaa3ef. PR permanece aberta em Draft, sem merge.
+- Pendências: teste físico de TalkBack, navegação D-pad/gamepad, retorno de foco após diálogos, rolagem das abas, telas estreitas, escala de fonte ampliada e orientação landscape.
+
+
+
+VALIDAÇÃO DE CIs E CORREÇÃO DE COMPILAÇÃO — 2026-12-03
+- CI #2440 (run 47125244633), commit fd97c4e8355004f798fef122d979af0658b3fc80: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram integralmente. Artefato #15732661074, 46.753.584 bytes, SHA-256 41ee50ac5f0c7f733e4ded692762714edb33913e048b05675a876d5abc9e0c53; expira em 2027-03-03T14:18:54Z. https://github.com/izzyn0okami/Tandem/actions/runs/47125244633
+- CI #2441 (run 47125386300), commit d99fe21a24d449a4aa55c07b21260bd85a5d7b0f: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram integralmente. Artefato #15733555741, 46.754.249 bytes, SHA-256 c1a7aa5de3cae2a96bb6ea9361b01eb47a49f2b9847224b82597897caf539120; expira em 2027-03-03T14:19:39Z. https://github.com/izzyn0okami/Tandem/actions/runs/47125386300
+- CI #2442 (run 47125519550), mesmo commit d99fe21a24d449a4aa55c07b21260bd85a5d7b0f: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram integralmente. Artefato #15732747830, 46.754.669 bytes, SHA-256 a902f10be5d2063b8ff0d8f831f14d2326d80f2413b09694b5219bb4d661540e; expira em 2027-03-03T14:20:23Z. https://github.com/izzyn0okami/Tandem/actions/runs/47125519550
+- CIs #2443 (run 47125561793), #2444 (run 47125602218), #2445 (run 47125666995), #2446 (run 47125680608) e #2447 (run 47125974254) falharam na compilação Kotlin de RomMScreen.kt: uso de Modifier.fillMaxWidth() nas linhas 140 e 148 sem o import androidx.compose.foundation.layout.fillMaxWidth. Nas execuções #2443 e #2444 também houve conflito no push automático do Spotless; a falha determinante do build foi o import ausente.
+- Correção aplicada em RomMScreen.kt: adicionado o import androidx.compose.foundation.layout.fillMaxWidth, sem alterar a lógica dos formulários ou a responsividade. Commit 8ce7717f25270f9b33a057d0034bdee9c9b892d0.
+- CI #2448 (run 47125991403), para o HEAD anterior 8ac3006c779ed70f9bd3759d89851c7ce5f3050b, está em action_required e não iniciou jobs; não há validação de build para esse run.
+- A correção de compilação está aguardando nova CI. Não considerar o ajuste validado até Spotless, testes, build e upload concluírem com sucesso.
+- PR #65 continua aberta em Draft, sem merge. Testes físicos de TalkBack, D-pad/gamepad e layout em aparelho continuam pendentes.
+
+
+VALIDAÇÃO DA CORREÇÃO ROMM E FORMATAÇÃO — 2026-12-03
+- CI #2449 (run 47129039089), commit 8ce7717f25270f9b33a057d0034bdee9c9b892d0: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status passaram integralmente. Artefato #15734913354, 46.753.513 bytes, SHA-256 02ffab51784a1e0c1169aa5c5466fc927adef0b9961ea54503a207d589debf57; expira em 2027-03-03T14:38:44Z. https://github.com/izzyn0okami/Tandem/actions/runs/47129039089
+- Após a validação, a rotina automática Spotless atualizou a formatação e o HEAD passou a 6f6805e7d26078d34fa7041dd4c29eac4eb557ee.
+- CI #2450 (run 47129074700), HEAD 6f6805e7d26078d34fa7041dd4c29eac4eb557ee: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status passaram integralmente. Artefato #15733099735, 46.753.568 bytes, SHA-256 cedc6ac1880931490de6541cd83c382bb4fd74726a2dd608e47e19b3569010d6; expira em 2027-03-03T14:38:56Z. https://github.com/izzyn0okami/Tandem/actions/runs/47129074700
+- CI #2451 (run 47129334028), mesmo HEAD 6f6805e7d26078d34fa7041dd4c29eac4eb557ee: check-style/Spotless, testes unitários, build, upload e final-status passaram integralmente. Artefato #15734334040, 46.753.496 bytes, SHA-256 3727f1c173e5f3d9e06055293a7d05b8db5e5d805b505f03279b066958891f63; expira em 2027-03-03T14:40:18Z. https://github.com/izzyn0okami/Tandem/actions/runs/47129334028
+- CI #2452 (run 47129358059), mesmo HEAD 6f6805e7d26078d34fa7041dd4c29eac4eb557ee: check-style/Spotless, testes unitários, build, upload e final-status passaram integralmente. Artefato #15733439534, 46.753.601 bytes, SHA-256 109a5a2129b8d2623cf231f54486ed2b9dbf33245c6bf12d47cedd62d4cd1129; expira em 2027-03-03T14:40:24Z. https://github.com/izzyn0okami/Tandem/actions/runs/47129358059
+- A ausência do import androidx.compose.foundation.layout.fillMaxWidth em RomMScreen.kt foi corrigida e validada. As CIs #2449–#2452 confirmam a correção e o HEAD atual.
+- PR #65 permanece aberta em Draft, sem merge. Testes físicos de TalkBack, D-pad/gamepad, escalas de fonte, landscape e inspeção visual real continuam pendentes.
+
+
+VALIDAÇÃO DOCUMENTAL E AJUSTE DE RESPONSIVIDADE — 2026-12-03
+- CI #2453 (run 47132574330), commit documental 7af6b7077a440301f5db2f89a3b994e4c1cf65ed: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status passaram integralmente.
+- Artefato #15738931842, 46.753.374 bytes, SHA-256 e1f6c687f8a12a872a1ade08ff971ca02b72ab7c03ec17124a04b4b15de44e13; expira em 2027-03-03T14:56:42Z. https://github.com/izzyn0okami/Tandem/actions/runs/47132574330
+- RomMMusic.kt, commit 44338e7b37f8e781e759ab92faa3f40a96b2d0a1: formulário de criação de playlist alterado para FlowRow; o campo usa largura disponível com limite máximo e o botão pode quebrar para uma linha própria em telas estreitas. Filtros de artista e álbum agora permitem rolagem horizontal para nomes extensos.
+- CI #2454 (run 47132750903), HEAD 44338e7b37f8e781e759ab92faa3f40a96b2d0a1: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug e upload do APK concluíram com sucesso. O job final-status ainda estava pendente na última consulta; portanto, a CI ainda não deve ser marcada como integralmente concluída até esse job terminar.
+- Artefato #15738741507, 46.752.055 bytes, SHA-256 5ae75f1a2d5398d3806a5bbdb71db3758de41dc0316c686085c9021d8c04197d; expira em 2027-03-03T14:57:36Z.
+- PR #65 permanece aberta em Draft, sem merge. Testes físicos de TalkBack, navegação D-pad/gamepad, escala de fonte, landscape e inspeção visual real continuam pendentes.
+
+
+REVISÃO DE ESTADOS DE CARREGAMENTO DA MÚSICA — 2026-12-03
+- Durante a inspeção estática de RomMMusic.kt, foi identificado que a troca de seção/playlist podia manter temporariamente resultados da consulta anterior; se a nova consulta falhasse, itens antigos poderiam continuar exibidos junto do erro.
+- Correção aplicada no commit 5c45e58986c0db8048594d14fd741678e8ea329e: ao iniciar cada nova consulta, limpar faixas, artistas/álbuns, playlists e contadores de paginação antes de carregar os dados correspondentes. A mensagem de erro permanece separada e os estados vazios continuam condicionados à ausência de erro e carregamento.
+- A alteração não muda reprodução, favoritos, criação/exclusão de playlists ou operações de paginação; apenas impede que resultados de uma consulta anterior sejam confundidos com a atual.
+- Validação automatizada do commit 5c45e58986c0db8048594d14fd741678e8ea329e pendente. Não considerar concluída até check-style, testes, build, upload e final-status passarem.
+
+- Revisão de acessibilidade em RomMMusic.kt: o botão visual de estrela para favoritos usava apenas o glifo, sem nome de ação compreensível para leitor de tela. Substituído por GameIconButton com descrição contextual ("Adicionar aos favoritos"/"Remover dos favoritos") e estado selected correspondente. Commit 41c6c531c2a7d8aa90fdab558c5ec6981d5af032. Validação automatizada pendente.
+
+
+RESULTADOS DAS CIs E REVALIDAÇÃO — 2026-12-03
+- CI #2454 (run 47132750903), HEAD 44338e7b37f8e781e759ab92faa3f40a96b2d0a1: formatação, testes, build e upload foram concluídos com sucesso, mas o job final-status foi cancelado pela concorrência de novas execuções. Não classificar como CI integralmente aprovada.
+- CIs #2455 e #2456 (runs 47132865204 e 47133050147), mesmo HEAD: formatação, testes, build e upload concluíram com sucesso; final-status foi cancelado por novas execuções concorrentes.
+- CI #2460 (run 47136146999), commit 41c6c531c2a7d8aa90fdab558c5ec6981d5af032: formatação, testes e build passaram; final-status cancelado pela concorrência. O ajuste de acessibilidade dos favoritos está incluído e também foi validado pela CI #2461.
+- CI #2461 (run 47136181053), HEAD caf1c08622b620b423b863d0f6518e5eba3225e8: check-style, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload e final-status passaram integralmente. Esta execução valida em conjunto as alterações de criação de playlist responsiva, limpeza dos resultados antigos ao recarregar Música e descrição acessível dos botões de favoritos.
+- Artefato #15737924749, 46.751.278 bytes, SHA-256 ed62fe35a013a6347c54668a15f2be4c4f73d9e2032e005479f8713c7f08a884; expira em 2027-03-03T15:14:40Z. https://github.com/izzyn0okami/Tandem/actions/runs/47136181053
+- CIs #2462–#2465 (runs 47136203549, 47136373538, 47136431541 e 47136432078), HEAD caf1c086: formatação e build/testes passaram, mas final-status foi cancelado pela concorrência de execuções posteriores. Não indicam falha de código.
+- CI #2466 (run 47136496475), HEAD caf1c086: check-style passou, mas a tarefa de testes não chegou a iniciar corretamente porque o Gradle não conseguiu resolver o plugin KSP 2.3.13 nos repositórios configurados (Google, Gradle Plugin Portal e Maven Central). O erro ocorreu na resolução externa do plugin, antes de executar os testes; não há evidência de falha nos testes nem de regressão de código. Requer nova execução para confirmar disponibilidade do repositório.
+- PR #65 continua aberta em Draft, sem merge. Testes físicos e inspeção visual no Motorola Edge 30 Fusion continuam pendentes.
+
+- Revisão de acessibilidade do painel de dados pessoais RomM: os três controles Switch agora têm descrições explícitas ("No backlog", "Jogando agora" e "Oculto na biblioteca RomM"); os botões de status passam a publicar estado selecionado, assim como os controles de expandir/ocultar informações somente de leitura e atividade. Commit fccba4fbab47d4460d5e9a3b1ccba297226c6867. Validação automatizada pendente.
+
+- Revisão complementar de acessibilidade nas configurações: SettingsSwitchRow agora expõe a descrição do controle e seu estado selecionado ao TalkBack; o modo Hardcore do RetroAchievements também anuncia seu nome e estado selecionado. Commits 2027ce5e6a4b1e62952257e1d189f983520e6f6f e 77a0f4bdf206aa29b686913277a3ce1da1bded71. Validação automatizada pendente.
+- Novas execuções para as alterações de acessibilidade: CI #2467 (run 47151240710) valida a atualização do log e CI #2468 (run 47151319013) valida o painel de dados pessoais RomM; ambas estavam em execução na última consulta. CI #2469 (run 47151360267) valida os estados acessíveis dos controles de configurações e RA; também estava em execução.
+
+- Refinamento da semântica dos controles de alternância: as linhas de configurações e o modo Hardcore do RetroAchievements agora anunciam explicitamente "Ativado" ou "Desativado" como descrição de estado, além do nome do controle. Isso evita depender apenas do destaque visual ou da indicação genérica de selecionado. Commits f820196f47bfc081b296693b6b808b85aac39f77 e 5752a4759a033b08c72d6efcc6dcf74da4e8aa8f. Validação automatizada pendente.

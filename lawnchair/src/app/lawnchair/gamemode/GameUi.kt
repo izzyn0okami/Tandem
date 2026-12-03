@@ -6,21 +6,29 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -32,6 +40,10 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -87,9 +99,63 @@ fun FocusSurface(
             .clip(shape)
             .background(background)
             .then(if (focused) Modifier.border(3.dp, GameColors.accent, shape) else Modifier)
-            .clickable(enabled = enabled, onClick = onClick),
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         content = content,
     )
+}
+
+@Composable
+fun GameScreenHeader(
+    title: String,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+) {
+    val backFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { backFocus.requestFocus() } }
+    Row(
+        modifier = modifier.fillMaxWidth().padding(bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        GameIconButton(label = "Voltar", symbol = "←", onClick = onBack, modifier = Modifier.focusRequester(backFocus))
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, color = GameColors.text, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+            if (!subtitle.isNullOrBlank()) {
+                Text(subtitle, color = GameColors.textDim, fontSize = 11.sp)
+            }
+        }
+    }
+}
+
+@Composable
+fun GameIconButton(
+    label: String,
+    symbol: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    selected: Boolean = false,
+) {
+    FocusSurface(
+        onClick = onClick,
+        enabled = enabled,
+        shape = RoundedCornerShape(8.dp),
+        background = if (selected) GameColors.surfaceHigh else GameColors.surface,
+        modifier = modifier.size(48.dp).semantics {
+            contentDescription = label
+            this.selected = selected
+        },
+    ) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text(
+                text = symbol,
+                color = if (enabled) GameColors.text else GameColors.textDim,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+    }
 }
 
 @Composable
@@ -101,6 +167,7 @@ fun GameButton(
     danger: Boolean = false,
     enabled: Boolean = true,
     compact: Boolean = false,
+    selected: Boolean? = null,
 ) {
     val textColor = when {
         !enabled -> GameColors.textDim.copy(alpha = 0.5f)
@@ -113,7 +180,9 @@ fun GameButton(
         enabled = enabled,
         shape = RoundedCornerShape(8.dp),
         background = if (primary && enabled) GameColors.accent else GameColors.surface,
-        modifier = if (compact) modifier else modifier.fillMaxWidth(),
+        modifier = (if (compact) modifier else modifier.fillMaxWidth()).then(
+            if (selected != null) Modifier.semantics { this.selected = selected } else Modifier,
+        ),
     ) {
         Text(
             text = label,
