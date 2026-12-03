@@ -998,3 +998,5 @@ REVISÃO DE ESTADOS DE CARREGAMENTO DA MÚSICA — 2026-12-03
 - Correção aplicada no commit 5c45e58986c0db8048594d14fd741678e8ea329e: ao iniciar cada nova consulta, limpar faixas, artistas/álbuns, playlists e contadores de paginação antes de carregar os dados correspondentes. A mensagem de erro permanece separada e os estados vazios continuam condicionados à ausência de erro e carregamento.
 - A alteração não muda reprodução, favoritos, criação/exclusão de playlists ou operações de paginação; apenas impede que resultados de uma consulta anterior sejam confundidos com a atual.
 - Validação automatizada do commit 5c45e58986c0db8048594d14fd741678e8ea329e pendente. Não considerar concluída até check-style, testes, build, upload e final-status passarem.
+
+- Revisão de acessibilidade em RomMMusic.kt: o botão visual de estrela para favoritos usava apenas o glifo, sem nome de ação compreensível para leitor de tela. Substituído por GameIconButton com descrição contextual ("Adicionar aos favoritos"/"Remover dos favoritos") e estado selected correspondente. Commit 41c6c531c2a7d8aa90fdab558c5ec6981d5af032. Validação automatizada pendente.
