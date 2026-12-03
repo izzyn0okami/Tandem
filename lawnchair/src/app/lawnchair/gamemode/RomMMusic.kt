@@ -671,7 +671,12 @@ private fun RomMMusicTrackRow(
                     )
                 }
             }
-            GameButton(if (track.isFavorite) "★" else "☆", onFavorite, compact = true)
+            GameIconButton(
+                label = if (track.isFavorite) "Remover dos favoritos" else "Adicionar aos favoritos",
+                symbol = if (track.isFavorite) "★" else "☆",
+                onClick = onFavorite,
+                selected = track.isFavorite,
+            )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (!supported) Text("Formato .$extension não compatível com o player Android.", color = GameColors.textDim, fontSize = 11.sp)
