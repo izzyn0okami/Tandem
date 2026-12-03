@@ -832,3 +832,11 @@ REVISÃO DE FOCO — CONFIRMAÇÃO DE RESTAURAÇÃO SRAM — 2026-12-03
 - Nas abas dos detalhes, o foco inicial está definido para a ação principal ou Visão geral. As quatro abas são botões focáveis dentro de uma faixa horizontal rolável; falta teste físico para confirmar rolagem automática/visibilidade do item focado e recuperação do foco ao alternar abas.
 - A lista de conquistas aberta a partir dos detalhes fecha com B/Voltar; a restauração do foco ao retornar à tela de detalhes ainda requer teste físico.
 - PR #65 continua Draft e sem merge.
+
+
+REVISÃO ESTÁTICA — MÚSICA E CONQUISTAS — 2026-12-03
+- RaScreen.kt: a tela de autenticação/configuração do RetroAchievements não define FocusRequester nem foco inicial explícito. Há campos de usuário/senha, chave Web API, botão de login/salvar, alternância Hardcore e saída da conta; a ordem estrutural existe, mas o ponto de entrada por controle/teclado e a recuperação após alternar o estado conectado não estão definidos no código.
+- RomMMusic.kt: a tela de música não define FocusRequester nem foco inicial explícito. A navegação começa por chips de seção e pesquisa; listas de faixas, artistas, álbuns e playlists são LazyColumn. O estado desconectado/erro é textual e não oferece ação de foco/recuperação no próprio bloco. A confirmação de exclusão de playlist usa AlertDialog sem FocusRequester dedicado; requer validação com controle físico para confirmar foco seguro e retorno.
+- A tela de música preserva controles funcionais para reprodução, pausa, faixa anterior/próxima, busca, favoritos, paginação, playlists e navegação de volta da playlist. Não foi observada remoção de ação nesta revisão.
+- Pendências adicionadas: definir foco inicial coerente em Música e Conquistas; conferir foco quando alterna entre conectado/desconectado e seções; oferecer estado vazio/erro acionável quando apropriado; validar foco inicial seguro na exclusão de playlist e restauração após fechar diálogo; testar TalkBack, D-pad e gamepad físico.
+- Nenhuma alteração de código foi feita em RaScreen.kt ou RomMMusic.kt nesta rodada; são achados de auditoria, não correções concluídas.
