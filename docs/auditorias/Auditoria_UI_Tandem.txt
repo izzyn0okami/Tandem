@@ -822,3 +822,13 @@ VALIDAÇÃO DA BIBLIOTECA VAZIA — CI #2383 — 2026-12-03
 - Execução: https://github.com/izzyn0okami/Tandem/actions/runs/47005648963.
 - A biblioteca vazia agora apresenta uma superfície focável com ação de atualização, acessível por toque e botão A. A CI confirma formatação, testes e compilação; o comportamento físico com D-pad/gamepad e TalkBack continua pendente.
 - PR #65 permanece aberta em Draft, sem merge.
+
+
+REVISÃO DE FOCO — CONFIRMAÇÃO DE RESTAURAÇÃO SRAM — 2026-12-03
+- A inspeção do diálogo de restauração de uma versão remota de SRAM identificou que os botões não tinham FocusRequester próprio. Em navegação por controle, o foco inicial podia permanecer associado ao conteúdo por trás do diálogo, sem destino explícito dentro da confirmação.
+- Corrigido em GameScreens.kt: o diálogo agora solicita foco inicial no botão “Cancelar”, opção não destrutiva, e mantém “Confirmar restauração” como ação explícita. O fluxo de restauração, backup e histórico não foi alterado.
+- Commit de implementação: 6a429aa6b6cd9716dcc89f259b6d4b50021b7c41. CI pendente; não considerar a correção validada até a conclusão do workflow.
+- A inspeção confirmou FocusRequester inicial nos diálogos de falha de sincronização, reivindicação de saves legados, conflito de saves e desconexão do controle. O diálogo de restauração era a exceção encontrada nesta rodada.
+- Nas abas dos detalhes, o foco inicial está definido para a ação principal ou Visão geral. As quatro abas são botões focáveis dentro de uma faixa horizontal rolável; falta teste físico para confirmar rolagem automática/visibilidade do item focado e recuperação do foco ao alternar abas.
+- A lista de conquistas aberta a partir dos detalhes fecha com B/Voltar; a restauração do foco ao retornar à tela de detalhes ainda requer teste físico.
+- PR #65 continua Draft e sem merge.
