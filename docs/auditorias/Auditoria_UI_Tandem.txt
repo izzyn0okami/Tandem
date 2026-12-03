@@ -762,3 +762,17 @@ ATUALIZAÇÃO DE CI — 2026-12-02 (CI #2366 e #2367)
 - CI #46995661079 (#2366), execução de validação documental: check-style/Spotless passou, mas o build falhou durante a instalação do Android NDK 28.2.13676358, com erro de arquivo ZIP inválido (Archive is not a ZIP archive). A falha ocorreu antes dos testes e da compilação do projeto, indicando problema de download/ambiente do SDK, não erro Kotlin identificado.
 - Foi solicitada a reexecução somente dos jobs falhos da CI #2366. Resultado da nova tentativa ainda pendente; não considerar a execução documental validada até a reexecução concluir.
 - PR #65 permanece aberta em Draft, sem merge.
+
+
+MELHORIA DE DENSIDADE — ARQUIVOS ASSOCIADOS ROMM — 2026-12-02
+- Na aba Arquivos e versões, a seção de arquivos associados permanecia recolhida por padrão, mas ao expandir apresentava todos os itens em sequência. Bibliotecas com muitos arquivos auxiliares podiam gerar rolagem excessiva.
+- Alterado GameScreens.kt: a seção expandida mostra inicialmente os quatro primeiros arquivos e oferece “Mostrar todos os arquivos (N)”/“Mostrar menos arquivos” quando houver mais de quatro.
+- Cada arquivo continua exibindo nome, categoria, tamanho, indicação de arquivo principal, ID e hashes CRC/MD5/SHA-1 disponíveis. Nenhum registro ou checksum foi removido; a lista completa continua acessível.
+- Commit de implementação: b956a43b11026714d17c14b99e3e6cf3ef259f63. CI #2371 (run 47000219758) foi iniciada para validar a alteração; resultado pendente no momento desta atualização.
+
+REVISÃO DA BIBLIOTECA — 2026-12-02
+- Revisão estática de LibraryScreen: pesquisa remota com debounce de 350 ms, paginação por IDs, carregamento adicional com prevenção de duplicatas, filtros de plataforma/coleção e filtros RomM (favoritos, duplicados, já jogados, RetroAchievements, saves, save states, verificados e trilhas sonoras).
+- Ordenação disponível por relevância, nome, tamanho, lançamento, data de adição e avaliação, com direção crescente/decrescente. Filtros e ordenação permanecem em listas horizontais roláveis.
+- Estados de pesquisa remota, carregamento, erro e vazio estão separados; falhas remotas não são apresentadas como resultado vazio.
+- “Para descobrir” exclui jogos presentes na faixa de recentes, evitando duplicação conhecida. Grade calcula colunas responsivas com mínimo de duas colunas e limite de exibição inicial de 100 entradas, com controle para mostrar mais.
+- Não foi identificada regressão funcional evidente na inspeção estática. Testes de foco físico/gamepad e inspeção visual em aparelho continuam pendentes.
