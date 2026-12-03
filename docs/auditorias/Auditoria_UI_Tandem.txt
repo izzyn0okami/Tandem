@@ -922,3 +922,15 @@ VALIDAÇÃO DOCUMENTAL — CI #2424 — 2026-12-03
 - Link: https://github.com/izzyn0okami/Tandem/actions/runs/47093918051
 - O sucesso desta CI valida o HEAD documental 8e90b5cde5c8d3f69445abe2209b17a6c62fc64a e o conteúdo de código nele incluído; não substitui teste físico de TalkBack/gamepad.
 - PR #65 segue aberta em Draft e sem merge.
+
+
+VALIDAÇÃO E NOVAS CORREÇÕES — 2026-12-03
+- CI #2425 (run 47094158078), commit 8e90b5cde5c8d3f69445abe2209b17a6c62fc64a: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram. Artefato #15711669320, 46.753.505 bytes, SHA-256 e0c0bf00b9f1a07ea621f45ab51dff111c1de22efda897e4873aaa41bb2a70cb, expira em 2027-03-03T11:15:33Z. https://github.com/izzyn0okami/Tandem/actions/runs/47094158078
+- RomMMusic.kt: o estado vazio da lista geral de faixas/favoritas agora também exige error.isBlank(), alinhando-o às proteções já presentes nas listas de playlists, faixas de playlist e artistas/álbuns. Erro ativo não deve ser mascarado por mensagem de lista vazia. Commit 4b100eb8c13e1aa001f2550a6369ba060a3207e2.
+- GameUi.kt: GameButton aceita estado selected opcional e publica a semântica de seleção somente quando o chamador fornece esse estado. Os demais botões não recebem um estado selecionado artificial. Commit 6f78c74075559906af950234739f5d1d5a0197f7.
+- GameScreens.kt: as quatro abas dos detalhes (Visão geral, RomM, Arquivos e versões, Saves e sincronização) informam explicitamente sua seleção aos leitores de tela. Commit 94f5c29e6730c3aca828396891779b8fa8e7bf8f.
+- Revisão estática confirmou que a mensagem de erro da Música permanece exibida separadamente e que as condições de estado vazio das demais seções já verificavam error.isBlank().
+- Validações de código ainda pendentes: CI #2426 (run 47105353865), #2427 (47105374108), #2428 (47105395852) e #2429 (47105430227). Nos três primeiros, check-style passou e os testes/build ainda estavam em andamento na última consulta. Na #2429, o job de build falhou ao resolver o plugin Gradle KSP 2.3.13 nos repositórios Google/Gradle Plugin Portal/Maven Central; não houve erro Kotlin nem teste de código executado. O job check-style ainda estava em andamento. A falha aparenta ser de resolução de dependência externa e requer nova execução após o término do workflow.
+- Execuções workflow_dispatch #2430, #2431 e #2432 para o mesmo HEAD 94f5c29e6730c3aca828396891779b8fa8e7bf8f estavam em andamento; resultados pendentes.
+- Os testes físicos de TalkBack, navegação D-pad/gamepad, rolagem das abas e layouts em telas estreitas continuam pendentes.
+- PR #65 permanece aberta em Draft e sem merge.
