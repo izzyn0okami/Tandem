@@ -21,6 +21,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -46,6 +48,11 @@ internal fun AchievementsScreen() {
     var webApiKeyConfigured by remember { mutableStateOf(RaSettings.webApiKey(context) != null) }
     var webApiKeyMessage by remember { mutableStateOf("") }
     var checkingWebApiKey by remember { mutableStateOf(false) }
+    val initialFocus = remember { FocusRequester() }
+
+    LaunchedEffect(user) {
+        runCatching { initialFocus.requestFocus() }
+    }
 
     Column(
         modifier = Modifier
@@ -66,7 +73,7 @@ internal fun AchievementsScreen() {
                 label = { Text(stringResource(R.string.game_ra_web_key)) },
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
-                modifier = Modifier.width(420.dp),
+                modifier = Modifier.width(420.dp).focusRequester(initialFocus),
             )
             GameButton(
                 label = stringResource(if (checkingWebApiKey) R.string.game_ra_web_key_checking else R.string.game_ra_web_key_save),
@@ -149,7 +156,7 @@ internal fun AchievementsScreen() {
                 onValueChange = { typedUser = it },
                 label = { Text(stringResource(R.string.game_ra_user)) },
                 singleLine = true,
-                modifier = Modifier.width(420.dp),
+                modifier = Modifier.width(420.dp).focusRequester(initialFocus),
             )
             OutlinedTextField(
                 value = password,
