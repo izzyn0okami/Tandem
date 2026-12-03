@@ -26,7 +26,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -131,7 +131,7 @@ internal fun AchievementsScreen() {
                 },
                 modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp).semantics {
                     contentDescription = context.getString(R.string.game_ra_hardcore)
-                    selected = hardcore
+                    stateDescription = if (hardcore) "Ativado" else "Desativado"
                 },
                 shape = RoundedCornerShape(8.dp),
             ) {
