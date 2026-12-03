@@ -1298,7 +1298,7 @@ internal fun GameDetailScreen(
                                     label = "Resolver vínculo ambíguo",
                                     onClick = { showRomMLinkDialog = true },
                                     enabled = !busy,
-                                    modifier = Modifier.width(250.dp),
+                                    modifier = Modifier.fillMaxWidth().widthIn(max = 250.dp),
                                 )
                             } else {
                                 Text(
@@ -1351,7 +1351,7 @@ internal fun GameDetailScreen(
                                     }
                                 },
                                 enabled = !remoteSaveVersionsLoading && !deviceSyncExecutionLoading && !busy,
-                                modifier = Modifier.width(210.dp),
+                                modifier = Modifier.fillMaxWidth().widthIn(max = 210.dp),
                             )
                             remoteSaveVersions?.takeIf { showRemoteSaveVersions }?.let { versions ->
                                 Text(
@@ -1381,7 +1381,7 @@ internal fun GameDetailScreen(
                                         label = "Restaurar esta versão (ID ${version.id})",
                                         onClick = { pendingSaveVersionRestore = version },
                                         enabled = !saveVersionRestoreLoading && !busy,
-                                        modifier = Modifier.width(260.dp),
+                                        modifier = Modifier.fillMaxWidth().widthIn(max = 260.dp),
                                     )
                                 }
                                 if (versions.size > 3) {
@@ -1442,7 +1442,7 @@ internal fun GameDetailScreen(
                                     }
                                 },
                                 enabled = !deviceSyncInspectionLoading && !deviceSyncExecutionLoading && !busy,
-                                modifier = Modifier.width(230.dp),
+                                modifier = Modifier.fillMaxWidth().widthIn(max = 230.dp),
                             )
                             deviceSyncInspection?.let { inspection ->
                                 val operations = inspection.negotiation.operations
@@ -1535,7 +1535,7 @@ internal fun GameDetailScreen(
                                 },
                                 enabled = !deviceSyncExecutionLoading && !deviceSyncInspectionLoading && !busy,
                                 primary = true,
-                                modifier = Modifier.width(260.dp),
+                                modifier = Modifier.fillMaxWidth().widthIn(max = 260.dp),
                             )
                             deviceSyncExecution?.let { result ->
                                 Text(
@@ -1589,7 +1589,7 @@ internal fun GameDetailScreen(
                                         },
                                         enabled = !deviceSyncExecutionLoading && !busy,
                                         primary = true,
-                                        modifier = Modifier.width(300.dp),
+                                        modifier = Modifier.fillMaxWidth().widthIn(max = 300.dp),
                                     )
                                 }
                             }
@@ -1623,7 +1623,7 @@ internal fun GameDetailScreen(
                                 }
                             },
                             enabled = !coreUpdating && !busy,
-                            modifier = Modifier.width(190.dp),
+                            modifier = Modifier.fillMaxWidth().widthIn(max = 190.dp),
                         )
                     }
                     if (selectedDetailTab == "files" && manyVersions) {
