@@ -871,3 +871,11 @@ RECUPERAÇÃO DE FOCO — NAVEGAÇÃO DE PLAYLISTS — 2026-12-03
 - A confirmação mantém “Cancelar” como foco inicial.
 - Commit: 250a825a51feaa6dce1c40372bcfeac7ef935ab3.
 - CI pendente; teste de navegação física ainda necessário.
+
+CORREÇÃO DE COMPILAÇÃO — FOCO INICIAL DO RETROACHIEVEMENTS — 2026-12-03
+- A CI das alterações de foco em Música/RetroAchievements falhou na compilação Kotlin, não nos testes unitários: RaScreen.kt utilizava LaunchedEffect para reposicionar o foco quando o estado da conta mudava, mas faltava importar androidx.compose.runtime.LaunchedEffect.
+- O mesmo erro de compilação foi confirmado nas execuções #2395, #2398, #2400, #2404 e #2411; Spotless/check-style passou, mas o build não gerou APK.
+- Correção aplicada em RaScreen.kt: incluído o import explícito de LaunchedEffect. Nenhuma lógica de autenticação, foco ou navegação foi alterada.
+- Commit da correção: d0e093d27fd41fde4324ef6d1a7d54a318280831.
+- Nova CI obrigatória: confirmar Spotless, testes unitários, compilação APK e artefato antes de considerar as mudanças de foco da tela RA validadas.
+- PR #65 continua aberta em Draft e sem merge. Testes físicos com D-pad/gamepad e TalkBack continuam pendentes.
