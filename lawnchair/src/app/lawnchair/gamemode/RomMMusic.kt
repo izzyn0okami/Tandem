@@ -30,6 +30,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -89,6 +91,12 @@ internal fun RomMMusicScreen() {
     var durationMs by remember { mutableIntStateOf(0) }
     var positionMs by remember { mutableIntStateOf(0) }
     val currentTrack = queue.getOrNull(currentIndex)
+    val sectionFocus = remember { FocusRequester() }
+    val cancelDeleteFocus = remember { FocusRequester() }
+
+    LaunchedEffect(section) {
+        runCatching { sectionFocus.requestFocus() }
+    }
 
     fun refreshCurrent() {
         refreshTick++
@@ -262,7 +270,11 @@ internal fun RomMMusicScreen() {
         Text("Música da biblioteca do servidor, independente do jogo que estiver em destaque.", color = GameColors.textDim, fontSize = 13.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             RomMMusicSection.entries.forEach { item ->
-                PlatformChip(item.label, section == item) {
+                PlatformChip(
+                    item.label,
+                    section == item,
+                    modifier = if (item == section) Modifier.focusRequester(sectionFocus) else Modifier,
+                ) {
                     section = item
                     if (item != RomMMusicSection.Tracks) {
                         selectedArtist = null
@@ -499,6 +511,9 @@ internal fun RomMMusicScreen() {
 
     if (confirmDeletePlaylist) {
         val target = playlistToDelete ?: selectedPlaylist
+        LaunchedEffect(target?.id) {
+            runCatching { cancelDeleteFocus.requestFocus() }
+        }
         AlertDialog(
             onDismissRequest = {
                 confirmDeletePlaylist = false
@@ -529,10 +544,15 @@ internal fun RomMMusicScreen() {
                 }, danger = true, enabled = !busy, compact = true)
             },
             dismissButton = {
-                GameButton("Cancelar", onClick = {
-                    confirmDeletePlaylist = false
-                    playlistToDelete = null
-                }, compact = true)
+                GameButton(
+                    "Cancelar",
+                    onClick = {
+                        confirmDeletePlaylist = false
+                        playlistToDelete = null
+                    },
+                    compact = true,
+                    modifier = Modifier.focusRequester(cancelDeleteFocus),
+                )
             },
         )
     }
