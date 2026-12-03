@@ -1151,6 +1151,7 @@ internal fun GameDetailScreen(
     var showRomMMedia by remember(entry.key) { mutableStateOf(false) }
     var showRomMIdentity by remember(entry.key) { mutableStateOf(false) }
     var showAssociatedFiles by remember(entry.key) { mutableStateOf(false) }
+    var showAllAssociatedFiles by remember(entry.key) { mutableStateOf(false) }
     val achievements by produceState<List<RaEntry>?>(null, entry.key) {
         value = if (local != null) withContext(Dispatchers.IO) { loadAchievementPreview(context, local.path) } else null
     }
@@ -1731,7 +1732,8 @@ internal fun GameDetailScreen(
                                 )
                                 if (showAssociatedFiles) {
                                     Text("Arquivos associados do RomM", color = GameColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                                    associatedFiles.forEach { file ->
+                                    val visibleAssociatedFiles = if (showAllAssociatedFiles) associatedFiles else associatedFiles.take(4)
+                                    visibleAssociatedFiles.forEach { file ->
                                         val category = file.category?.replaceFirstChar { it.uppercase() } ?: "Jogo"
                                         val size = when {
                                             file.sizeBytes <= 0L -> "Tamanho não informado"
@@ -1764,6 +1766,17 @@ internal fun GameDetailScreen(
                                                 Text(hash, color = GameColors.textDim, fontSize = 10.sp)
                                             }
                                         }
+                                    }
+                                    if (associatedFiles.size > 4) {
+                                        GameButton(
+                                            label = if (showAllAssociatedFiles) {
+                                                "Mostrar menos arquivos"
+                                            } else {
+                                                "Mostrar todos os arquivos (${associatedFiles.size})"
+                                            },
+                                            onClick = { showAllAssociatedFiles = !showAllAssociatedFiles },
+                                            compact = true,
+                                        )
                                     }
                                 }
                             }
