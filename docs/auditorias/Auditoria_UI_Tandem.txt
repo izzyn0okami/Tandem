@@ -849,3 +849,10 @@ MELHORIAS DE FOCO — MÚSICA E RETROACHIEVEMENTS — 2026-12-03
 - Commits: RaScreen.kt aea7c0a0bd6e4f5a310a65f0b5607a35e09db3b7; RomMMusic.kt 54be8cfe97bcfd0ad88b169ff5af1659a5e87123.
 - CI pendente para ambas as alterações; não considerar validadas até a conclusão de formatação, testes e compilação.
 - O comportamento de foco após fechar diálogo, alternar seção, usar D-pad/gamepad e TalkBack ainda precisa ser verificado em aparelho físico.
+
+
+ESTADOS VAZIOS DA MÚSICA — 2026-12-03
+- RomMMusic.kt: listas vazias de faixas, favoritas, artistas, álbuns, playlists e faixas de playlist agora apresentam mensagens contextuais dentro da área rolável e uma ação de atualização.
+- As mensagens não substituem nem ocultam os estados de carregamento e erro já existentes. A paginação e os controles de reprodução permanecem inalterados.
+- Commit: fb91fe81b92b77c47a5cfa8aaa44b1005b9ba3a3.
+- CI pendente; a alteração só será considerada validada após Spotless, testes e build Debug.
