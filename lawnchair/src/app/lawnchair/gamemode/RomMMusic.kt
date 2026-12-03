@@ -334,6 +334,14 @@ internal fun RomMMusicScreen() {
                     )
                 }
                 LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (playlists.isEmpty() && !loading) {
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("Nenhuma playlist encontrada.", color = GameColors.textDim, fontSize = 13.sp)
+                                GameButton("Atualizar playlists", onClick = ::refreshCurrent, compact = true)
+                            }
+                        }
+                    }
                     items(playlists, key = { it.id }) { playlist ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FocusSurface(
@@ -375,6 +383,14 @@ internal fun RomMMusicScreen() {
                     }, danger = true, compact = true)
                 }
                 LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (tracks.isEmpty() && !loading) {
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("Esta playlist ainda não tem faixas.", color = GameColors.textDim, fontSize = 13.sp)
+                                GameButton("Atualizar playlist", onClick = ::refreshCurrent, compact = true)
+                            }
+                        }
+                    }
                     items(tracks, key = { it.romFileId }) { track ->
                         RomMMusicTrackRow(
                             track = track,
@@ -406,6 +422,18 @@ internal fun RomMMusicScreen() {
             }
         } else if (section == RomMMusicSection.Artists || section == RomMMusicSection.Albums) {
             LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                if (facets.isEmpty() && !loading) {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                if (section == RomMMusicSection.Artists) "Nenhum artista encontrado." else "Nenhum álbum encontrado.",
+                                color = GameColors.textDim,
+                                fontSize = 13.sp,
+                            )
+                            GameButton("Atualizar", onClick = ::refreshCurrent, compact = true)
+                        }
+                    }
+                }
                 items(facets, key = { it.value }) { facet ->
                     FocusSurface(
                         onClick = {
@@ -429,6 +457,18 @@ internal fun RomMMusicScreen() {
                 Text("Destino: ${selectedPlaylist!!.name}", color = GameColors.success, fontSize = 12.sp)
             }
             LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (tracks.isEmpty() && !loading) {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                if (section == RomMMusicSection.Favorites) "Nenhuma faixa favorita encontrada." else "Nenhuma faixa encontrada.",
+                                color = GameColors.textDim,
+                                fontSize = 13.sp,
+                            )
+                            GameButton("Atualizar faixas", onClick = ::refreshCurrent, compact = true)
+                        }
+                    }
+                }
                 items(tracks, key = { it.romFileId }) { track ->
                     RomMMusicTrackRow(
                         track = track,
