@@ -896,3 +896,10 @@ ACESSIBILIDADE — ESTADO SELECIONADO DOS CHIPS — 2026-12-03
 - Commit: c70668ad39de4a2196109e343a9c6469d9dcb488.
 - CI obrigatória pendente; confirmar Spotless, testes e build antes de validar.
 - TalkBack ainda requer teste em aparelho físico para confirmar a verbalização do estado selecionado.
+
+ACESSIBILIDADE — ESTADO DAS ABAS PRINCIPAIS — 2026-12-03
+- A mesma revisão foi aplicada aos quatro botões principais da barra superior (Biblioteca, Música, Conquistas e Configurações).
+- GameIconButton agora anuncia o rótulo acessível e o estado selected=true/false, permitindo que leitores de tela diferenciem a área ativa sem depender apenas da cor/realce visual.
+- Arquivo: lawnchair/src/app/lawnchair/gamemode/GameUi.kt.
+- Commit: 87bb8f8b5733bf9c5e073e23b0931eaa0d497e99.
+- A CI do commit ainda está pendente. Teste TalkBack e confirmação da verbalização do estado ativo continuam pendentes em aparelho físico.
