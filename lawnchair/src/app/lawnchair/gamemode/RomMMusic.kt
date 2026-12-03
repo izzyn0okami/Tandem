@@ -163,6 +163,11 @@ internal fun RomMMusicScreen() {
         delay(250)
         loading = true
         error = ""
+        tracks = emptyList()
+        facets = emptyList()
+        playlists = emptyList()
+        total = 0
+        offset = 0
         try {
             when (section) {
                 RomMMusicSection.Tracks -> {
