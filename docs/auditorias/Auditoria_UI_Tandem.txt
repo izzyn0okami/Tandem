@@ -879,3 +879,12 @@ CORREÇÃO DE COMPILAÇÃO — FOCO INICIAL DO RETROACHIEVEMENTS — 2026-12-03
 - Commit da correção: d0e093d27fd41fde4324ef6d1a7d54a318280831.
 - Nova CI obrigatória: confirmar Spotless, testes unitários, compilação APK e artefato antes de considerar as mudanças de foco da tela RA validadas.
 - PR #65 continua aberta em Draft e sem merge. Testes físicos com D-pad/gamepad e TalkBack continuam pendentes.
+
+VALIDAÇÃO CONCLUÍDA — FOCO INICIAL RETROACHIEVEMENTS E HEAD ATUAL — 2026-12-03
+- Correção do import LaunchedEffect validada na CI #2412, run 47024434859, commit de código d0e093d27fd41fde4324ef6d1a7d54a318280831.
+- Spotless/check-style, testes unitários, build Debug APK, upload do artefato e final-status passaram.
+- Artefato #15680868416, 46.752.362 bytes; SHA-256 f2b8fe5466fa8d298f3e10ae64f13b2e06dd4c6b556ff5001a85be29997466af; expira em 2027-03-03T03:01:49Z.
+- Head atual da PR: 750f54d0990e7821e83c36a173be2559fc97d48e. As validações #2413 (run 47024455768), #2414 (run 47024637378) e #2415 (run 47024661118) também passaram em Spotless/check-style, testes unitários, build Debug APK, upload e final-status.
+- Artefato da CI #2415: #15681736268, 46.752.265 bytes; SHA-256 e51f03535e238fa216e002b73dd7f4a279a425ef9d7f6c6f156705217424c032; expira em 2027-03-03T03:03:32Z.
+- A falha de compilação por import ausente está corrigida e o estado atual da branch está compilando. Isso não substitui testes físicos de navegação, D-pad/gamepad, TalkBack e layouts em diferentes escalas.
+- PR #65 permanece Draft e sem merge.
