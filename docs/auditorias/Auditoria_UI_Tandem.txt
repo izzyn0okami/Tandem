@@ -991,3 +991,10 @@ VALIDAÇÃO DOCUMENTAL E AJUSTE DE RESPONSIVIDADE — 2026-12-03
 - CI #2454 (run 47132750903), HEAD 44338e7b37f8e781e759ab92faa3f40a96b2d0a1: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug e upload do APK concluíram com sucesso. O job final-status ainda estava pendente na última consulta; portanto, a CI ainda não deve ser marcada como integralmente concluída até esse job terminar.
 - Artefato #15738741507, 46.752.055 bytes, SHA-256 5ae75f1a2d5398d3806a5bbdb71db3758de41dc0316c686085c9021d8c04197d; expira em 2027-03-03T14:57:36Z.
 - PR #65 permanece aberta em Draft, sem merge. Testes físicos de TalkBack, navegação D-pad/gamepad, escala de fonte, landscape e inspeção visual real continuam pendentes.
+
+
+REVISÃO DE ESTADOS DE CARREGAMENTO DA MÚSICA — 2026-12-03
+- Durante a inspeção estática de RomMMusic.kt, foi identificado que a troca de seção/playlist podia manter temporariamente resultados da consulta anterior; se a nova consulta falhasse, itens antigos poderiam continuar exibidos junto do erro.
+- Correção aplicada no commit 5c45e58986c0db8048594d14fd741678e8ea329e: ao iniciar cada nova consulta, limpar faixas, artistas/álbuns, playlists e contadores de paginação antes de carregar os dados correspondentes. A mensagem de erro permanece separada e os estados vazios continuam condicionados à ausência de erro e carregamento.
+- A alteração não muda reprodução, favoritos, criação/exclusão de playlists ou operações de paginação; apenas impede que resultados de uma consulta anterior sejam confundidos com a atual.
+- Validação automatizada do commit 5c45e58986c0db8048594d14fd741678e8ea329e pendente. Não considerar concluída até check-style, testes, build, upload e final-status passarem.
