@@ -903,3 +903,13 @@ ACESSIBILIDADE — ESTADO DAS ABAS PRINCIPAIS — 2026-12-03
 - Arquivo: lawnchair/src/app/lawnchair/gamemode/GameUi.kt.
 - Commit: 87bb8f8b5733bf9c5e073e23b0931eaa0d497e99.
 - A CI do commit ainda está pendente. Teste TalkBack e confirmação da verbalização do estado ativo continuam pendentes em aparelho físico.
+
+
+VALIDAÇÃO DE ACESSIBILIDADE — CHIPS E ABAS PRINCIPAIS — 2026-12-03
+- CI #2417 (run 47083863392), commit c70668ad39de4a2196109e343a9c6469d9dcb488: testes unitários e build Debug APK passaram; o job check-style falhou apenas ao tentar enviar o commit automático de formatação, pois a branch remota já havia avançado (push rejeitado: fetch first). Artefato gerado #15707542948, 46.752.433 bytes, SHA-256 07bcc985e41db720d691d69ba90be16679cf955701f5c8ce8433120517af67bc.
+- CI #2418 (run 47083890468), commit 445f0e4a6d8d21734a6c8fd4c57f3169abac57b5: testes unitários e build Debug APK passaram; check-style falhou pelo mesmo conflito de atualização automática da branch. Artefato #15707338437, 46.752.733 bytes, SHA-256 6e3d4d898be281114356f415b411731b828de1c32677721cd4a384f31a2a0eff.
+- CI #2419 (run 47083945753), commit 87bb8f8b5733bf9c5e073e23b0931eaa0d497e99: check-style/Spotless, testes unitários, build Debug APK, upload e final-status passaram. Artefato #15706914614, 46.753.220 bytes, SHA-256 258d722782b61441536a69761e219a51c43240506b8e83bfb3359ca7eb0ae17e, expira em 2027-03-03T10:13:52Z. https://github.com/izzyn0okami/Tandem/actions/runs/47083945753
+- CI #2420 (run 47083973560), commit documental dd0c5dd3652f56c8d09517e174e0c7d0bb68ca1c: testes e build Debug APK passaram; check-style falhou ao tentar enviar formatação automática porque a branch já continha commits posteriores (push rejeitado: fetch first). Artefato #15707104242, 46.753.338 bytes, SHA-256 81927530d82fd9b6e2411a045d05248bd54c4990a28e401374c4fcb68071a9a1.
+- As falhas #2417, #2418 e #2420 são conflitos de push do passo automático do Spotless, não erros de Kotlin/testes/build. Não são consideradas CIs totalmente aprovadas. A #2419 é a validação completa aprovada para o código das abas principais.
+- A execução #2423 (run 47084230185) para o HEAD bb03a397fedc399c9713723a4d64bf22144959a3 está em action_required, sem jobs iniciados; depende de aprovação/liberação do workflow no GitHub. Não há resultado de build para esse HEAD ainda.
+- PR #65 permanece aberta em Draft e sem merge. Teste físico de TalkBack, D-pad/gamepad e layouts continua pendente.
