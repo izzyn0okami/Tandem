@@ -145,10 +145,10 @@ private fun ConnectForm(onConnect: () -> Unit) {
                 onValueChange = { code = it },
                 label = { Text(stringResource(R.string.game_romm_code)) },
                 singleLine = true,
-                modifier = Modifier.width(520.dp),
+                modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             GameButton(
                 label = stringResource(R.string.game_romm_connect),
                 enabled = !busy && address.isNotBlank() && (!manual || code.isNotBlank()),
