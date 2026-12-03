@@ -334,7 +334,7 @@ internal fun RomMMusicScreen() {
                     )
                 }
                 LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (playlists.isEmpty() && !loading) {
+                    if (playlists.isEmpty() && !loading && error.isBlank()) {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text("Nenhuma playlist encontrada.", color = GameColors.textDim, fontSize = 13.sp)
@@ -383,7 +383,7 @@ internal fun RomMMusicScreen() {
                     }, danger = true, compact = true)
                 }
                 LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (tracks.isEmpty() && !loading) {
+                    if (tracks.isEmpty() && !loading && error.isBlank()) {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text("Esta playlist ainda não tem faixas.", color = GameColors.textDim, fontSize = 13.sp)
@@ -422,7 +422,7 @@ internal fun RomMMusicScreen() {
             }
         } else if (section == RomMMusicSection.Artists || section == RomMMusicSection.Albums) {
             LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                if (facets.isEmpty() && !loading) {
+                if (facets.isEmpty() && !loading && error.isBlank()) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
@@ -430,7 +430,7 @@ internal fun RomMMusicScreen() {
                                 color = GameColors.textDim,
                                 fontSize = 13.sp,
                             )
-                            GameButton("Atualizar", onClick = ::refreshCurrent, compact = true)
+                            GameButton(if (query.isNotBlank()) "Limpar pesquisa" else "Atualizar", onClick = { if (query.isNotBlank()) query = "" else refreshCurrent() }, compact = true)
                         }
                     }
                 }
@@ -465,7 +465,7 @@ internal fun RomMMusicScreen() {
                                 color = GameColors.textDim,
                                 fontSize = 13.sp,
                             )
-                            GameButton("Atualizar faixas", onClick = ::refreshCurrent, compact = true)
+                            GameButton(if (query.isNotBlank()) "Limpar pesquisa" else "Atualizar faixas", onClick = { if (query.isNotBlank()) query = "" else refreshCurrent() }, compact = true)
                         }
                     }
                 }
