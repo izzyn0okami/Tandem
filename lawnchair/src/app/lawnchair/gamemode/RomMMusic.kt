@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -311,7 +312,10 @@ internal fun RomMMusicScreen() {
             )
         }
         if (selectedArtist != null || selectedAlbum != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 selectedArtist?.let { PlatformChip("Artista: $it", true) { selectedArtist = null } }
                 selectedAlbum?.let { PlatformChip("Álbum: $it", true) { selectedAlbum = null } }
             }
@@ -319,13 +323,16 @@ internal fun RomMMusicScreen() {
 
         if (section == RomMMusicSection.Playlists) {
             if (selectedPlaylist == null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     OutlinedTextField(
                         value = playlistName,
                         onValueChange = { playlistName = it.take(400) },
                         label = { Text("Nova playlist privada") },
                         singleLine = true,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp),
                     )
                     GameButton(
                         "Criar",
