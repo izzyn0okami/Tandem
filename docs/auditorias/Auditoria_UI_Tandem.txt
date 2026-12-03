@@ -776,3 +776,14 @@ REVISÃO DA BIBLIOTECA — 2026-12-02
 - Estados de pesquisa remota, carregamento, erro e vazio estão separados; falhas remotas não são apresentadas como resultado vazio.
 - “Para descobrir” exclui jogos presentes na faixa de recentes, evitando duplicação conhecida. Grade calcula colunas responsivas com mínimo de duas colunas e limite de exibição inicial de 100 entradas, com controle para mostrar mais.
 - Não foi identificada regressão funcional evidente na inspeção estática. Testes de foco físico/gamepad e inspeção visual em aparelho continuam pendentes.
+
+
+VALIDAÇÃO DAS CIs #2370–#2373 — 2026-12-03
+- PR #65 permanece aberta em Draft, sem merge. HEAD consultado: 9a61768b98e752695f6c86c9cfdc03d842124d15.
+- CI #2370 (run 47000154186), commit dde28c6d6d333ad05373519eb93562d7e0a05ae8: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso. Artefato 15670380196, 46.743.171 bytes, SHA-256 db16b934b130d69d67183ea9ebb56b9f24d3ff05ef46ea0b78fb1ed60e70f32c, expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47000154186
+- CI #2371 (run 47000219758), commit b956a43b11026714d17c14b99e3e6cf3ef259f63: check-style/Spotless, testes unitários, build assembleLawnWithQuickstepGithubDebug, upload do APK e final-status concluídos com sucesso. Artefato 15670265749, 46.743.935 bytes, SHA-256 4d944af0718b338a3b8f9797f1036634682fd9d4ef97581327a58621bad0cdce, expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47000219758
+- CI #2372 (run 47000394370), commit 9a61768b98e752695f6c86c9cfdc03d842124d15: check-style/Spotless, testes unitários, build, upload e final-status concluídos com sucesso. Artefato 15669127518, 46.743.955 bytes, SHA-256 bb43f4cc02933a86153bec2d0862d49589cf04cdd7b310ce324913b6bbb7ff76, expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47000394370
+- CI #2373 (run 47000397183), commit 9a61768b98e752695f6c86c9cfdc03d842124d15: check-style/Spotless, testes unitários, build, upload e final-status concluídos com sucesso. Artefato 15669707066, 46.743.986 bytes, SHA-256 cb6e997e4bae0e8269b5976513ac83301378d2a48d9566b579aa52a0440fefe6, expira em 2027-03-03. https://github.com/izzyn0okami/Tandem/actions/runs/47000397183
+- A CI #2371 executou o fluxo de formatação automática e a validação final passou. O HEAD da PR permanece 9a61768b98e752695f6c86c9cfdc03d842124d15, portanto não foi observada mudança de HEAD na PR após as execuções.
+- As quatro execuções validam os commits indicados, mas não substituem teste manual em aparelho, controle físico ou TalkBack.
+- Próxima etapa: revisão estática de foco/semântica acessível e navegação por controle em GameModeActivity.kt e GameScreens.kt; validação física continua pendente.
