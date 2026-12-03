@@ -477,7 +477,7 @@ internal fun RomMMusicScreen() {
                 Text("Destino: ${selectedPlaylist!!.name}", color = GameColors.success, fontSize = 12.sp)
             }
             LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (tracks.isEmpty() && !loading) {
+                if (tracks.isEmpty() && !loading && error.isBlank()) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
